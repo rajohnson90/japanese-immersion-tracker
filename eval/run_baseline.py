@@ -1,6 +1,8 @@
 """Measure a model's text-to-SQL accuracy on the 42 seed questions.
 
     uv run python -m eval.run_baseline [--model TAG] [--label NAME] [--only 1,2,3]
+    uv run python -m eval.run_baseline --prompt-version v2-fewshot --label prompt-v2
+    uv run python -m eval.run_baseline --dataset eval/datasets/test_in_distribution.jsonl --label v2-test
     uv run python -m eval.run_baseline --rescore baseline --label baseline-v2-scoring
 
 Each question is sent to the model once (temperature 0, fixed seed). The model
@@ -22,7 +24,7 @@ from pathlib import Path
 
 from eval import config, generator, scoring, sql_safety
 from eval.gold_queries import GOLD, UNANSWERABLE
-from eval.prompt import PROMPT_VERSION, build_prompt
+from eval.prompt import DEFAULT_VERSION, PROMPTS, build_prompt
 
 DEFAULT_MODEL = "llama3.1:8b-instruct-q4_K_M"
 DEFAULT_URL = "http://localhost:11434"
@@ -83,9 +85,21 @@ def extract_sql(response: str) -> str:
     return (fenced.group(1) if fenced else response).strip()
 
 
-def build_databases(directory: Path) -> dict[int, sqlite3.Connection]:
+def load_dataset(path: Path):
+    """Read a generated dataset file. Returns (entries, seeds of the databases to use)."""
+    records = [json.loads(line) for line in path.read_text().splitlines() if line]
+    entries = tuple(
+        (r["id"], r["question"], r["sql"], r["ordered"], r["no_data"],
+         r["label_only_ok"], r["group"])
+        for r in records
+    )
+    seeds = config.TRAIN_SEEDS if records[0]["verified_on"] == "train" else config.SEEDS
+    return entries, seeds
+
+
+def build_databases(directory: Path, seeds=config.SEEDS) -> dict[int, sqlite3.Connection]:
     connections = {}
-    for seed in config.SEEDS:
+    for seed in seeds:
         path = directory / f"seed_{seed}.db"
         generator.build_database(seed, path)
         connections[seed] = sql_safety.open_read_only(path)
@@ -93,9 +107,12 @@ def build_databases(directory: Path) -> dict[int, sqlite3.Connection]:
 
 
 def evaluate(entry, response: str, connections) -> dict:
-    number, question, gold_sql, ordered, _no_data = entry
+    number, question, gold_sql, ordered, _no_data = entry[:5]
+    label_only_ok = entry[5] if len(entry) > 5 else number in scoring.LABEL_ONLY_OK
+    category = entry[6] if len(entry) > 6 else category_of(number)
     sql = extract_sql(response)
-    result = {"number": number, "question": question, "response": response, "sql": sql}
+    result = {"number": number, "category": category, "question": question,
+              "response": response, "sql": sql}
 
     model_unanswerable = scoring.is_unanswerable_reply(sql)
     if gold_sql == UNANSWERABLE or model_unanswerable:
@@ -116,7 +133,7 @@ def evaluate(entry, response: str, connections) -> dict:
         elif status == sql_safety.ERROR:
             per_db[seed], details[seed] = scoring.UNRUNNABLE, got
         else:
-            expected, actual = scoring.normalize(number, gold_rows, got, columns)
+            expected, actual = scoring.normalize(gold_rows, got, columns, label_only_ok)
             per_db[seed] = scoring.compare(expected, actual, ordered, tolerance)
             if per_db[seed] != scoring.CORRECT:
                 details[seed] = {"gold": gold_rows[:5], "got": got[:5]}
@@ -129,9 +146,9 @@ def evaluate(entry, response: str, connections) -> dict:
     return result
 
 
-def run(generate, connections, entries=GOLD) -> list[dict]:
+def run(generate, connections, entries=GOLD, version=DEFAULT_VERSION) -> list[dict]:
     return [
-        evaluate(entry, generate(build_prompt(entry[1])), connections)
+        evaluate(entry, generate(build_prompt(entry[1], version=version)), connections)
         for entry in entries
     ]
 
@@ -140,10 +157,9 @@ def summarize(results: list[dict]) -> dict:
     total = len(results)
     counts = Counter(r["outcome"] for r in results)
     by_category = {}
-    for name, _low, _high in CATEGORIES:
-        rows = [r for r in results if category_of(r["number"]) == name]
-        if rows:
-            by_category[name] = (sum(r["outcome"] == scoring.CORRECT for r in rows), len(rows))
+    for name in dict.fromkeys(r["category"] for r in results):
+        rows = [r for r in results if r["category"] == name]
+        by_category[name] = (sum(r["outcome"] == scoring.CORRECT for r in rows), len(rows))
     per_db_correct = Counter()
     per_db_total = Counter()
     for r in results:
@@ -170,6 +186,7 @@ def render_markdown(meta: dict, summary: dict, results: list[dict]) -> str:
         f"### {meta['label']}",
         "",
         f"- Model: `{meta['model']}`; prompt `{meta['prompt_version']}`; "
+        f"dataset {meta.get('dataset', 'seed questions (42)')}; "
         f"temperature 0, seed 0; pinned today {meta['today']}; run {meta['when']}",
         f"- Strict execution accuracy: **{summary['correct']}/{summary['total']} "
         f"({pct(summary['accuracy'])})**",
@@ -196,7 +213,18 @@ def main(argv=None) -> int:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--base-url", default=DEFAULT_URL)
     parser.add_argument("--label", default="baseline")
-    parser.add_argument("--only", help="comma-separated question numbers, for a quick trial")
+    parser.add_argument(
+        "--prompt-version",
+        default=DEFAULT_VERSION,
+        choices=sorted(PROMPTS),
+        help=f"prompt to use (default: {DEFAULT_VERSION})",
+    )
+    parser.add_argument("--only", help="comma-separated question ids, for a quick trial")
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        help="a generated dataset file (eval/datasets/*.jsonl) instead of the 42 seed questions",
+    )
     parser.add_argument(
         "--rescore",
         metavar="LABEL",
@@ -206,24 +234,31 @@ def main(argv=None) -> int:
     parser.add_argument("--out-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
-    entries = GOLD
+    entries, seeds = GOLD, config.SEEDS
+    if args.dataset:
+        entries, seeds = load_dataset(args.dataset)
     if args.only:
-        wanted = {int(n) for n in args.only.split(",")}
-        entries = tuple(e for e in GOLD if e[0] in wanted)
+        wanted = set(args.only.split(","))
+        entries = tuple(e for e in entries if str(e[0]) in wanted)
 
     if args.rescore:
         saved = json.loads((args.out_dir / f"{args.rescore}.json").read_text())
         responses = {r["number"]: r["response"] for r in saved["results"]}
         entries = tuple(e for e in entries if e[0] in responses)
         args.model = saved["meta"]["model"]
+        args.prompt_version = saved["meta"]["prompt_version"]
         generate = None
     else:
         generate = ollama_generate(args.model, args.base_url)
     with tempfile.TemporaryDirectory() as directory:
-        connections = build_databases(Path(directory))
+        connections = build_databases(Path(directory), seeds)
         results = []
         for entry in entries:
-            response = responses[entry[0]] if args.rescore else generate(build_prompt(entry[1]))
+            response = (
+                responses[entry[0]]
+                if args.rescore
+                else generate(build_prompt(entry[1], version=args.prompt_version))
+            )
             result = evaluate(entry, response, connections)
             print(f"Q{result['number']}: {result['outcome']}", flush=True)
             results.append(result)
@@ -233,7 +268,8 @@ def main(argv=None) -> int:
     meta = {
         "label": args.label,
         "model": args.model,
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": args.prompt_version,
+        "dataset": args.dataset.name if args.dataset else "seed questions (42)",
         "today": config.PINNED_TODAY.isoformat(),
         "when": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }

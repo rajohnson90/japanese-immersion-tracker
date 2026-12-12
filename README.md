@@ -43,6 +43,7 @@ Build the three seeded evaluation databases (written to `eval/databases/`, gitig
 uv run python -m eval.build_databases
 uv run python -m eval.validate_gold --show   # run all 42 gold queries and print the answers
 uv run python -m eval.run_baseline --label baseline   # needs Ollama; record results in docs/finetuning.md
+uv run python -m eval.build_dataset   # regenerate eval/datasets (train, validation, two test sets)
 ```
 
 The app starts Ollama itself if it is not already running. Python 3.12 or newer is required (`.python-version` pins the version used in the homework repo).

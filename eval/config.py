@@ -20,6 +20,12 @@ PINNED_TODAY = date(2026, 12, 16)
 # durations, medium mix); the schema is identical.
 SEEDS = (101, 202, 303)
 
+# Databases used only to verify generated training and validation questions.
+# The test sets are verified on SEEDS, so the test databases are never touched
+# while building training data.
+TRAIN_SEEDS = (404, 505, 606)
+DATASET_DIR = Path(__file__).resolve().parent / "datasets"
+
 # Events are generated from here up to the day before PINNED_TODAY. Nothing
 # is generated for 2023 (no-data question) or after today.
 DATA_START = date(2025, 1, 1)

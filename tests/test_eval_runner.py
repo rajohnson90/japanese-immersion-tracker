@@ -159,6 +159,47 @@ def test_failures_are_classified(connections):
     assert right["outcome"] == scoring.CORRECT
 
 
+def _fewshot_examples():
+    from eval.prompt import FEWSHOT, PROMPTS
+
+    block = PROMPTS[FEWSHOT].split("Examples:\n", 1)[1].split("Question: {question}")[0]
+    examples = []
+    for part in block.strip().split("\n\n"):
+        question_line, sql = part.split("\n", 1)
+        examples.append((question_line.removeprefix("Question: ").strip(), sql.strip()))
+    return examples
+
+
+def test_fewshot_examples_run_and_return_data(connections):
+    examples = _fewshot_examples()
+    assert len(examples) >= 10
+    for question, sql in examples:
+        if sql == "UNANSWERABLE":
+            continue
+        for connection in connections.values():
+            status, rows = sql_safety.execute(connection, sql, config.PINNED_TODAY)
+            assert status == sql_safety.OK, f"{question}: {rows}"
+
+
+def test_fewshot_examples_do_not_copy_the_seed_questions(connections):
+    def norm(text):
+        return "".join(ch for ch in text.lower() if ch.isalnum())
+
+    gold_sql = {norm(entry[2]) for entry in GOLD}
+    seed_questions = {norm(entry[1]) for entry in GOLD}
+    for question, sql in _fewshot_examples():
+        assert norm(question) not in seed_questions, question
+        if sql != "UNANSWERABLE":
+            assert norm(sql) not in gold_sql, question
+
+
+def test_baseline_prompt_is_still_available():
+    from eval.prompt import BASELINE
+
+    assert "Reply with ONE SQLite SELECT statement" in build_prompt("q", version=BASELINE)
+    assert "Examples:" not in build_prompt("q", version=BASELINE)
+
+
 def test_prompt_contains_schema_and_date():
     prompt = build_prompt("How much anime?")
     assert "CREATE TABLE IF NOT EXISTS immersion_event" in prompt

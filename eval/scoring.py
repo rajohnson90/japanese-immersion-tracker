@@ -64,7 +64,7 @@ def compare(gold_rows, got_rows, ordered: bool, tolerance: float) -> str:
 LABEL_ONLY_OK = frozenset({11, 28, 30, 31, 32})
 
 
-def normalize(number: int, gold_rows, got_rows, got_columns):
+def normalize(gold_rows, got_rows, got_columns, label_only_ok: bool):
     """Accept the equivalent result shapes ADR 0002 allows.
 
     - Label-only answers to single-winner questions.
@@ -73,7 +73,7 @@ def normalize(number: int, gold_rows, got_rows, got_columns):
     Returns the (gold_rows, got_rows) to compare.
     """
     if (
-        number in LABEL_ONLY_OK
+        label_only_ok
         and gold_rows
         and got_rows
         and len(gold_rows[0]) == 2

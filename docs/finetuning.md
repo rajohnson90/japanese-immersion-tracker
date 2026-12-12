@@ -15,7 +15,7 @@ uv run python -m eval.run_baseline --label baseline
 - Also reported: unrunnable-SQL rate, unsafe-SQL rate, outcome counts, per-category and per-database accuracy.
 - Writes `eval/results/<label>.json` (every reply, SQL, and failure details) and `<label>.md` (summary). `eval/results/` is gitignored, so copy the summary below.
 
-Use `--only 1,7,40` for a quick trial. Use a new `--label` for every run.
+Pick the prompt with `--prompt-version baseline-v1` (zero-shot) or `--prompt-version v2-fewshot` (default). Use `--only 1,7,40` for a quick trial. Use a new `--label` for every run.
 
 ### Outcome meanings
 
@@ -34,11 +34,14 @@ Fine-tune only if prompt-level work plateaus. Suggested order:
 
 1. Baseline (this file, below).
 2. Prompt improvements (few-shot examples, clearer rules, a worked date table) and re-measure.
-3. Fine-tune (LoRA-style) on a generated set only if the score is still well below what the app needs. Compare on the same 42 questions plus the held-out generated test set.
+3. Fine-tune (LoRA-style) on a generated set only if the best prompt is still under the 75% goal. Compare on the same 42 questions plus the held-out generated test set.
 
-The target is not set yet. Pick one before reading the baseline, so the number cannot move the goalposts.
+The target was set on 2026-12-12, after seeing the baseline (33%) and prompt v2 (45%) on the 42 seed questions, but before any run on the held-out generated set. Judge the final result against these on the held-out set, not the seed set.
 
-- Target strict accuracy: _TBD_
+- **Goal: 75% strict accuracy.** The minimum that counts as success.
+- 80-85%: very good.
+- Above 90%: exceptional.
+- 100% would be ideal but is not expected from an 8B model.
 
 ## Results
 
@@ -46,6 +49,7 @@ The target is not set yet. Pick one before reading the baseline, so the number c
 |---|---|---|---|---|---|---|
 | baseline (scoring v1, superseded) | llama3.1:8b-instruct-q4_K_M | baseline-v1 | 11/42 (26.2%) | 4.8% | 2.4% | 2026-12-12 |
 | **baseline (scoring v2, use this)** | llama3.1:8b-instruct-q4_K_M | baseline-v1 | **14/42 (33.3%)** | 4.8% | 2.4% | 2026-12-12 |
+| prompt v2 | llama3.1:8b-instruct-q4_K_M | v2-fewshot | 19/42 (45.2%) | 0% | 0% | 2026-12-12 |
 
 ### Scoring change after the first run
 
@@ -148,6 +152,119 @@ Takeaways:
 
 Decided after this run: `date('now')` is the preferred way to write dates (pinned during evaluation), label-only answers pass for single-winner questions, and a wide comparison row passes when its columns are named for the items. See "Scoring change after the first run".
 
+
+### Prompt v2 (`v2-fewshot`)
+
+```bash
+uv run python -m eval.run_baseline --prompt-version v2-fewshot --label prompt-v2
+```
+
+- Model: `llama3.1:8b-instruct-q4_K_M`; prompt `v2-fewshot`; temperature 0, seed 0; pinned today 2026-12-16; run 2026-12-12 11:16
+- Strict execution accuracy: **19/42 (45.2%)**
+- Unrunnable SQL: 0.0%; unsafe SQL: 0.0%
+- Outcomes: correct 19, wrong_columns 4, wrong_rows 17, wrong_unanswerable 2
+- Per-database accuracy (information only): 101: 47.5%, 202: 47.5%, 303: 47.5%
+
+| Category | Correct |
+|---|---|
+| Totals | 4/6 |
+| Title filters | 3/3 |
+| Rankings | 3/6 |
+| Counts | 4/4 |
+| NULL titles | 1/2 |
+| Explicit date ranges | 0/4 |
+| Relative dates | 2/4 |
+| Time patterns | 0/3 |
+| Comparisons | 0/4 |
+| Averages and extremes | 1/3 |
+| No-data and unanswerable | 1/3 |
+
+| Q | Outcome | Question |
+|---|---|---|
+| 1 | correct | Hours of anime watched this year. |
+| 2 | correct | Total hours of reading in June and July. |
+| 3 | wrong_rows | Hours of video games played from July until end of the year. |
+| 4 | wrong_rows | How much time did I spend reading manga in September? |
+| 5 | correct | how long did I spen don manga in july? |
+| 6 | correct | How much did I readI n jun? |
+| 7 | correct | How much time did I play Tales of Vesperia? |
+| 8 | correct | How long did I spend reading 灰と幻想のグリムガル, Vol. 4? |
+| 9 | correct | How many days did I play somnium files? |
+| 10 | correct | Top two video games this year. |
+| 11 | correct | My most played video game from Jun to sept. |
+| 12 | wrong_rows | The four things I read the most the first three months this year. |
+| 13 | correct | Top 3 media by hours. |
+| 14 | wrong_rows | My top 3 media by days spent immersing. |
+| 15 | wrong_rows | Which are the 4 things I spent the most time reading this year? |
+| 16 | correct | How many different things did I read this year? |
+| 17 | correct | Howm any days did I play games from july to sept/ |
+| 18 | correct | Number of days spent reading manga this summer |
+| 19 | correct | Amt of unique games played |
+| 20 | wrong_rows | Whata re the Top 2 media with a title by hours this year. |
+| 21 | correct | What are the 3 manga with a recorded name that I spent the most time reading this year |
+| 22 | wrong_rows | What things did I immerse in during my family vacation from july 21 to july 31st? |
+| 23 | wrong_rows | What was I reading from Feb 4 to Marc 5th |
+| 24 | wrong_columns | What was I reading from Feb 5, 2025 to Feb 24, 2025? |
+| 25 | wrong_rows | What have I immersed in since August 12th? |
+| 26 | wrong_rows | What have I read in the past 30 days? |
+| 27 | correct | How much anime did I watch last week? |
+| 28 | wrong_rows | What is my most immersed source since the start of last month? |
+| 29 | correct | Number of different titles immersed in during the last 3 months |
+| 30 | wrong_rows | When am I most likely to play a video game? |
+| 31 | wrong_rows | What day of the week am I immersing the least? |
+| 32 | wrong_rows | Best day of week for immersion |
+| 33 | wrong_columns | Amoutn of time spend reading this year books vs manga |
+| 34 | wrong_columns | How much have I read this month vs last month? |
+| 35 | wrong_rows | How much more did I watch anime than drama? |
+| 36 | wrong_columns | Did I spend more days reading novels or watching anime |
+| 37 | wrong_rows | Average amount of time per novel reading session |
+| 38 | wrong_rows | Longest immersion session for any kind of reading. |
+| 39 | correct | What is my average immersion per day on active days |
+| 40 | correct | How many days reading in 2023? |
+| 41 | wrong_unanswerable | What was my favorite book this year? |
+| 42 | wrong_unanswerable | How many pages did I read in June? |
+
+Prompt v2 scores **19/42 (45.2%)**, up from 14/42. Unrunnable and unsafe SQL both dropped to 0%, and the year, `AND`/`OR`, and join mistakes are gone. Counts went 1/4 to 4/4 and title filters 2/3 to 3/3. Some questions that passed before now fail (Q3, Q20, Q35, Q37), so the gain is not purely additive.
+
+#### What still fails (23 questions)
+
+| Failure type | Questions | What happened |
+|---|---|---|
+| Copies an example instead of reasoning | 41, 42 (wrote the podcast-count SQL and a last-month query instead of `UNANSWERABLE`), 25 and 28 (filtered `medium = 'other'`, copied from the podcast example), 12, 15, 22, 24 (restricted to `novel` or `novel`/`manga` wrongly, from the novel example) | The 8B model anchors on example text. Examples fix some patterns and plant new mistakes. |
+| Comparisons never use `GROUP BY` | 33, 34, 36 (single number, no label) and 35 (an unrelated 7-day window, so `NULL`) | 0/4 even with a comparison example. |
+| Time patterns | 30 (summed all game minutes, no grouping), 31 (nonsense `COUNT`), 32 (right weekday `CASE` but filtered to reading) | 0/3. The weekday example helped only for the syntax. |
+| Wrong medium filter | 4 ("reading manga" became novel and manga), 37 (average per novel session used novel and manga, per day), 38 (sum per title, not the longest session), 20 (grouped by title, not medium) | The right shape with the wrong filter or measure. |
+| Wrong date window | 3 (plus or minus 6 months), 14 (added `title IS NOT NULL`, which dropped days) | Date forms are mostly right now, but the model still invents windows and extra filters. |
+| List returned as a count or with duplicates | 26 (`COUNT` instead of titles), 23 (no `DISTINCT`) | Misses the "list" shape. |
+
+Takeaways:
+
+- Prompt changes fixed the mechanical problems (syntax, year, joins, safety). The remaining failures are mostly about picking the right filter, grouping, and shape for a question. That is learned behavior, and the 8B model is weakest at it in context.
+- More examples will not fix this cleanly. They fix one question and cause another by being copied, so further tuning on the 42 seed questions mostly overfits the test set.
+- This is the case where LoRA is expected to help most: many varied question-and-SQL pairs teach the filter and shape choices directly, without relying on examples in the prompt.
+
+What changed from `baseline-v1` (aimed at the failure groups above):
+
+- Date cheat-sheet with ready-made forms: this year and month spans written against `'now'` (fixes the invented year), past N days, last N months, last week, last month, this month, and weekday names.
+- Rules to use `IN` or parentheses when mixing `AND` and `OR`, always write `FROM immersion_event` with no joins, and always exclude NULL titles in title lists.
+- Shape rules for totals, rankings, lists, and comparisons, and a clearer list of things that are `UNANSWERABLE`.
+- 12 worked examples, none from the 42 seed questions (checked by a test). They teach the same patterns, so the seed score will be somewhat optimistic. Treat the held-out generated set as the clean measure, and compare prompt v2 to the baseline on the seed set only as a rough guide.
+
+### Generated dataset
+
+`eval/datasets/` holds about 800 generated question and SQL pairs (see ADR 0002, "Dataset plan"): `train` (484), `validation` (88), `test_in_distribution` (88), and `test_unseen_types` (150). The target above is judged on the two test sets. Run a prompt on a set with:
+
+```bash
+uv run python -m eval.run_baseline --prompt-version v2-fewshot \
+    --dataset eval/datasets/test_in_distribution.jsonl --label v2-test-in-dist
+uv run python -m eval.run_baseline --prompt-version v2-fewshot \
+    --dataset eval/datasets/test_unseen_types.jsonl --label v2-test-unseen
+```
+
+| Run | Prompt | Seed set (42) | In-distribution test | Unseen-type test |
+|---|---|---|---|---|
+| baseline-v1 | baseline-v1 | 14/42 | _not run_ | _not run_ |
+| prompt v2 | v2-fewshot | 19/42 | _not run_ | _not run_ |
 
 ### After fine-tuning
 

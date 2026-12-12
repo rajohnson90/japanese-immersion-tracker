@@ -104,14 +104,24 @@ Choices made while writing the gold SQL, to review:
 
 ## Dataset plan
 
-1. 42 hand-written seed questions in `eval/seed_questions.md` (also usable as a small test set in the author's own phrasing).
-2. Write gold SQL for each (done, `eval/gold_queries.py`), build the three databases, and check every gold query against the requirements above.
-3. Generate a larger set from the seeds with Claude, keeping the same question types and rules, and verify every generated query by execution.
-4. Split by query type (grouped), not randomly, so paraphrases of the same query do not land on both sides of the split.
-5. Keep the hand-written questions as a separate test set, and keep the final test set untouched until the end.
-6. Measure the baseline 8B first. The size of the generated set is still to be decided.
+1. 42 hand-written seed questions in `eval/seed_questions.md`, kept as a separate test set in the author's own phrasing.
+2. Gold SQL for each (done, `eval/gold_queries.py`), verified on the three evaluation databases.
+3. A generated set (done, `eval/datasets/`, built by `uv run python -m eval.build_dataset`). Decided 2026-12-12: about 800 questions, templates plus varied wordings, two test sets.
+   - **How:** 27 query types in `eval/templates.py`. Code builds each gold SQL from a template (same conventions as the seed gold: `'now'`-relative dates, NULL titles excluded), so it is correct by construction, and then verifies it by execution. Each instance gets two wordings from a pool of patterns with several surface forms per slot, plus light noise (lowercase, missing punctuation, typos). Instances with empty or `NULL` results, ties inside a top N, the wrong row count, or (for test sets) the same answer on every database are rejected.
+   - **Splits** (ids carry the split; both wordings of an instance always stay together):
+
+     | File | Questions | Contents | Verified on |
+     |---|---|---|---|
+     | `train.jsonl` | 484 | 22 query types, 11 instances each | training databases (seeds 404, 505, 606) |
+     | `validation.jsonl` | 88 | the same types, 2 new instances each | training databases |
+     | `test_in_distribution.jsonl` | 88 | the same types, 2 new instances each | evaluation databases (101, 202, 303) |
+     | `test_unseen_types.jsonl` | 150 | 5 query types never seen in training | evaluation databases |
+
+   - **Why two test sets:** the in-distribution set measures everyday use (new questions of types the model has seen). The unseen-type set measures generalization to new SQL patterns, and will score lower. Training and validation data are verified on separate databases, so the test databases are never used while building training data.
+   - No SQL or question text appears in more than one split, and none matches a seed question (checked by `tests/test_dataset.py`, which also checks that the committed files match the generator).
+4. Measure with `uv run python -m eval.run_baseline --dataset eval/datasets/<file> --label <name>`. Keep both test sets untouched until the end; tune prompts on validation.
+5. Wordings are written as patterns by the author of the generator, not collected from users. They are more regular than real questions, so use the 42 seed questions as the check on real phrasing.
 
 ## Still open
 
-- Size of the generated dataset and the split ratios.
 - Fine-tuning method and tooling, decided only after the baseline.
