@@ -458,7 +458,9 @@ def t_top_media(rng):
         f"SELECT medium, {expr} FROM immersion_event" + _where(period.clause)
         + f" GROUP BY medium ORDER BY {order} DESC"
     )
-    measure = {"hours": ("hours", "time"), "days": ("days spent immersing", "number of days"),
+    # "time" alone means minutes, so the hours wording must say hours.
+    measure = {"hours": ("hours", "number of hours"),
+               "days": ("days spent immersing", "number of days"),
                "minutes": ("minutes", "time")}[kind]
     patterns = (
         "Top {n} media by {measure} {period}",

@@ -263,8 +263,34 @@ uv run python -m eval.run_baseline --prompt-version v2-fewshot \
 
 | Run | Prompt | Seed set (42) | In-distribution test | Unseen-type test |
 |---|---|---|---|---|
-| baseline-v1 | baseline-v1 | 14/42 | _not run_ | _not run_ |
-| prompt v2 | v2-fewshot | 19/42 | _not run_ | _not run_ |
+| baseline-v1 | baseline-v1 | 14/42 (33.3%) | _not run_ | _not run_ |
+| prompt v2 | v2-fewshot | 19/42 (45.2%) | 26/88 (29.5%) | 50/150 (33.3%) |
+
+#### Prompt v2 on the held-out sets (run 2026-12-12)
+
+Prompt v2 scores **29.5%** on the in-distribution test (26/88, after the wording fix below) and **33.3%** on the unseen-type test, against 45.2% on the 42 seed questions. As expected, the seed score was optimistic: v2's cheat-sheet and examples were written after studying those failures. **The honest estimate for v2 is roughly 30%, far below the 75% goal.** Unrunnable SQL is about 1%, and unsafe SQL is 0%, so the remaining errors are wrong answers, not broken SQL.
+
+By query type (in-distribution test, 4 questions per type; the unseen test has 30 per type):
+
+| Result | Types |
+|---|---|
+| 0/4 | total_title, first_last, busiest_day, sessions, compare_time, compare_days, how_much_more, month_vs_month, avg_session, unanswerable |
+| 1/4 | top_title, top_media, best_time_of_day, weekday, longest_session |
+| 2/4 | total, top_titles, distinct_titles, list_titles |
+| 3-4/4 | days (3), days_title (4), no_data (4) |
+| Unseen types | year_vs_year 0/30, missing_title 3/30, sessions_title 5/30, time_of_day_total 21/30, avg_per_day 21/30 |
+
+What the failures show (details in `eval/results/v2-test-*.json`):
+
+- **Comparisons never work (0/46 across both sets).** The model returns one total, not one row per item. It almost never writes `GROUP BY medium` or `GROUP BY` month or year unless the prompt example matches closely.
+- **It substitutes the wrong measure.** Counting questions use `COUNT(DISTINCT title)` or `COUNT(DISTINCT timestamp)` where `COUNT(*)` is needed (sessions, missing titles: 8/60 correct). "Average session" is computed per day, not per row. "First/last time" becomes a `COUNT`.
+- **It adds or invents media filters.** "Podcasts and YouTube" became `medium IN ('other', 'game')` or `'other', 'film'`, and "books" often became `'other'`.
+- **It keeps habits from the examples:** it defaults to "this year" for questions with no period, and it never replies `UNANSWERABLE` (0/4 on the in-distribution set, even for an obvious "which movie should I try next").
+- **Where it does well:** simple filters with a time-of-day or active-day average (21/30 each on the unseen set), no-data questions, and day counts.
+
+These are exactly the habits that more prompt examples would patch one at a time, while training on a few hundred varied pairs should teach them together. This supports the next step: LoRA fine-tuning.
+
+Dataset note: after this run I changed the "hours" wording in the `top_media` template from "by time" to "by number of hours", because "time" alone means minutes (ADR 0002) and the gold used hours. This changes four questions (two validation, two test: `test-top_media-02-a` and `-b`); the SQL in every file is unchanged. Those two questions now pass, so the in-distribution score rose from 24/88 (27.3%) to 26/88 (29.5%) on the rerun. Nothing else changed.
 
 ### After fine-tuning
 
