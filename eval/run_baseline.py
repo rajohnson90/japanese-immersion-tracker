@@ -73,6 +73,11 @@ def ollama_generate(model: str, base_url: str):
             },
             timeout=300,
         )
+        if response.status_code == 404:
+            raise SystemExit(
+                f"Ollama has no model named '{model}'. Check `ollama list`, "
+                "or create it first (finetune/fuse_and_import.sh for the tuned model)."
+            )
         response.raise_for_status()
         return response.json()["message"]["content"]
 

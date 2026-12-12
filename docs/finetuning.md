@@ -317,6 +317,8 @@ It must print `OK`. If it prints `MISMATCH`, send me the output and I will fix t
 
 ```bash
 finetune/fuse_and_import.sh 200          # creates the Ollama model "japanese-sql" (q4_K_M)
+# Needs ~40 GB free disk and cmake (brew install cmake) or llama.cpp (brew install llama.cpp).
+# It clones llama.cpp into finetune/llama.cpp. Ollama's own --quantize cannot make q4_K_M.
 ollama run japanese-sql                  # optional quick look
 ```
 
@@ -332,18 +334,31 @@ uv run python -m eval.run_baseline --model japanese-sql --prompt-version baselin
 
 Paste the summaries and fill in the table. Run each test set once per candidate model; do not tune against the test sets (use validation loss).
 
-#### If `ollama create` cannot quantize
+#### Smoke test: checkpoint 40 on the validation set (2026-12-12)
 
-If the `--quantize` flag is rejected or the model will not load, convert with llama.cpp instead:
+The whole pipeline ran end to end (train, fuse, llama.cpp quantize to Q4_K_M, Ollama, evaluation), so it works. After only 40 of the planned iterations (about 160 of 484 examples, one third of an epoch), the tuned model scored **52/88 (59.1%)** on `validation.jsonl`, with 0% unrunnable and 0% unsafe SQL. Validation loss went from 1.343 to 0.093 over those 40 iterations (train loss 0.081).
 
-```bash
-git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
-pip install -r requirements.txt && cmake -B build && cmake --build build -j --target llama-quantize
-python convert_hf_to_gguf.py ../finetune/fused --outfile ../finetune/gguf/model-f16.gguf --outtype f16
-./build/bin/llama-quantize ../finetune/gguf/model-f16.gguf ../finetune/gguf/model-q4_K_M.gguf Q4_K_M
-```
+This is on the validation set, which is verified on the training databases (seeds 404, 505, 606), so it is not directly comparable to the test-set numbers. It is the number to use for choosing between checkpoints.
 
-Then change the first line of `finetune/Modelfile` to `FROM ./gguf/model-q4_K_M.gguf` and run `ollama create japanese-sql -f finetune/Modelfile`.
+| Category | Correct |
+|---|---|
+| Title filters | 12/12 |
+| Counts | 10/12 |
+| Rankings | 10/16 |
+| Comparisons | 8/16 |
+| Averages and extremes | 4/8 |
+| Time patterns | 3/8 |
+| Totals | 3/4 |
+| Lists | 2/4 |
+| No-data and unanswerable | 0/8 |
+
+What is still wrong at iteration 40, as expected for an early checkpoint of a rare category:
+
+- **Never answers `UNANSWERABLE`** (0/4) and **ignores an explicit year** such as 2023 (0/4 no-data): the rare types have barely been seen yet.
+- **Adds a time window nobody asked for.** "Top 3 media by time" became `BETWEEN date('now', '-3 months') AND date('now')`, and "Which day did I spend the most time watching anime?" got a last-3-months window. This is the model's habit of defaulting to a recent period (no period means all time).
+- Longest session is still computed as `SUM(duration)` per title, and the weekday `CASE` drops one day.
+
+All of these are patterns more training should fix, so the next run is longer (`ITERS=200`) and the checkpoints are compared on validation accuracy.
 
 #### Training run record
 

@@ -1,5 +1,6 @@
 # Ollama model for the fine-tuned text-to-SQL model (see docs/adr/0003).
-# `fused` is the directory written by `mlx_lm.fuse --de-quantize` (see fuse_and_import.sh).
+# fuse_and_import.sh copies this file to finetune/gguf/Modelfile and points FROM at the
+# q4_K_M GGUF it builds from `fused` (the directory written by `mlx_lm.fuse --dequantize`).
 FROM ./fused
 
 # This must render prompts exactly as training did: the Hugging Face Llama 3.1

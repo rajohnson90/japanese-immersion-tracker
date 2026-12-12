@@ -30,3 +30,4 @@ finetune/data/
 finetune/adapters/
 finetune/fused/
 finetune/gguf/
+finetune/llama.cpp/
