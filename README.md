@@ -22,6 +22,7 @@ Final project for the LLM class (2026 fall cohort). Course homework lives in a s
 | `src/` | PySide6 front end (tabs for Journal, Statistics, Ask Llama, Immersion Log) and the backend modules it needs: database, extraction, DSPy prompt setup, Ask Llama, Ollama manager |
 | `tests/` | Unit and end-to-end tests for the code in `src/` |
 | `data/` | Runtime assets: the optimized extractor, the journal dataset, and session JSON files for import. The app's `journal.db` is created here and is gitignored |
+| `finetune/` | LoRA fine-tuning scripts (data prep, training, fuse and import into Ollama); see ADR 0003 |
 | `docs/finetuning.md` | Baseline and post-fine-tuning text-to-SQL results |
 | `docs/adr/` | Architecture decision records, with an index and a list of open decisions |
 | `docs/schema.sql` | Target schema for `immersion_event`, including the planned `time_of_day` column |

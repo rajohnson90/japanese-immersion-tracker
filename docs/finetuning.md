@@ -294,4 +294,73 @@ Dataset note: after this run I changed the "hours" wording in the `top_media` te
 
 ### After fine-tuning
 
-_Same table and format, same 42 questions, same databases and prompt version where possible, so the comparison is direct. Record the training data size, method, and hyperparameters here._
+Plan and decisions: `docs/adr/0003-lora-fine-tuning-text-to-sql.md`. Everything runs on your Mac; scripts are in `finetune/`.
+
+**1. Train** (about 360 iterations; expect tens of minutes to a couple of hours on a 32 GB Mac):
+
+```bash
+finetune/train.sh                # prepares data, then runs mlx_lm.lora
+ITERS=40 finetune/train.sh       # optional 40-iteration smoke test first
+```
+
+It downloads `mlx-community/Meta-Llama-3.1-8B-Instruct-4bit` (about 4.5 GB) on first use and writes `finetune/adapters/`. Watch the log lines: `Train loss` should fall, and `Val loss` (every 40 iterations) should fall and then flatten or rise. Pick the checkpoint with the lowest validation loss. Paste the loss lines into the table below. If memory runs out, lower the batch size (`--batch-size 2`) or `--num-layers 8` in `train.sh`.
+
+**2. Check the chat template** (one time, before trusting any score):
+
+```bash
+uv run --python 3.12 --no-project --with transformers --with jinja2 python finetune/check_template.py
+```
+
+It must print `OK`. If it prints `MISMATCH`, send me the output and I will fix the `TEMPLATE` in `finetune/Modelfile`.
+
+**3. Fuse and load into Ollama** (use the best iteration, for example `200`; no argument uses the last one):
+
+```bash
+finetune/fuse_and_import.sh 200          # creates the Ollama model "japanese-sql" (q4_K_M)
+ollama run japanese-sql                  # optional quick look
+```
+
+**4. Measure** with the same prompt as the baseline, so the only thing that changed is the model:
+
+```bash
+uv run python -m eval.run_baseline --model japanese-sql --prompt-version baseline-v1 --label tuned-seed
+uv run python -m eval.run_baseline --model japanese-sql --prompt-version baseline-v1 \
+    --dataset eval/datasets/test_in_distribution.jsonl --label tuned-test-in-dist
+uv run python -m eval.run_baseline --model japanese-sql --prompt-version baseline-v1 \
+    --dataset eval/datasets/test_unseen_types.jsonl --label tuned-test-unseen
+```
+
+Paste the summaries and fill in the table. Run each test set once per candidate model; do not tune against the test sets (use validation loss).
+
+#### If `ollama create` cannot quantize
+
+If the `--quantize` flag is rejected or the model will not load, convert with llama.cpp instead:
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
+pip install -r requirements.txt && cmake -B build && cmake --build build -j --target llama-quantize
+python convert_hf_to_gguf.py ../finetune/fused --outfile ../finetune/gguf/model-f16.gguf --outtype f16
+./build/bin/llama-quantize ../finetune/gguf/model-f16.gguf ../finetune/gguf/model-q4_K_M.gguf Q4_K_M
+```
+
+Then change the first line of `finetune/Modelfile` to `FROM ./gguf/model-q4_K_M.gguf` and run `ollama create japanese-sql -f finetune/Modelfile`.
+
+#### Training run record
+
+| Item | Value |
+|---|---|
+| Base model | _fill in_ |
+| Data | train 484, validation 88 |
+| Settings | batch 4, 16 layers, lr 5e-5, _iterations_ |
+| Best checkpoint (lowest val loss) | _fill in_ |
+| Train / val loss at best | _fill in_ |
+
+#### Results
+
+| Run | Model | Prompt | Seed set (42) | In-distribution test (88) | Unseen-type test (150) |
+|---|---|---|---|---|---|
+| prompt v2 (best prompt) | base 8B q4_K_M | v2-fewshot | 19/42 (45.2%) | 26/88 (29.5%) | 50/150 (33.3%) |
+| base, zero-shot | base 8B q4_K_M | baseline-v1 | 14/42 (33.3%) | _not run_ | _not run_ |
+| tuned | japanese-sql | baseline-v1 | _not run_ | _not run_ | _not run_ |
+
+Goal: 75% on the in-distribution test (80-85% very good, above 90% exceptional).

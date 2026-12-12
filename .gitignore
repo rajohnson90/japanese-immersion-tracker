@@ -24,3 +24,9 @@ eval/results/
 
 # macOS
 .DS_Store
+
+# Fine-tuning outputs (large or regenerable)
+finetune/data/
+finetune/adapters/
+finetune/fused/
+finetune/gguf/
