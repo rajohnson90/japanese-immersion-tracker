@@ -1,0 +1,57 @@
+{
+  "extract": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "today": "2026-02-14",
+        "entry": "Read 廻天のアルバス for 41 minutes today.",
+        "entries_json": "[\n  {\n    \"title\": \"廻天のアルバス\",\n    \"medium\": \"manga\",\n    \"minutes\": 41,\n    \"date\": \"2026-02-14\"\n  }\n]"
+      },
+      {
+        "augmented": true,
+        "today": "2026-05-14",
+        "entry": "Played some video games for 150 minutes on Friday. Played AI: The Somnium Files for 260 minutes on Saturday. On Tuesday played Tales of Vesperia for 99 minutes. Watched Yomi no Tsugai for 30 minutes on Tuesday. Watched an anime for 30 minutes yesterday. Yesterday played Tales of Vesperia for 95 minutes.",
+        "entries_json": "[\n  {\n    \"title\": null,\n    \"medium\": \"game\",\n    \"minutes\": 150,\n    \"date\": \"2026-05-12\"\n  },\n  {\n    \"title\": \"AI: The Somnium Files\",\n    \"medium\": \"game\",\n    \"minutes\": 260,\n    \"date\": \"2026-05-13\"\n  },\n  {\n    \"title\": \"Tales of Vesperia\",\n    \"medium\": \"game\",\n    \"minutes\": 99,\n    \"date\": \"2026-05-15\"\n  },\n  {\n    \"title\": \"Yomi no Tsugai\",\n    \"medium\": \"anime\",\n    \"minutes\": 30,\n    \"date\": \"2026-05-15\"\n  },\n  {\n    \"title\": null,\n    \"medium\": \"anime\",\n    \"minutes\": 30,\n    \"date\": \"2026-05-13\"\n  },\n  {\n    \"title\": \"Tales of Vesperia\",\n    \"medium\": \"game\",\n    \"minutes\": 95,\n    \"date\": \"2026-05-13\"\n  }\n]"
+      },
+      {
+        "augmented": true,
+        "today": "2026-07-05",
+        "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 175 minutes.",
+        "entries_json": "[\n  {\n    \"title\": \"Phoenix Wright: Ace Attorney Trilogy\",\n    \"medium\": \"game\",\n    \"minutes\": 175,\n    \"date\": \"2026-07-05\"\n  }\n]"
+      },
+      {
+        "augmented": true,
+        "today": "2026-08-20",
+        "entry": "Watched an anime for 54 minutes today.",
+        "entries_json": "[\n  {\n    \"title\": null,\n    \"medium\": \"anime\",\n    \"minutes\": 54,\n    \"date\": \"2026-08-20\"\n  }\n]"
+      }
+    ],
+    "signature": {
+      "instructions": "You extract Japanese-immersion log entries from a personal journal entry.\n\nReturn a JSON list. Each item has:\n- title (string, or null if no specific title is stated)\n- medium (one of: novel, manga, anime, drama, film, game, other)\n- minutes (integer, or null if not stated)\n- date (YYYY-MM-DD)\n\nReturn only the JSON.",
+      "fields": [
+        {
+          "prefix": "Today:",
+          "description": "Today's date, in YYYY-MM-DD format"
+        },
+        {
+          "prefix": "Entry:",
+          "description": "A personal Japanese-immersion journal entry"
+        },
+        {
+          "prefix": "Entries Json:",
+          "description": "A JSON list of extracted entries, and nothing else"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

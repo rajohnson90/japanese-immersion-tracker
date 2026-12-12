@@ -1,0 +1,39 @@
+"""Runs the homework 10 MIPROv2-optimized extraction prompt against the
+local Ollama model to turn a journal entry into structured immersion
+entries (Decisions 8 and 15 in adr/homework_11.md). The optimized
+instructions and few-shot demos are loaded from
+data/optimized_journal_extractor.json, produced by
+src/prompt_optimization.py in homework 10.
+"""
+
+from datetime import datetime
+from pathlib import Path
+
+from src.prompt_optimization import (
+    JournalExtractor,
+    ensure_ollama_lm_configured,
+    parse_predicted_json,
+)
+
+OPTIMIZED_PROGRAM_PATH = (
+    Path(__file__).resolve().parent.parent / "data" / "optimized_journal_extractor.json"
+)
+
+_module = None
+
+
+def _get_module():
+    global _module
+    if _module is None:
+        ensure_ollama_lm_configured()
+        _module = JournalExtractor()
+        _module.load(str(OPTIMIZED_PROGRAM_PATH))
+    return _module
+
+
+def extract_journal_entries(entry_text: str, today: str | None = None) -> list[dict]:
+    today = today or datetime.now().astimezone().date().isoformat()
+    module = _get_module()
+    prediction = module(today=today, entry=entry_text)
+    entries, valid_json = parse_predicted_json(prediction.entries_json)
+    return entries if valid_json else []

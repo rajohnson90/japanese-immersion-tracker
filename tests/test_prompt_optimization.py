@@ -1,0 +1,405 @@
+import json
+from unittest.mock import patch
+
+import dspy
+import pytest
+
+from src import prompt_optimization
+from src.prompt_optimization import (
+    JournalExtractor,
+    configure_ollama_lm,
+    date_score,
+    dspy_metric,
+    ensure_ollama_lm_configured,
+    evaluate_module,
+    load_dataset,
+    match_records,
+    medium_score,
+    minutes_score,
+    normalize_title,
+    parse_predicted_json,
+    record_score,
+    score_entry,
+    score_prediction,
+    title_score,
+)
+
+
+@pytest.fixture(autouse=True)
+def reset_ollama_configured_flag():
+    prompt_optimization._configured = False
+    yield
+    prompt_optimization._configured = False
+
+
+def record(title="Fire Force", medium="anime", minutes=45, date="2026-01-01"):
+    return {"title": title, "medium": medium, "minutes": minutes, "date": date}
+
+
+# --- normalize_title / title_score (Decision 9) ---
+
+
+def test_normalize_title_ignores_case_spacing_and_punctuation():
+    assert normalize_title("  Fire  Force!! ") == normalize_title("fire force")
+
+
+def test_normalize_title_strips_diacritics_but_keeps_kanji():
+    assert normalize_title("Reënde Kingdom") == normalize_title("Reende Kingdom")
+    assert normalize_title("夜の道標") == "夜の道標"
+
+
+def test_title_score_matches_after_normalization():
+    assert title_score("Fire Force", "  fire force") == 1.0
+
+
+def test_title_score_both_null_is_a_match():
+    assert title_score(None, None) == 1.0
+
+
+def test_title_score_null_expected_but_predicted_present_is_wrong():
+    assert title_score(None, "Fire Force") == 0.0
+
+
+def test_title_score_mismatch_is_zero():
+    assert title_score("Fire Force", "Fire Emblem") == 0.0
+
+
+# --- medium_score ---
+
+
+def test_medium_score_case_insensitive_match():
+    assert medium_score("anime", "Anime") == 1.0
+
+
+def test_medium_score_mismatch_is_zero():
+    assert medium_score("anime", "manga") == 0.0
+
+
+def test_medium_score_missing_prediction_is_zero():
+    assert medium_score("anime", None) == 0.0
+
+
+# --- minutes_score (Decision 10: fixed 5-minute window) ---
+
+
+def test_minutes_score_exact_match():
+    assert minutes_score(45, 45) == 1.0
+
+
+def test_minutes_score_within_tolerance():
+    assert minutes_score(45, 50) == 1.0
+    assert minutes_score(45, 40) == 1.0
+
+
+def test_minutes_score_outside_tolerance():
+    assert minutes_score(45, 51) == 0.0
+    assert minutes_score(45, 39) == 0.0
+
+
+def test_minutes_score_both_null_is_a_match():
+    assert minutes_score(None, None) == 1.0
+
+
+def test_minutes_score_one_null_is_wrong():
+    assert minutes_score(45, None) == 0.0
+    assert minutes_score(None, 45) == 0.0
+
+
+# --- date_score ---
+
+
+def test_date_score_exact_match():
+    assert date_score("2026-01-01", "2026-01-01") == 1.0
+
+
+def test_date_score_mismatch():
+    assert date_score("2026-01-01", "2026-01-02") == 0.0
+
+
+# --- record_score (Decision 4/8: weighted partial credit) ---
+
+
+def test_record_score_perfect_match_is_one():
+    assert record_score(record(), record()) == 1.0
+
+
+def test_record_score_wrong_date_only_is_partial_credit():
+    expected = record(date="2026-01-01")
+    predicted = record(date="2026-01-02")
+    score = record_score(expected, predicted)
+    assert 0.0 < score < 1.0
+
+
+def test_record_score_everything_wrong_is_zero():
+    expected = record(title="A", medium="anime", minutes=10, date="2026-01-01")
+    predicted = record(title="B", medium="novel", minutes=200, date="2026-06-01")
+    assert record_score(expected, predicted) == 0.0
+
+
+# --- match_records (Decision 6: best-match pairing) ---
+
+
+def test_match_records_pairs_by_title_similarity():
+    expected = [record(title="Fire Force"), record(title="Fire Emblem")]
+    predicted = [record(title="Fire Emblem"), record(title="Fire Force")]
+
+    pairs, missing, extra = match_records(expected, predicted)
+
+    assert set(pairs) == {(0, 1), (1, 0)}
+    assert missing == []
+    assert extra == []
+
+
+def test_match_records_reports_missing_and_extra():
+    expected = [record(title="Fire Force"), record(title="Monster")]
+    predicted = [record(title="Fire Force")]
+
+    pairs, missing, extra = match_records(expected, predicted)
+
+    assert pairs == [(0, 0)]
+    assert missing == [1]
+    assert extra == []
+
+
+def test_match_records_handles_repeated_null_titles_by_date():
+    expected = [
+        record(title=None, date="2026-01-01"),
+        record(title=None, date="2026-01-05"),
+    ]
+    predicted = [
+        record(title=None, date="2026-01-05"),
+        record(title=None, date="2026-01-01"),
+    ]
+
+    pairs, _missing, _extra = match_records(expected, predicted)
+
+    assert set(pairs) == {(0, 1), (1, 0)}
+
+
+# --- score_entry (Decision 11: F1-style missing/extra penalty) ---
+
+
+def test_score_entry_perfect_match_is_one():
+    records = [record(title="Fire Force"), record(title="Monster")]
+    assert score_entry(records, records) == 1.0
+
+
+def test_score_entry_both_empty_is_one():
+    assert score_entry([], []) == 1.0
+
+
+def test_score_entry_missing_record_lowers_score():
+    expected = [record(title="Fire Force"), record(title="Monster")]
+    predicted = [record(title="Fire Force")]
+    assert 0.0 < score_entry(expected, predicted) < 1.0
+
+
+def test_score_entry_hallucinated_extra_record_lowers_score():
+    expected = [record(title="Fire Force")]
+    predicted = [record(title="Fire Force"), record(title="Monster")]
+    assert 0.0 < score_entry(expected, predicted) < 1.0
+
+
+def test_score_entry_hallucinating_from_nothing_is_zero():
+    assert score_entry([], [record()]) == 0.0
+
+
+def test_score_entry_missing_everything_is_zero():
+    assert score_entry([record()], []) == 0.0
+
+
+# --- parse_predicted_json / score_prediction (Decision 7) ---
+
+
+def test_parse_predicted_json_valid_list():
+    records, valid = parse_predicted_json('[{"title": "A"}]')
+    assert valid is True
+    assert records == [{"title": "A"}]
+
+
+def test_parse_predicted_json_invalid_syntax_is_invalid():
+    records, valid = parse_predicted_json('[{"title": "A"}')  # missing closing bracket
+
+    assert valid is False
+    assert records == []
+
+
+def test_parse_predicted_json_non_list_is_invalid():
+    records, valid = parse_predicted_json('{"title": "A"}')
+
+    assert valid is False
+    assert records == []
+
+
+def test_score_prediction_invalid_json_scores_zero_regardless_of_expected():
+    result = score_prediction([], "not json at all")
+
+    assert result == {"score": 0.0, "valid_json": False}
+
+
+def test_score_prediction_valid_json_scores_content():
+    expected = [record(title="Fire Force")]
+    raw_text = '[{"title": "Fire Force", "medium": "anime", "minutes": 45, "date": "2026-01-01"}]'
+
+    result = score_prediction(expected, raw_text)
+
+    assert result == {"score": 1.0, "valid_json": True}
+
+
+# --- JournalExtractor / dspy_metric / load_dataset ---
+# These mock the LM (dspy.utils.DummyLM) per the Unit test approach in
+# adr/homework_10.md, so no local model or Ollama server is needed.
+
+
+def test_journal_extractor_wires_inputs_to_the_lm_and_returns_its_output():
+    canned_json = '[{"title": "Fire Force", "medium": "anime", "minutes": 45, "date": "2026-01-01"}]'
+    lm = dspy.utils.DummyLM([{"entries_json": canned_json}])
+
+    with dspy.context(lm=lm):
+        prediction = JournalExtractor()(
+            today="2026-01-01", entry="Watched Fire Force for 45 minutes."
+        )
+
+    assert prediction.entries_json == canned_json
+
+
+def test_dspy_metric_scores_prediction_against_example_expected():
+    example = dspy.Example(
+        today="2026-01-01",
+        entry="Watched Fire Force for 45 minutes.",
+        expected=[record(title="Fire Force")],
+    ).with_inputs("today", "entry")
+    prediction = dspy.Prediction(
+        entries_json='[{"title": "Fire Force", "medium": "anime", "minutes": 45, "date": "2026-01-01"}]'
+    )
+
+    assert dspy_metric(example, prediction) == 1.0
+
+
+def test_dspy_metric_scores_invalid_json_as_zero():
+    example = dspy.Example(
+        today="2026-01-01", entry="...", expected=[record()]
+    ).with_inputs("today", "entry")
+    prediction = dspy.Prediction(entries_json="not json")
+
+    assert dspy_metric(example, prediction) == 0.0
+
+
+def test_load_dataset_splits_examples_and_carries_expected(tmp_path):
+    cases = [
+        {
+            "id": "case_0",
+            "split": "train",
+            "today": "2026-01-01",
+            "entry": "Watched Fire Force for 45 minutes.",
+            "expected": [record(title="Fire Force")],
+        },
+        {
+            "id": "case_1",
+            "split": "test",
+            "today": "2026-02-01",
+            "entry": "Read Monster for 30 minutes.",
+            "expected": [
+                record(title="Monster", medium="manga", minutes=30, date="2026-02-01")
+            ],
+        },
+    ]
+    dataset_path = tmp_path / "journal_dataset.json"
+    dataset_path.write_text(json.dumps(cases))
+
+    splits = load_dataset(dataset_path)
+
+    assert len(splits["train"]) == 1
+    assert len(splits["validation"]) == 0
+    assert len(splits["test"]) == 1
+    assert splits["train"][0].today == "2026-01-01"
+    assert splits["train"][0].expected == [record(title="Fire Force")]
+    assert set(splits["train"][0].inputs().keys()) == {"today", "entry"}
+
+
+def test_load_dataset_rejects_unknown_split(tmp_path):
+    cases = [
+        {"id": "case_0", "split": "bogus", "today": "x", "entry": "x", "expected": []}
+    ]
+    dataset_path = tmp_path / "journal_dataset.json"
+    dataset_path.write_text(json.dumps(cases))
+
+    with pytest.raises(KeyError):
+        load_dataset(dataset_path)
+
+
+def test_evaluate_module_reports_mean_score_and_invalid_json_rate():
+    examples = [
+        dspy.Example(
+            today="2026-01-01",
+            entry="Watched Fire Force for 45 minutes.",
+            expected=[record(title="Fire Force")],
+        ).with_inputs("today", "entry"),
+        dspy.Example(
+            today="2026-01-02",
+            entry="Something unparseable happened.",
+            expected=[record(title="Fire Force")],
+        ).with_inputs("today", "entry"),
+    ]
+    lm = dspy.utils.DummyLM(
+        [
+            {
+                "entries_json": '[{"title": "Fire Force", "medium": "anime", "minutes": 45, "date": "2026-01-01"}]'
+            },
+            {"entries_json": "not valid json"},
+        ]
+    )
+
+    with dspy.context(lm=lm):
+        result = evaluate_module(JournalExtractor(), examples)
+
+    assert result == {"mean_score": 0.5, "invalid_json_rate": 0.5}
+
+
+# --- configure_ollama_lm (Decision 18) ---
+# Only constructs dspy.LM/dspy.ChatAdapter objects; doesn't call Ollama, so
+# this is safe and fast without a running server.
+
+
+def test_configure_ollama_lm_points_at_the_given_model_and_server():
+    lm, _adapter = configure_ollama_lm(
+        model="some-model", api_base="http://example.invalid:1234/v1"
+    )
+
+    assert lm.model == "openai/some-model"
+    assert lm.kwargs["api_base"] == "http://example.invalid:1234/v1"
+
+
+def test_configure_ollama_lm_allows_the_json_adapter_fallback():
+    _lm, adapter = configure_ollama_lm()
+
+    assert adapter.use_json_adapter_fallback is True
+
+
+def test_configure_ollama_lm_sets_the_global_dspy_config():
+    lm, adapter = configure_ollama_lm()
+
+    assert dspy.settings.lm is lm
+    assert dspy.settings.adapter is adapter
+
+
+# --- ensure_ollama_lm_configured ---
+# extraction.py and ask_llama.py each run on their own QThread, and DSPy
+# only lets the thread that first configured it change it again - so a
+# second caller must not reach dspy.configure() a second time.
+
+
+def test_ensure_ollama_lm_configured_configures_on_first_call():
+    with patch("src.prompt_optimization.configure_ollama_lm") as fake_configure:
+        ensure_ollama_lm_configured()
+
+    fake_configure.assert_called_once()
+
+
+def test_ensure_ollama_lm_configured_is_a_no_op_on_later_calls():
+    with patch("src.prompt_optimization.configure_ollama_lm") as fake_configure:
+        ensure_ollama_lm_configured()
+        ensure_ollama_lm_configured()
+        ensure_ollama_lm_configured()
+
+    fake_configure.assert_called_once()

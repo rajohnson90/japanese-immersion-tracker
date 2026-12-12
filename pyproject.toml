@@ -1,0 +1,24 @@
+[project]
+name = "japanese-immersion-tracker"
+version = "0.1.0"
+description = "LLM-powered journal for logging Japanese immersion, with a read-only text-to-SQL question feature."
+readme = "README.md"
+requires-python = ">=3.12"
+# Only what the copied front end and its backend modules import.
+# (Versions match the homework repo this code came from.)
+dependencies = [
+    "dspy[optuna]>=3.5.0",
+    "httpx>=0.28.1",
+    "pyside6>=6.12.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "pytest-qt>=4.5.0",
+    "ruff>=0.16.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

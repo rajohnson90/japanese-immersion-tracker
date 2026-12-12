@@ -1,0 +1,902 @@
+[
+  {
+    "title": "Monster",
+    "medium": "anime",
+    "minutes": 150,
+    "date": "2026-01-02"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 30,
+    "date": "2026-01-02"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 30,
+    "date": "2026-01-05"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 90,
+    "date": "2026-01-06"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 150,
+    "date": "2026-01-08"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 150,
+    "date": "2026-01-10"
+  },
+  {
+    "title": "Ace Attorney Investigations: Miles Edgeworth",
+    "medium": "game",
+    "minutes": 78,
+    "date": "2026-01-12"
+  },
+  {
+    "title": "Ace Attorney Investigations: Miles Edgeworth",
+    "medium": "game",
+    "minutes": 54,
+    "date": "2026-01-14"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 25,
+    "date": "2026-01-14"
+  },
+  {
+    "title": "Ace Attorney Investigations: Miles Edgeworth",
+    "medium": "game",
+    "minutes": 45,
+    "date": "2026-01-22"
+  },
+  {
+    "title": "Ace Attorney Investigations: Miles Edgeworth",
+    "medium": "game",
+    "minutes": 98,
+    "date": "2026-01-22"
+  },
+  {
+    "title": "Sentenced to Be a Hero",
+    "medium": "anime",
+    "minutes": 26,
+    "date": "2026-01-22"
+  },
+  {
+    "title": "Fire Force",
+    "medium": "anime",
+    "minutes": 50,
+    "date": "2026-01-26"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 2",
+    "medium": "novel",
+    "minutes": 25,
+    "date": "2026-01-26"
+  },
+  {
+    "title": "Ace Attorney Investigations: Miles Edgeworth",
+    "medium": "game",
+    "minutes": 85,
+    "date": "2026-01-26"
+  },
+  {
+    "title": "Hell's Paradise: Jigokuraku",
+    "medium": "anime",
+    "minutes": 90,
+    "date": "2026-01-27"
+  },
+  {
+    "title": "Ace Attorney Investigations: Miles Edgeworth",
+    "medium": "game",
+    "minutes": 30,
+    "date": "2026-01-27"
+  },
+  {
+    "title": "Sentenced to Be a Hero",
+    "medium": "anime",
+    "minutes": 25,
+    "date": "2026-01-29"
+  },
+  {
+    "title": "Hell's Paradise: Jigokuraku",
+    "medium": "anime",
+    "minutes": 60,
+    "date": "2026-01-29"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 4",
+    "medium": "novel",
+    "minutes": 85,
+    "date": "2026-01-29"
+  },
+  {
+    "title": "Hell's Paradise: Jigokuraku",
+    "medium": "anime",
+    "minutes": 37,
+    "date": "2026-01-30"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 4",
+    "medium": "novel",
+    "minutes": 51,
+    "date": "2026-01-30"
+  },
+  {
+    "title": "Hell's Paradise: Jigokuraku",
+    "medium": "anime",
+    "minutes": 96,
+    "date": "2026-01-31"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 4",
+    "medium": "novel",
+    "minutes": 170,
+    "date": "2026-01-31"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 4",
+    "medium": "novel",
+    "minutes": 110,
+    "date": "2026-02-01"
+  },
+  {
+    "title": "Fire Force",
+    "medium": "anime",
+    "minutes": 60,
+    "date": "2026-02-01"
+  },
+  {
+    "title": "灰と幻想のグリムガル, Vol. 4",
+    "medium": "novel",
+    "minutes": 150,
+    "date": "2026-02-02"
+  },
+  {
+    "title": "Fire Force",
+    "medium": "anime",
+    "minutes": 30,
+    "date": "2026-02-02"
+  },
+  {
+    "title": "夜の道標",
+    "medium": "novel",
+    "minutes": 196,
+    "date": "2026-02-03"
+  },
+  {
+    "title": "Re:Zero − Starting Life in Another World",
+    "medium": "anime",
+    "minutes": 24,
+    "date": "2026-04-15"
+  },
+  {
+    "title": "The Ramparts of Ice",
+    "medium": "anime",
+    "minutes": 24,
+    "date": "2026-04-15"
+  },
+  {
+    "title": "AI: The Somnium Files",
+    "medium": "game",
+    "minutes": 30,
+    "date": "2026-04-15"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 30,
+    "date": "2026-04-16"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 85,
+    "date": "2026-04-17"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 66,
+    "date": "2026-04-22"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 33,
+    "date": "2026-04-22"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 11,
+    "date": "2026-04-22"
+  },
+  {
+    "title": "AI: The Somnium Files",
+    "medium": "game",
+    "minutes": 360,
+    "date": "2026-05-05"
+  },
+  {
+    "title": "AI: The Somnium Files",
+    "medium": "game",
+    "minutes": 320,
+    "date": "2026-05-06"
+  },
+  {
+    "title": "AI: The Somnium Files",
+    "medium": "game",
+    "minutes": 260,
+    "date": "2026-05-07"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 150,
+    "date": "2026-05-08"
+  },
+  {
+    "title": "AI: The Somnium Files",
+    "medium": "game",
+    "minutes": 260,
+    "date": "2026-05-09"
+  },
+  {
+    "title": "Yomi no Tsugai",
+    "medium": "anime",
+    "minutes": 30,
+    "date": "2026-05-12"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 99,
+    "date": "2026-05-12"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 30,
+    "date": "2026-05-13"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 95,
+    "date": "2026-05-13"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 40,
+    "date": "2026-05-14"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 76,
+    "date": "2026-05-16"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 253,
+    "date": "2026-05-17"
+  },
+  {
+    "title": "Yomi no Tsugai",
+    "medium": "anime",
+    "minutes": 25,
+    "date": "2026-05-17"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 103,
+    "date": "2026-05-18"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 88,
+    "date": "2026-05-18"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 152,
+    "date": "2026-05-24"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 68,
+    "date": "2026-05-25"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 38,
+    "date": "2026-05-26"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 72,
+    "date": "2026-05-27"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 44,
+    "date": "2026-05-27"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 34,
+    "date": "2026-05-28"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 44,
+    "date": "2026-05-28"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 121,
+    "date": "2026-05-29"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 111,
+    "date": "2026-06-03"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 119,
+    "date": "2026-06-10"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 447,
+    "date": "2026-06-11"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 296,
+    "date": "2026-06-12"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 140,
+    "date": "2026-06-13"
+  },
+  {
+    "title": "Tales of Vesperia",
+    "medium": "game",
+    "minutes": 68,
+    "date": "2026-06-17"
+  },
+  {
+    "title": "Mahou Shoujo Majo Saiban",
+    "medium": "game",
+    "minutes": 77,
+    "date": "2026-07-02"
+  },
+  {
+    "title": "Mahou Shoujo Majo Saiban",
+    "medium": "game",
+    "minutes": 135,
+    "date": "2026-07-07"
+  },
+  {
+    "title": "Mahou Shoujo Majo Saiban",
+    "medium": "game",
+    "minutes": 38,
+    "date": "2026-07-08"
+  },
+  {
+    "title": "Mahou Shoujo Majo Saiban",
+    "medium": "game",
+    "minutes": 322,
+    "date": "2026-07-09"
+  },
+  {
+    "title": "Mahou Shoujo Majo Saiban",
+    "medium": "game",
+    "minutes": 219,
+    "date": "2026-07-10"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 54,
+    "date": "2026-07-11"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 59,
+    "date": "2026-07-12"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 151,
+    "date": "2026-07-19"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 94,
+    "date": "2026-07-20"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 52,
+    "date": "2026-07-21"
+  },
+  {
+    "title": "The Apothecary Diaries, Vol. 4",
+    "medium": "novel",
+    "minutes": 34,
+    "date": "2026-07-21"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 31,
+    "date": "2026-07-21"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 151,
+    "date": "2026-07-23"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 204,
+    "date": "2026-07-24"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 199,
+    "date": "2026-07-25"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 25,
+    "date": "2026-07-25"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 182,
+    "date": "2026-07-26"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 131,
+    "date": "2026-07-27"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 54,
+    "date": "2026-07-27"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 51,
+    "date": "2026-07-28"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 61,
+    "date": "2026-07-29"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 146,
+    "date": "2026-07-30"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 69,
+    "date": "2026-07-30"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 155,
+    "date": "2026-08-02"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 45,
+    "date": "2026-08-03"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 22,
+    "date": "2026-08-04"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 38,
+    "date": "2026-08-05"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 28,
+    "date": "2026-08-07"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 78,
+    "date": "2026-08-09"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 48,
+    "date": "2026-08-10"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 26,
+    "date": "2026-08-11"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 201,
+    "date": "2026-08-12"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 25,
+    "date": "2026-08-15"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 23,
+    "date": "2026-08-16"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 55,
+    "date": "2026-08-17"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 51,
+    "date": "2026-08-17"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 50,
+    "date": "2026-08-18"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 8,
+    "date": "2026-08-19"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 37,
+    "date": "2026-08-19"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 54,
+    "date": "2026-08-20"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 63,
+    "date": "2026-08-21"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 46,
+    "date": "2026-08-22"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 105,
+    "date": "2026-08-23"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 22,
+    "date": "2026-08-23"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 37,
+    "date": "2026-08-24"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 66,
+    "date": "2026-08-24"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 178,
+    "date": "2026-08-25"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 24,
+    "date": "2026-08-25"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 73,
+    "date": "2026-08-26"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 72,
+    "date": "2026-08-26"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 49,
+    "date": "2026-08-27"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 48,
+    "date": "2026-08-27"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 29,
+    "date": "2026-08-28"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 140,
+    "date": "2026-08-29"
+  },
+  {
+    "title": null,
+    "medium": "novel",
+    "minutes": 40,
+    "date": "2026-08-31"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 23,
+    "date": "2026-08-31"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 27,
+    "date": "2026-09-01"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 45,
+    "date": "2026-09-02"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 60,
+    "date": "2026-09-04"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 75,
+    "date": "2026-09-05"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 23,
+    "date": "2026-09-06"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 23,
+    "date": "2026-09-07"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 23,
+    "date": "2026-09-08"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 51,
+    "date": "2026-09-09"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 208,
+    "date": "2026-09-10"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 38,
+    "date": "2026-09-11"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 18,
+    "date": "2026-09-11"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 34,
+    "date": "2026-09-12"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 36,
+    "date": "2026-09-13"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 57,
+    "date": "2026-09-14"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 49,
+    "date": "2026-09-15"
+  },
+  {
+    "title": null,
+    "medium": "manga",
+    "minutes": 26,
+    "date": "2026-09-18"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 150,
+    "date": "2026-09-17"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 450,
+    "date": "2026-09-18"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 555,
+    "date": "2026-09-19"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 49,
+    "date": "2026-09-19"
+  },
+  {
+    "title": null,
+    "medium": "game",
+    "minutes": 600,
+    "date": "2026-09-20"
+  },
+  {
+    "title": null,
+    "medium": "anime",
+    "minutes": 22,
+    "date": "2026-09-20"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 255,
+    "date": "2026-09-21"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 180,
+    "date": "2026-09-22"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 255,
+    "date": "2026-09-23"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 270,
+    "date": "2026-09-24"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 135,
+    "date": "2026-09-25"
+  },
+  {
+    "title": "Fire Emblem: Fortune's Weave",
+    "medium": "game",
+    "minutes": 75,
+    "date": "2026-09-27"
+  }
+]
