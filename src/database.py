@@ -30,11 +30,26 @@ def init_db(connection: sqlite3.Connection) -> None:
             journal_entry_id INTEGER NOT NULL REFERENCES journal_entry(id),
             title TEXT,
             timestamp TEXT NOT NULL,
+            time_of_day TEXT,
             duration INTEGER NOT NULL,
             medium TEXT NOT NULL
         )
     """)
+    _migrate_add_time_of_day(connection)
     connection.commit()
+
+
+TIME_OF_DAY_OPTIONS = ["morning", "afternoon", "night"]
+
+
+def _migrate_add_time_of_day(connection: sqlite3.Connection) -> None:
+    """Databases created before time_of_day existed get the column added
+    (nullable, so existing rows become NULL, which the evaluation treats as
+    "unknown time of day"). A no-op when the column is already there.
+    """
+    columns = [row[1] for row in connection.execute("PRAGMA table_info(immersion_event)")]
+    if "time_of_day" not in columns:
+        connection.execute("ALTER TABLE immersion_event ADD COLUMN time_of_day TEXT")
 
 
 def save_journal_entry(
@@ -51,14 +66,15 @@ def save_journal_entry(
     connection.executemany(
         """
         INSERT INTO immersion_event
-            (journal_entry_id, title, timestamp, duration, medium)
-        VALUES (?, ?, ?, ?, ?)
+            (journal_entry_id, title, timestamp, time_of_day, duration, medium)
+        VALUES (?, ?, ?, ?, ?, ?)
         """,
         [
             (
                 journal_entry_id,
                 entry["title"],
                 entry["date"],
+                entry.get("time_of_day"),
                 entry["minutes"],
                 entry["medium"],
             )

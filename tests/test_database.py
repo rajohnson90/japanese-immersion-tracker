@@ -30,6 +30,7 @@ def test_init_db_creates_immersion_event_table(connection):
         "journal_entry_id",
         "title",
         "timestamp",
+        "time_of_day",
         "duration",
         "medium",
     ]
@@ -38,6 +39,44 @@ def test_init_db_creates_immersion_event_table(connection):
 def test_init_db_is_idempotent(connection):
     database.init_db(connection)
     database.init_db(connection)
+
+
+def test_init_db_adds_time_of_day_to_an_old_database():
+    old = sqlite3.connect(":memory:")
+    old.execute("CREATE TABLE journal_entry (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                "journal_text TEXT NOT NULL, timestamp TEXT NOT NULL)")
+    old.execute("CREATE TABLE immersion_event (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                "journal_entry_id INTEGER NOT NULL REFERENCES journal_entry(id), "
+                "title TEXT, timestamp TEXT NOT NULL, duration INTEGER NOT NULL, "
+                "medium TEXT NOT NULL)")
+    old.execute("INSERT INTO journal_entry (journal_text, timestamp) VALUES ('x', '2026-01-01')")
+    old.execute("INSERT INTO immersion_event (journal_entry_id, title, timestamp, duration, medium) "
+                "VALUES (1, 'A', '2026-01-01', 30, 'anime')")
+
+    database.init_db(old)
+    database.init_db(old)  # running again must not fail
+
+    assert old.execute("SELECT title, time_of_day, duration FROM immersion_event").fetchall() == [
+        ("A", None, 30)
+    ]
+    old.close()
+
+
+def test_save_journal_entry_stores_time_of_day_and_defaults_to_null(connection):
+    database.save_journal_entry(
+        connection,
+        "x",
+        "2026-12-05",
+        [
+            {"title": "A", "medium": "anime", "minutes": 20, "date": "2026-12-05",
+             "time_of_day": "night"},
+            {"title": "B", "medium": "novel", "minutes": 30, "date": "2026-12-05"},
+        ],
+    )
+    rows = connection.execute(
+        "SELECT title, time_of_day FROM immersion_event ORDER BY id"
+    ).fetchall()
+    assert rows == [("A", "night"), ("B", None)]
 
 
 # --- save_journal_entry ---
