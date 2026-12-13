@@ -38,6 +38,15 @@ The schema decision above was not in the original 300-case dataset or the saved 
 - **Dataset:** `scripts/add_time_of_day.py` relabeled `data/journal_dataset.json` once. 141 of 300 cases now mention a time of day ("... for 41 minutes today before bed."), spread across train, validation and test (66, 37, 38). Every expected record has a `time_of_day` of morning, afternoon, night, or null. Entry order, splits and all other fields are unchanged. Multi-record entries only get phrases when each sentence can be tied to one record; otherwise they stay null.
 - **Metric:** `time_of_day` is scored by exact bucket match (null matches null; guessing a bucket that was not stated, or missing one that was, scores 0). Weights are now title 0.30, minutes 0.25, medium 0.20, date 0.15, time_of_day 0.10 (the old weights were 0.35, 0.30, 0.20, 0.15). Because null matches null, scores on the same predictions are slightly higher than before, so old and new scores are not directly comparable.
 - **Prompt:** the `ExtractJournalEntries` signature lists `time_of_day`. DSPy loads the saved instructions and demos over the signature, so the saved prompt only changes after MIPROv2 is run again with `scripts/optimize_extraction.py`.
+- **Re-optimization (2026-12-13, `scripts/optimize_extraction.py`, Llama 3.1 8B q4_K_M, temperature 0):**
+
+  | Run | Validation (75) | Test (75, run once) | Invalid JSON |
+  |---|---|---|---|
+  | un-optimized signature | 0.725 | not run | not recorded |
+  | `--auto light` | 0.832 | 0.858 | 0.0% |
+  | `--auto medium` (saved) | **0.868** | **0.900** | 0.0% |
+
+  The saved `data/optimized_journal_extractor.json` is the medium run. Its instructions name the time of day and give a worked example (`at 9:30am` becomes `morning`); it kept no few-shot demos. The light run's test score is not a clean second test, since the test split was scored once per run, so treat 0.900 as the figure of record and the light run as a debugging step. Scores use the new weights, so they are not comparable to the homework scores. The score is one number across all fields, so it does not show how well `time_of_day` alone is extracted; that would need a per-field breakdown.
 - **Application:** `extract_journal_entries` keeps only morning, afternoon, night or null (anything else, such as "evening", becomes null). The validation window has a "Time of day" dropdown (Not specified, Morning, Afternoon, Night), and saving writes it to `immersion_event.time_of_day`.
 
 ## Implementation notes
