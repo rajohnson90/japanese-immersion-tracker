@@ -22,7 +22,11 @@ from PySide6.QtWidgets import (
 )
 
 from src import database
-from src.extraction_schema import MEDIUM_OPTIONS
+from src.extraction_schema import (
+    MEDIUM_OPTIONS,
+    TIME_OF_DAY_OPTIONS,
+    clean_time_of_day,
+)
 from src.ui_theme import (
     BASE_STYLE_SHEET,
     FIELD_LABEL_STYLE,
@@ -121,6 +125,16 @@ class ImmersionEntryRow(QWidget):
         self.date_edit.setCalendarPopup(True)
         self.date_edit.setDate(QDate.fromString(entry["date"], "yyyy-MM-dd"))
 
+        self.time_of_day_combo = ScrollSafeComboBox()
+        self.time_of_day_combo.addItem("Not specified", None)
+        for bucket in TIME_OF_DAY_OPTIONS:
+            self.time_of_day_combo.addItem(bucket.capitalize(), bucket)
+        self.time_of_day_combo.setCurrentIndex(
+            max(0, self.time_of_day_combo.findData(clean_time_of_day(entry.get("time_of_day"))))
+        )
+        self.time_of_day_combo.setMinimumWidth(110)
+        self.time_of_day_combo.view().setMinimumWidth(110)
+
         self.duration_input = WheelDisabledSpinBox()
         self.duration_input.setRange(0, 1000)
         self.duration_input.setSuffix(" min")
@@ -136,6 +150,7 @@ class ImmersionEntryRow(QWidget):
         bottom_row.setContentsMargins(0, 0, 0, 0)
         bottom_row.setSpacing(8)
         bottom_row.addLayout(_labeled_field("Date", self.date_edit))
+        bottom_row.addLayout(_labeled_field("Time of day", self.time_of_day_combo))
         bottom_row.addLayout(_labeled_field("Duration", self.duration_input))
 
         layout = QVBoxLayout(self)
@@ -152,6 +167,7 @@ class ImmersionEntryRow(QWidget):
             "medium": self.medium_combo.currentData(),
             "minutes": self.duration_input.value(),
             "date": self.date_edit.date().toString("yyyy-MM-dd"),
+            "time_of_day": self.time_of_day_combo.currentData(),
         }
 
     def resizeEvent(self, event):

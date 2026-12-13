@@ -39,9 +39,6 @@ def init_db(connection: sqlite3.Connection) -> None:
     connection.commit()
 
 
-TIME_OF_DAY_OPTIONS = ["morning", "afternoon", "night"]
-
-
 def _migrate_add_time_of_day(connection: sqlite3.Connection) -> None:
     """Databases created before time_of_day existed get the column added
     (nullable, so existing rows become NULL, which the evaluation treats as

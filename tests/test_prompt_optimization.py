@@ -21,6 +21,7 @@ from src.prompt_optimization import (
     record_score,
     score_entry,
     score_prediction,
+    time_of_day_score,
     title_score,
 )
 
@@ -32,8 +33,20 @@ def reset_ollama_configured_flag():
     prompt_optimization._configured = False
 
 
-def record(title="Fire Force", medium="anime", minutes=45, date="2026-01-01"):
-    return {"title": title, "medium": medium, "minutes": minutes, "date": date}
+def record(
+    title="Fire Force",
+    medium="anime",
+    minutes=45,
+    date="2026-01-01",
+    time_of_day=None,
+):
+    return {
+        "title": title,
+        "medium": medium,
+        "minutes": minutes,
+        "date": date,
+        "time_of_day": time_of_day,
+    }
 
 
 # --- normalize_title / title_score (Decision 9) ---
@@ -131,9 +144,50 @@ def test_record_score_wrong_date_only_is_partial_credit():
 
 
 def test_record_score_everything_wrong_is_zero():
-    expected = record(title="A", medium="anime", minutes=10, date="2026-01-01")
-    predicted = record(title="B", medium="novel", minutes=200, date="2026-06-01")
+    expected = record(
+        title="A", medium="anime", minutes=10, date="2026-01-01", time_of_day="morning"
+    )
+    predicted = record(
+        title="B", medium="novel", minutes=200, date="2026-06-01", time_of_day="night"
+    )
     assert record_score(expected, predicted) == 0.0
+
+
+# --- time_of_day_score ---
+
+
+def test_time_of_day_score_matches_same_bucket_ignoring_case():
+    assert time_of_day_score("night", "Night") == 1.0
+
+
+def test_time_of_day_score_treats_missing_null_and_empty_as_the_same():
+    assert time_of_day_score(None, None) == 1.0
+    assert time_of_day_score(None, "") == 1.0
+    assert time_of_day_score("", None) == 1.0
+
+
+def test_time_of_day_score_penalizes_a_guess_when_none_was_stated():
+    assert time_of_day_score(None, "morning") == 0.0
+
+
+def test_time_of_day_score_penalizes_a_miss_when_one_was_stated():
+    assert time_of_day_score("morning", None) == 0.0
+    assert time_of_day_score("morning", "afternoon") == 0.0
+
+
+def test_record_score_without_a_time_of_day_key_still_scores_as_before():
+    old_style = {"title": "Fire Force", "medium": "anime", "minutes": 45, "date": "2026-01-01"}
+    assert record_score(old_style, dict(old_style)) == 1.0
+
+
+def test_record_score_wrong_time_of_day_only_loses_its_weight():
+    expected = record(time_of_day="morning")
+    predicted = record(time_of_day="night")
+    assert record_score(expected, predicted) == pytest.approx(0.90)
+
+
+def test_field_weights_sum_to_one():
+    assert sum(prompt_optimization.FIELD_WEIGHTS.values()) == pytest.approx(1.0)
 
 
 # --- match_records (Decision 6: best-match pairing) ---

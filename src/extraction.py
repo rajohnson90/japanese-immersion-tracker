@@ -9,6 +9,7 @@ src/prompt_optimization.py in homework 10.
 from datetime import datetime
 from pathlib import Path
 
+from src.extraction_schema import clean_time_of_day
 from src.prompt_optimization import (
     JournalExtractor,
     ensure_ollama_lm_configured,
@@ -36,4 +37,10 @@ def extract_journal_entries(entry_text: str, today: str | None = None) -> list[d
     module = _get_module()
     prediction = module(today=today, entry=entry_text)
     entries, valid_json = parse_predicted_json(prediction.entries_json)
-    return entries if valid_json else []
+    if not valid_json:
+        return []
+    for entry in entries:
+        # Always present, and always a valid bucket or None, so the rest of
+        # the app never sees a made-up value.
+        entry["time_of_day"] = clean_time_of_day(entry.get("time_of_day"))
+    return entries

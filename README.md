@@ -51,4 +51,4 @@ The app starts Ollama itself if it is not already running. Python 3.12 or newer 
 
 ## Status
 
-The database now has the `time_of_day` column (existing databases are migrated on startup; extraction does not fill it in yet, so new rows are NULL). The seeded evaluation databases, gold SQL for the 42 seed questions, and the baseline runner are in place. Next step: run the baseline against the 8B model and record it in `docs/finetuning.md`. Decisions so far are in `docs/adr/`.
+The database now has the `time_of_day` column (existing databases are migrated on startup; the validation window has a Time of day field and saves it). Extraction only fills it in after the prompt is re-optimized with `scripts/optimize_extraction.py` (see ADR 0001); until then new rows are NULL unless you pick a value. The seeded evaluation databases, gold SQL for the 42 seed questions, and the baseline runner are in place. Next step: run the baseline against the 8B model and record it in `docs/finetuning.md`. Decisions so far are in `docs/adr/`.

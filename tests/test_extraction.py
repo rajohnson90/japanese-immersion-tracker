@@ -29,7 +29,25 @@ def test_extract_journal_entries_parses_valid_json_from_the_module():
         str(extraction.OPTIMIZED_PROGRAM_PATH)
     )
     fake_module_instance.assert_called_once_with(today="2026-12-05", entry="some entry")
-    assert result == [{"title": "A"}]
+    assert result == [{"title": "A", "time_of_day": None}]
+
+
+def test_extract_journal_entries_keeps_valid_time_of_day_and_drops_invented_ones():
+    fake_module_instance = MagicMock(
+        return_value=MagicMock(
+            entries_json='[{"title": "A", "time_of_day": "Night"},'
+            ' {"title": "B", "time_of_day": "evening"},'
+            ' {"title": "C", "time_of_day": null},'
+            ' {"title": "D"}]'
+        )
+    )
+    with (
+        patch("src.extraction.ensure_ollama_lm_configured"),
+        patch("src.extraction.JournalExtractor", return_value=fake_module_instance),
+    ):
+        result = extraction.extract_journal_entries("some entry", today="2026-12-05")
+
+    assert [entry["time_of_day"] for entry in result] == ["night", None, None, None]
 
 
 def test_extract_journal_entries_returns_empty_list_on_invalid_json():

@@ -216,7 +216,43 @@ def test_to_dict_reflects_live_edits_not_the_original_entry(qtbot):
         "medium": "anime",
         "minutes": 99,
         "date": "2026-12-05",
+        "time_of_day": None,
     }
+
+
+def test_time_of_day_combo_defaults_to_not_specified_when_entry_has_none(qtbot):
+    row = ImmersionEntryRow(ENTRY)
+    qtbot.addWidget(row)
+
+    assert row.time_of_day_combo.currentText() == "Not specified"
+    assert row.time_of_day_combo.currentData() is None
+
+
+def test_time_of_day_combo_offers_only_the_three_buckets_plus_not_specified(qtbot):
+    row = ImmersionEntryRow(ENTRY)
+    qtbot.addWidget(row)
+
+    values = [
+        row.time_of_day_combo.itemData(i) for i in range(row.time_of_day_combo.count())
+    ]
+    assert values == [None, "morning", "afternoon", "night"]
+
+
+def test_time_of_day_combo_is_set_from_the_entry_and_edits_reach_to_dict(qtbot):
+    row = ImmersionEntryRow({**ENTRY, "time_of_day": "night"})
+    qtbot.addWidget(row)
+    assert row.time_of_day_combo.currentText() == "Night"
+    assert row.to_dict()["time_of_day"] == "night"
+
+    row.time_of_day_combo.setCurrentIndex(row.time_of_day_combo.findData("morning"))
+    assert row.to_dict()["time_of_day"] == "morning"
+
+
+def test_unknown_time_of_day_from_the_model_falls_back_to_not_specified(qtbot):
+    row = ImmersionEntryRow({**ENTRY, "time_of_day": "evening"})
+    qtbot.addWidget(row)
+
+    assert row.time_of_day_combo.currentData() is None
 
 
 # --- input validators: duration range is clamped by QSpinBox itself ---

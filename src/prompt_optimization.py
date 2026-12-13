@@ -6,7 +6,7 @@ model themselves (that's the caller's job via configure_ollama_lm), so they
 stay testable against dspy.utils.DummyLM instead of a live Ollama server
 (matching the Unit test approach in adr/homework_10.md).
 
-Schema (title, medium, minutes, date): see the "Beginning Prompt" in
+Schema (title, medium, minutes, date, time_of_day): see the "Beginning Prompt" in
 adr/homework_10.md. `count` was dropped from that prompt after Decision 5C
 settled on one record per episode instead of a count field.
 """
@@ -22,11 +22,17 @@ import dspy
 # Decision 8: title, minutes, and medium matter most to the user personally;
 # date is the odd one out. These exact numbers are an implementation default,
 # not something the ADR pinned down, so they're easy to retune later.
+#
+# time_of_day was added after the original weights were set (0.35/0.30/0.20/
+# 0.15). It takes 0.10 and the others were scaled down, keeping the same
+# order: title, minutes, medium, date, time_of_day. Both-null counts as a
+# match, so records without a time of day score the same as before.
 FIELD_WEIGHTS = {
-    "title": 0.35,
-    "minutes": 0.30,
+    "title": 0.30,
+    "minutes": 0.25,
     "medium": 0.20,
     "date": 0.15,
+    "time_of_day": 0.10,
 }
 
 # Decision 10: fixed 5-minute tolerance window.
@@ -91,6 +97,21 @@ def date_score(expected, predicted):
     return 1.0 if normalize_date(expected) == normalize_date(predicted) else 0.0
 
 
+def time_of_day_score(expected, predicted):
+    """Exact bucket match (morning, afternoon, night), case-insensitive.
+    Missing, null, and empty string all mean "not stated", so two of those
+    match each other, and a guessed bucket for an unstated one scores 0.
+    """
+
+    def clean(value):
+        if value is None:
+            return None
+        value = str(value).strip().lower()
+        return value or None
+
+    return 1.0 if clean(expected) == clean(predicted) else 0.0
+
+
 def record_score(expected, predicted):
     """Decision 4/8: weighted sum of per-field scores, each in [0, 1]."""
     scores = {
@@ -98,6 +119,9 @@ def record_score(expected, predicted):
         "medium": medium_score(expected.get("medium"), predicted.get("medium")),
         "minutes": minutes_score(expected.get("minutes"), predicted.get("minutes")),
         "date": date_score(expected.get("date"), predicted.get("date")),
+        "time_of_day": time_of_day_score(
+            expected.get("time_of_day"), predicted.get("time_of_day")
+        ),
     }
     return sum(FIELD_WEIGHTS[field] * value for field, value in scores.items())
 
@@ -211,6 +235,8 @@ class ExtractJournalEntries(dspy.Signature):
     - medium (one of: novel, manga, anime, drama, film, game, other)
     - minutes (integer, or null if not stated)
     - date (YYYY-MM-DD)
+    - time_of_day (morning, afternoon, or night, or null if no time of day
+      is stated)
 
     Return only the JSON.
     """

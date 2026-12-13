@@ -12,16 +12,18 @@
         "title": "あかね噺",
         "medium": "anime",
         "minutes": 165,
-        "date": "2026-05-23"
+        "date": "2026-05-23",
+        "time_of_day": "night"
       },
       {
         "title": "あかね噺",
         "medium": "anime",
         "minutes": 71,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Back on May 23 watched あかね噺 for 165 minutes. Watched あかね噺 for 71 minutes yesterday."
+    "entry": "Back on May 23 watched あかね噺 for 165 minutes at 11:30pm. Watched あかね噺 for 71 minutes yesterday before work."
   },
   {
     "id": "case_0001",
@@ -36,7 +38,8 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Hell's Paradise: Jigokuraku for 37 minutes yesterday."
@@ -54,34 +57,39 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 44,
-        "date": "2026-05-28"
+        "date": "2026-05-28",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 34,
-        "date": "2026-05-28"
+        "date": "2026-05-28",
+        "time_of_day": null
       },
       {
         "title": "僕のヒーローアカデミア",
         "medium": "anime",
         "minutes": 175,
-        "date": "2026-06-02"
+        "date": "2026-06-02",
+        "time_of_day": "afternoon"
       },
       {
         "title": null,
         "medium": "game",
         "minutes": 121,
-        "date": "2026-05-29"
+        "date": "2026-05-29",
+        "time_of_day": "night"
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 111,
-        "date": "2026-06-03"
+        "date": "2026-06-03",
+        "time_of_day": null
       }
     ],
-    "entry": "Last Thursday played Tales of Vesperia for 44 minutes. Watched a bit of anime for 34 minutes last Thursday. Played some video games for 121 minutes on Friday. On Tuesday watched 僕のヒーローアカデミア for 175 minutes. Watched an anime for 111 minutes yesterday."
+    "entry": "Last Thursday played Tales of Vesperia for 44 minutes. Watched a bit of anime for 34 minutes last Thursday. Played some video games for 121 minutes on Friday at night. On Tuesday watched 僕のヒーローアカデミア for 175 minutes after lunch. Watched an anime for 111 minutes yesterday."
   },
   {
     "id": "case_0003",
@@ -96,7 +104,8 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 175,
-        "date": "2026-07-05"
+        "date": "2026-07-05",
+        "time_of_day": null
       }
     ],
     "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 175 minutes today. Planning to read Silver Spoon next."
@@ -114,13 +123,15 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 150,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": null
       },
       {
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 75,
-        "date": "2026-09-27"
+        "date": "2026-09-27",
+        "time_of_day": null
       }
     ],
     "entry": "Played Fire Emblem: Fortune's Weave for 150 minutes last Thursday. Yesterday played Fire Emblem: Fortune's Weave for 75 minutes."
@@ -138,37 +149,43 @@
         "title": null,
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-05-13"
+        "date": "2026-05-13",
+        "time_of_day": null
       },
       {
         "title": "AI: The Somnium Files",
         "medium": "game",
         "minutes": 260,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 99,
-        "date": "2026-05-12"
+        "date": "2026-05-12",
+        "time_of_day": null
       },
       {
         "title": "Yomi no Tsugai",
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-05-12"
+        "date": "2026-05-12",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "game",
         "minutes": 150,
-        "date": "2026-05-08"
+        "date": "2026-05-08",
+        "time_of_day": null
       },
       {
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 95,
-        "date": "2026-05-13"
+        "date": "2026-05-13",
+        "time_of_day": null
       }
     ],
     "entry": "Played some video games for 150 minutes on Friday. Played AI: The Somnium Files for 260 minutes on Saturday. On Tuesday played Tales of Vesperia for 99 minutes. Watched Yomi no Tsugai for 30 minutes on Tuesday. Watched an anime for 30 minutes yesterday. Yesterday played Tales of Vesperia for 95 minutes."
@@ -186,13 +203,15 @@
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 23,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": null
       },
       {
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 190,
-        "date": "2026-06-16"
+        "date": "2026-06-16",
+        "time_of_day": null
       }
     ],
     "entry": "On Thursday watched Gurren Lagann for 23 minutes. Watched Gurren Lagann for 190 minutes yesterday."
@@ -210,7 +229,8 @@
         "title": "夜の道標",
         "medium": "novel",
         "minutes": 196,
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "time_of_day": null
       }
     ],
     "entry": "Read 夜の道標 for 196 minutes. Wanted to watch Hell's Paradise: Jigokuraku as well but never got around to it."
@@ -228,7 +248,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 51,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": null
       }
     ],
     "entry": "Today read 灰と幻想のグリムガル, Vol. 4 for 51 minutes."
@@ -246,13 +267,15 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": null
       },
       {
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": null
       }
     ],
     "entry": "Watched two episodes of Hell's Paradise: Jigokuraku today."
@@ -270,7 +293,8 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 85,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": null
       }
     ],
     "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 85 minutes today. Wanted to play Tactics Ogre: Reborn as well but never got around to it."
@@ -288,7 +312,8 @@
         "title": "夜の道標",
         "medium": "novel",
         "minutes": 196,
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "time_of_day": null
       }
     ],
     "entry": "Read 夜の道標 for 196 minutes. Planning to watch あかね噺 tonight."
@@ -306,13 +331,15 @@
         "title": "Clevatess",
         "medium": "anime",
         "minutes": 38,
-        "date": "2026-01-25"
+        "date": "2026-01-25",
+        "time_of_day": null
       },
       {
         "title": "Clevatess",
         "medium": "anime",
         "minutes": 43,
-        "date": "2026-03-20"
+        "date": "2026-03-20",
+        "time_of_day": null
       }
     ],
     "entry": "Back on January 25 watched Clevatess for 38 minutes. Yesterday watched Clevatess for 43 minutes."
@@ -330,19 +357,22 @@
         "title": "あかね噺",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": null
       },
       {
         "title": "あかね噺",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": null
       },
       {
         "title": "あかね噺",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": null
       }
     ],
     "entry": "Watched three episodes of あかね噺."
@@ -360,31 +390,36 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 26,
-        "date": "2026-08-24"
+        "date": "2026-08-24",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 46,
-        "date": "2026-08-22"
+        "date": "2026-08-22",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "novel",
         "minutes": 37,
-        "date": "2026-08-24"
+        "date": "2026-08-24",
+        "time_of_day": null
       },
       {
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 116,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-08-19"
+        "date": "2026-08-19",
+        "time_of_day": null
       }
     ],
     "entry": "Watched an anime for 37 minutes on Wednesday. Watched some anime for 46 minutes on Saturday. On Sunday read ルルの亡霊屋敷 for 116 minutes. Yesterday read Full Metal Alchemist for 26 minutes. Read a bit for 37 minutes yesterday."
@@ -402,55 +437,64 @@
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       },
       {
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-05"
+        "date": "2026-08-05",
+        "time_of_day": null
       }
     ],
     "entry": "Watched nine episodes of Ascendance of a Bookworm today."
@@ -468,7 +512,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 182,
-        "date": "2026-07-26"
+        "date": "2026-07-26",
+        "time_of_day": null
       }
     ],
     "entry": "Read for a while for 182 minutes today. Was going to read 日本人の知らない日本語 too but ran out of time."
@@ -486,7 +531,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 90,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 90 minutes."
@@ -504,43 +550,50 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 26,
-        "date": "2026-08-24"
+        "date": "2026-08-24",
+        "time_of_day": null
       },
       {
         "title": "Yuyu Hakusho",
         "medium": "anime",
         "minutes": 55,
-        "date": "2026-08-21"
+        "date": "2026-08-21",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "novel",
         "minutes": 63,
-        "date": "2026-08-21"
+        "date": "2026-08-21",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-08-20"
+        "date": "2026-08-20",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "novel",
         "minutes": 22,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 105,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-08-19"
+        "date": "2026-08-19",
+        "time_of_day": null
       }
     ],
     "entry": "Watched a bit of anime for 37 minutes on Wednesday. Watched some anime for 54 minutes on Thursday. On Friday watched Yuyu Hakusho for 55 minutes. Read a bit for 63 minutes on Friday. Read a bit for 22 minutes on Sunday. Watched a bit of anime for 105 minutes on Sunday. Read Full Metal Alchemist for 26 minutes yesterday."
@@ -558,7 +611,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-07-11"
+        "date": "2026-07-11",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 54 minutes last Saturday."
@@ -576,7 +630,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 150,
-        "date": "2026-01-10"
+        "date": "2026-01-10",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 150 minutes."
@@ -594,7 +649,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 110,
-        "date": "2026-02-01"
+        "date": "2026-02-01",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 110 minutes today."
@@ -612,7 +668,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 45,
-        "date": "2026-08-03"
+        "date": "2026-08-03",
+        "time_of_day": null
       }
     ],
     "entry": "Watched an anime for 45 minutes yesterday."
@@ -630,19 +687,22 @@
         "title": "あかね噺",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": null
       },
       {
         "title": "あかね噺",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": null
       },
       {
         "title": "あかね噺",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": null
       }
     ],
     "entry": "Caught up on あかね噺, watched three episodes today."
@@ -660,7 +720,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-05"
+        "date": "2026-01-05",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for half an hour."
@@ -678,37 +739,43 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 150,
-        "date": "2026-01-08"
+        "date": "2026-01-08",
+        "time_of_day": null
       },
       {
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-05"
+        "date": "2026-01-05",
+        "time_of_day": null
       },
       {
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-02"
+        "date": "2026-01-02",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": 156,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "Monster",
         "medium": "anime",
         "minutes": 150,
-        "date": "2026-01-02"
+        "date": "2026-01-02",
+        "time_of_day": null
       },
       {
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 90,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       }
     ],
     "entry": "Last Friday read 灰と幻想のグリムガル, Vol. 2 for 30 minutes. Last Friday watched Monster for 150 minutes. Read 灰と幻想のグリムガル, Vol. 2 for 30 minutes on Monday. On Tuesday watched あの日見た花の名前を僕達はまだ知らない for 156 minutes. Read 灰と幻想のグリムガル, Vol. 2 for 90 minutes on Tuesday. Yesterday read 灰と幻想のグリムガル, Vol. 2 for 150 minutes."
@@ -726,7 +793,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 25,
-        "date": "2026-08-15"
+        "date": "2026-08-15",
+        "time_of_day": null
       }
     ],
     "entry": "Watched a bit of anime for 25 minutes. Planning to watch あの日見た花の名前を僕達はまだ知らない next."
@@ -744,10 +812,11 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 51,
-        "date": "2026-05-16"
+        "date": "2026-05-16",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read ルルの亡霊屋敷 for 51 minutes."
+    "entry": "Read ルルの亡霊屋敷 for 51 minutes at 7am."
   },
   {
     "id": "case_0028",
@@ -762,7 +831,8 @@
         "title": "Re:Zero − Starting Life in Another World",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-04-15"
+        "date": "2026-04-15",
+        "time_of_day": null
       }
     ],
     "entry": "Watched one episode of Re:Zero − Starting Life in Another World."
@@ -780,7 +850,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-05"
+        "date": "2026-01-05",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 30 minutes."
@@ -796,10 +867,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 78,
-        "date": "2026-08-09"
+        "date": "2026-08-09",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched some anime for 78 minutes."
+    "entry": "Watched some anime for 78 minutes after dinner."
   },
   {
     "id": "case_0031",
@@ -812,7 +884,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 90,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       }
     ],
     "entry": "Today read 灰と幻想のグリムガル, Vol. 2 for 90 minutes."
@@ -828,7 +901,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 23,
-        "date": "2026-08-31"
+        "date": "2026-08-31",
+        "time_of_day": null
       }
     ],
     "entry": "Watched a bit of anime for 23 minutes today."
@@ -844,10 +918,11 @@
         "title": null,
         "medium": "game",
         "minutes": 150,
-        "date": "2026-05-08"
+        "date": "2026-05-08",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played some video games for 150 minutes today."
+    "entry": "Played some video games for 150 minutes today in the morning."
   },
   {
     "id": "case_0034",
@@ -860,10 +935,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-07-11"
+        "date": "2026-07-11",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched a bit of anime for 54 minutes."
+    "entry": "Watched a bit of anime for 54 minutes at 1am."
   },
   {
     "id": "case_0035",
@@ -876,10 +952,11 @@
         "title": "Monster",
         "medium": "anime",
         "minutes": 150,
-        "date": "2026-01-02"
+        "date": "2026-01-02",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today watched Monster for 150 minutes."
+    "entry": "Today watched Monster for 150 minutes in the morning."
   },
   {
     "id": "case_0036",
@@ -892,10 +969,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 75,
-        "date": "2026-09-27"
+        "date": "2026-09-27",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for 75 minutes."
+    "entry": "Played Fire Emblem: Fortune's Weave for 75 minutes at 9pm."
   },
   {
     "id": "case_0037",
@@ -908,7 +986,8 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 60,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Hell's Paradise: Jigokuraku for 60 minutes today."
@@ -924,7 +1003,8 @@
         "title": "AI: The Somnium Files",
         "medium": "game",
         "minutes": 260,
-        "date": "2026-05-07"
+        "date": "2026-05-07",
+        "time_of_day": null
       }
     ],
     "entry": "Played AI: The Somnium Files for 260 minutes."
@@ -940,10 +1020,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 72,
-        "date": "2026-05-27"
+        "date": "2026-05-27",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 72 minutes."
+    "entry": "Played Tales of Vesperia for 72 minutes at 10am."
   },
   {
     "id": "case_0040",
@@ -956,7 +1037,8 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-02-02"
+        "date": "2026-02-02",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Fire Force for 30 minutes today."
@@ -972,10 +1054,11 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 103,
-        "date": "2026-05-16"
+        "date": "2026-05-16",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read Full Metal Alchemist for 103 minutes today."
+    "entry": "Read Full Metal Alchemist for 103 minutes today at 7am."
   },
   {
     "id": "case_0042",
@@ -988,7 +1071,8 @@
         "title": "また同じ夢",
         "medium": "novel",
         "minutes": 36,
-        "date": "2026-09-06"
+        "date": "2026-09-06",
+        "time_of_day": null
       }
     ],
     "entry": "Read また同じ夢 for 36 minutes."
@@ -1004,7 +1088,8 @@
         "title": "AI: The Somnium Files",
         "medium": "game",
         "minutes": 260,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       }
     ],
     "entry": "Today played AI: The Somnium Files for 260 minutes."
@@ -1020,10 +1105,11 @@
         "title": null,
         "medium": "novel",
         "minutes": 199,
-        "date": "2026-07-25"
+        "date": "2026-07-25",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read for a while for 199 minutes."
+    "entry": "Read for a while for 199 minutes at 9:30am."
   },
   {
     "id": "case_0045",
@@ -1036,10 +1122,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 180,
-        "date": "2026-09-22"
+        "date": "2026-09-22",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Today played Fire Emblem: Fortune's Weave for 180 minutes."
+    "entry": "Today played Fire Emblem: Fortune's Weave for 180 minutes at 6pm."
   },
   {
     "id": "case_0046",
@@ -1052,7 +1139,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 66,
-        "date": "2026-04-22"
+        "date": "2026-04-22",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit for 66 minutes."
@@ -1068,7 +1156,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 199,
-        "date": "2026-07-25"
+        "date": "2026-07-25",
+        "time_of_day": null
       }
     ],
     "entry": "Did some reading for 199 minutes today."
@@ -1084,7 +1173,8 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 111,
-        "date": "2026-02-10"
+        "date": "2026-02-10",
+        "time_of_day": null
       }
     ],
     "entry": "Read Full Metal Alchemist for 111 minutes."
@@ -1100,7 +1190,8 @@
         "title": "Yomi no Tsugai",
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-05-12"
+        "date": "2026-05-12",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Yomi no Tsugai for 30 minutes."
@@ -1116,10 +1207,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 152,
-        "date": "2026-05-24"
+        "date": "2026-05-24",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 152 minutes."
+    "entry": "Played Tales of Vesperia for 152 minutes over breakfast."
   },
   {
     "id": "case_0051",
@@ -1132,7 +1224,8 @@
         "title": "また同じ夢",
         "medium": "novel",
         "minutes": 76,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": null
       }
     ],
     "entry": "Today read また同じ夢 for 76 minutes."
@@ -1148,7 +1241,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 22,
-        "date": "2026-09-20"
+        "date": "2026-09-20",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 22 minutes today."
@@ -1164,7 +1258,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 85,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 85 minutes today."
@@ -1180,10 +1275,11 @@
         "title": null,
         "medium": "novel",
         "minutes": 22,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read for a while for 22 minutes."
+    "entry": "Read for a while for 22 minutes before bed."
   },
   {
     "id": "case_0055",
@@ -1196,10 +1292,11 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 60,
-        "date": "2026-02-01"
+        "date": "2026-02-01",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Fire Force for 60 minutes."
+    "entry": "Watched Fire Force for 60 minutes at 9:30am."
   },
   {
     "id": "case_0056",
@@ -1212,10 +1309,11 @@
         "title": "Full Metal Alchemist",
         "medium": "anime",
         "minutes": 70,
-        "date": "2026-06-22"
+        "date": "2026-06-22",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Full Metal Alchemist for 70 minutes today."
+    "entry": "Watched Full Metal Alchemist for 70 minutes today at noon."
   },
   {
     "id": "case_0057",
@@ -1228,10 +1326,11 @@
         "title": "Tactics Ogre: Reborn",
         "medium": "game",
         "minutes": 68,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Tactics Ogre: Reborn for 68 minutes."
+    "entry": "Played Tactics Ogre: Reborn for 68 minutes at 1am."
   },
   {
     "id": "case_0058",
@@ -1244,7 +1343,8 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-07-07"
+        "date": "2026-07-07",
+        "time_of_day": null
       }
     ],
     "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes."
@@ -1260,10 +1360,11 @@
         "title": "廻天のアルバス",
         "medium": "manga",
         "minutes": 23,
-        "date": "2026-01-16"
+        "date": "2026-01-16",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today read 廻天のアルバス for 23 minutes."
+    "entry": "Today read 廻天のアルバス for 23 minutes in the morning."
   },
   {
     "id": "case_0060",
@@ -1276,10 +1377,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 150,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for 150 minutes."
+    "entry": "Played Fire Emblem: Fortune's Weave for 150 minutes at 7am."
   },
   {
     "id": "case_0061",
@@ -1292,10 +1394,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 75,
-        "date": "2026-09-27"
+        "date": "2026-09-27",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for 75 minutes."
+    "entry": "Played Fire Emblem: Fortune's Weave for 75 minutes at 6pm."
   },
   {
     "id": "case_0062",
@@ -1308,10 +1411,11 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 175,
-        "date": "2026-07-05"
+        "date": "2026-07-05",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 175 minutes."
+    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 175 minutes at 3:30pm."
   },
   {
     "id": "case_0063",
@@ -1324,10 +1428,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 51,
-        "date": "2026-09-09"
+        "date": "2026-09-09",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched a bit of anime for 51 minutes today."
+    "entry": "Watched a bit of anime for 51 minutes today at 2pm."
   },
   {
     "id": "case_0064",
@@ -1340,7 +1445,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 51,
-        "date": "2026-09-09"
+        "date": "2026-09-09",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 51 minutes."
@@ -1356,10 +1462,11 @@
         "title": "Sentenced to Be a Hero",
         "medium": "anime",
         "minutes": 25,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Sentenced to Be a Hero for 25 minutes."
+    "entry": "Watched Sentenced to Be a Hero for 25 minutes in the morning."
   },
   {
     "id": "case_0066",
@@ -1372,10 +1479,11 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 195,
-        "date": "2026-02-05"
+        "date": "2026-02-05",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 195 minutes."
+    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 195 minutes before bed."
   },
   {
     "id": "case_0067",
@@ -1388,7 +1496,8 @@
         "title": null,
         "medium": "game",
         "minutes": 85,
-        "date": "2026-04-17"
+        "date": "2026-04-17",
+        "time_of_day": null
       }
     ],
     "entry": "Played a video game for 85 minutes."
@@ -1404,7 +1513,8 @@
         "title": "廻天のアルバス",
         "medium": "manga",
         "minutes": 41,
-        "date": "2026-02-14"
+        "date": "2026-02-14",
+        "time_of_day": null
       }
     ],
     "entry": "Today read 廻天のアルバス for 41 minutes."
@@ -1420,10 +1530,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-08-20"
+        "date": "2026-08-20",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched an anime for 54 minutes today."
+    "entry": "Watched an anime for 54 minutes today at 2pm."
   },
   {
     "id": "case_0070",
@@ -1436,7 +1547,8 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 255,
-        "date": "2026-09-21"
+        "date": "2026-09-21",
+        "time_of_day": null
       }
     ],
     "entry": "Played Fire Emblem: Fortune's Weave for 255 minutes."
@@ -1452,7 +1564,8 @@
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": 113,
-        "date": "2026-07-15"
+        "date": "2026-07-15",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Ascendance of a Bookworm for 113 minutes."
@@ -1468,7 +1581,8 @@
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 190,
-        "date": "2026-06-16"
+        "date": "2026-06-16",
+        "time_of_day": null
       }
     ],
     "entry": "Today watched Gurren Lagann for 190 minutes."
@@ -1484,7 +1598,8 @@
         "title": "Silver Spoon",
         "medium": "manga",
         "minutes": 144,
-        "date": "2026-01-14"
+        "date": "2026-01-14",
+        "time_of_day": null
       }
     ],
     "entry": "Today read Silver Spoon for 144 minutes."
@@ -1500,10 +1615,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 296,
-        "date": "2026-06-12"
+        "date": "2026-06-12",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 296 minutes."
+    "entry": "Played Tales of Vesperia for 296 minutes at 9:30am."
   },
   {
     "id": "case_0075",
@@ -1516,7 +1632,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 38,
-        "date": "2026-05-26"
+        "date": "2026-05-26",
+        "time_of_day": null
       }
     ],
     "entry": "Today played Tales of Vesperia for 38 minutes."
@@ -1532,10 +1649,11 @@
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": 164,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched 春夏秋冬代行者 for 164 minutes."
+    "entry": "Watched 春夏秋冬代行者 for 164 minutes in the afternoon."
   },
   {
     "id": "case_0077",
@@ -1548,10 +1666,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 23,
-        "date": "2026-09-08"
+        "date": "2026-09-08",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched an anime for 23 minutes today."
+    "entry": "Watched an anime for 23 minutes today at 10am."
   },
   {
     "id": "case_0078",
@@ -1564,10 +1683,11 @@
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 23,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today watched Gurren Lagann for 23 minutes."
+    "entry": "Today watched Gurren Lagann for 23 minutes early in the morning."
   },
   {
     "id": "case_0079",
@@ -1580,10 +1700,11 @@
         "title": "Sentenced to Be a Hero",
         "medium": "anime",
         "minutes": 25,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Sentenced to Be a Hero for 25 minutes today."
+    "entry": "Watched Sentenced to Be a Hero for 25 minutes today during my lunch break."
   },
   {
     "id": "case_0080",
@@ -1596,7 +1717,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 48,
-        "date": "2026-08-27"
+        "date": "2026-08-27",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit for 48 minutes today."
@@ -1612,7 +1734,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-07-27"
+        "date": "2026-07-27",
+        "time_of_day": null
       }
     ],
     "entry": "Watched a bit of anime for 54 minutes."
@@ -1628,7 +1751,8 @@
         "title": "Yakuza Kiwami 2",
         "medium": "game",
         "minutes": 151,
-        "date": "2026-05-06"
+        "date": "2026-05-06",
+        "time_of_day": null
       }
     ],
     "entry": "Played Yakuza Kiwami 2 for 151 minutes."
@@ -1644,7 +1768,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 48,
-        "date": "2026-08-27"
+        "date": "2026-08-27",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit for 48 minutes today."
@@ -1660,10 +1785,11 @@
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 190,
-        "date": "2026-06-16"
+        "date": "2026-06-16",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched Gurren Lagann for 190 minutes."
+    "entry": "Watched Gurren Lagann for 190 minutes before bed."
   },
   {
     "id": "case_0085",
@@ -1676,7 +1802,8 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-02-02"
+        "date": "2026-02-02",
+        "time_of_day": null
       }
     ],
     "entry": "Today watched Fire Force for 30 minutes."
@@ -1692,7 +1819,8 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 83,
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "time_of_day": null
       }
     ],
     "entry": "Read ルルの亡霊屋敷 for 83 minutes."
@@ -1708,10 +1836,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 155,
-        "date": "2026-08-02"
+        "date": "2026-08-02",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched some anime for 155 minutes today."
+    "entry": "Watched some anime for 155 minutes today before bed."
   },
   {
     "id": "case_0088",
@@ -1724,7 +1853,8 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 45,
-        "date": "2026-01-22"
+        "date": "2026-01-22",
+        "time_of_day": null
       }
     ],
     "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 45 minutes today."
@@ -1740,7 +1870,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 178,
-        "date": "2026-08-25"
+        "date": "2026-08-25",
+        "time_of_day": null
       }
     ],
     "entry": "Did some reading for 178 minutes today."
@@ -1756,7 +1887,8 @@
         "title": "廻天のアルバス",
         "medium": "manga",
         "minutes": 41,
-        "date": "2026-02-14"
+        "date": "2026-02-14",
+        "time_of_day": null
       }
     ],
     "entry": "Read 廻天のアルバス for 41 minutes today."
@@ -1772,10 +1904,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 105,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched some anime for 105 minutes today."
+    "entry": "Watched some anime for 105 minutes today in the morning."
   },
   {
     "id": "case_0092",
@@ -1788,7 +1921,8 @@
         "title": "Final Fantasy Tactics - The Ivalice Chronicles",
         "medium": "game",
         "minutes": 86,
-        "date": "2026-08-21"
+        "date": "2026-08-21",
+        "time_of_day": null
       }
     ],
     "entry": "Today played Final Fantasy Tactics - The Ivalice Chronicles for 86 minutes."
@@ -1804,10 +1938,11 @@
         "title": "日本人の知らない日本語",
         "medium": "novel",
         "minutes": 54,
-        "date": "2026-07-11"
+        "date": "2026-07-11",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Read 日本人の知らない日本語 for 54 minutes."
+    "entry": "Read 日本人の知らない日本語 for 54 minutes at noon."
   },
   {
     "id": "case_0094",
@@ -1820,10 +1955,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 51,
-        "date": "2026-07-28"
+        "date": "2026-07-28",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched an anime for 51 minutes today."
+    "entry": "Watched an anime for 51 minutes today over breakfast."
   },
   {
     "id": "case_0095",
@@ -1836,7 +1972,8 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 255,
-        "date": "2026-09-21"
+        "date": "2026-09-21",
+        "time_of_day": null
       }
     ],
     "entry": "Played Fire Emblem: Fortune's Weave for 255 minutes."
@@ -1852,7 +1989,8 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 150,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": null
       }
     ],
     "entry": "Played Fire Emblem: Fortune's Weave for 150 minutes today."
@@ -1868,10 +2006,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 34,
-        "date": "2026-09-12"
+        "date": "2026-09-12",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched an anime for 34 minutes today."
+    "entry": "Watched an anime for 34 minutes today after lunch."
   },
   {
     "id": "case_0098",
@@ -1884,7 +2023,8 @@
         "title": "The Apothecary Diaries, Vol. 4",
         "medium": "novel",
         "minutes": 34,
-        "date": "2026-07-21"
+        "date": "2026-07-21",
+        "time_of_day": null
       }
     ],
     "entry": "Read The Apothecary Diaries, Vol. 4 for 34 minutes."
@@ -1900,10 +2040,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched some anime for 49 minutes."
+    "entry": "Watched some anime for 49 minutes at 10am."
   },
   {
     "id": "case_0100",
@@ -1916,10 +2057,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 59,
-        "date": "2026-07-12"
+        "date": "2026-07-12",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched some anime for 59 minutes today."
+    "entry": "Watched some anime for 59 minutes today at 7am."
   },
   {
     "id": "case_0101",
@@ -1932,7 +2074,8 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-07-07"
+        "date": "2026-07-07",
+        "time_of_day": null
       }
     ],
     "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes."
@@ -1948,7 +2091,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 73,
-        "date": "2026-08-26"
+        "date": "2026-08-26",
+        "time_of_day": null
       }
     ],
     "entry": "Did some reading for 73 minutes today."
@@ -1964,10 +2108,11 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 116,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read ルルの亡霊屋敷 for 116 minutes."
+    "entry": "Read ルルの亡霊屋敷 for 116 minutes at 9:30am."
   },
   {
     "id": "case_0104",
@@ -1980,7 +2125,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 105,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 105 minutes today."
@@ -1996,10 +2142,11 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 322,
-        "date": "2026-07-09"
+        "date": "2026-07-09",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Mahou Shoujo Majo Saiban for 322 minutes today."
+    "entry": "Played Mahou Shoujo Majo Saiban for 322 minutes today late at night."
   },
   {
     "id": "case_0106",
@@ -2012,7 +2159,8 @@
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": 189,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": null
       }
     ],
     "entry": "Watched あの日見た花の名前を僕達はまだ知らない for 189 minutes today."
@@ -2028,10 +2176,11 @@
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": 113,
-        "date": "2026-07-15"
+        "date": "2026-07-15",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Ascendance of a Bookworm for 113 minutes today."
+    "entry": "Watched Ascendance of a Bookworm for 113 minutes today at 3:30pm."
   },
   {
     "id": "case_0108",
@@ -2044,10 +2193,11 @@
         "title": "また同じ夢",
         "medium": "novel",
         "minutes": 76,
-        "date": "2026-02-10"
+        "date": "2026-02-10",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read また同じ夢 for 76 minutes today."
+    "entry": "Read また同じ夢 for 76 minutes today over breakfast."
   },
   {
     "id": "case_0109",
@@ -2060,10 +2210,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-08-19"
+        "date": "2026-08-19",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched an anime for 37 minutes."
+    "entry": "Watched an anime for 37 minutes at 10am."
   },
   {
     "id": "case_0110",
@@ -2076,7 +2227,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 199,
-        "date": "2026-07-25"
+        "date": "2026-07-25",
+        "time_of_day": null
       }
     ],
     "entry": "Read for a while for 199 minutes today."
@@ -2092,10 +2244,11 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-07-07"
+        "date": "2026-07-07",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today played Mahou Shoujo Majo Saiban for 135 minutes."
+    "entry": "Today played Mahou Shoujo Majo Saiban for 135 minutes in the morning."
   },
   {
     "id": "case_0112",
@@ -2108,7 +2261,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 8,
-        "date": "2026-08-19"
+        "date": "2026-08-19",
+        "time_of_day": null
       }
     ],
     "entry": "Did some reading for 8 minutes."
@@ -2124,10 +2278,11 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 60,
-        "date": "2026-02-01"
+        "date": "2026-02-01",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched Fire Force for 60 minutes today."
+    "entry": "Watched Fire Force for 60 minutes today at 1am."
   },
   {
     "id": "case_0114",
@@ -2140,10 +2295,11 @@
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": 78,
-        "date": "2026-05-15"
+        "date": "2026-05-15",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched 春夏秋冬代行者 for 78 minutes."
+    "entry": "Watched 春夏秋冬代行者 for 78 minutes at 9:30am."
   },
   {
     "id": "case_0115",
@@ -2156,10 +2312,11 @@
         "title": null,
         "medium": "novel",
         "minutes": 8,
-        "date": "2026-08-19"
+        "date": "2026-08-19",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Did some reading for 8 minutes."
+    "entry": "Did some reading for 8 minutes at 6am."
   },
   {
     "id": "case_0116",
@@ -2172,7 +2329,8 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-01-27"
+        "date": "2026-01-27",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Hell's Paradise: Jigokuraku for 90 minutes today."
@@ -2188,10 +2346,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched some anime for 49 minutes."
+    "entry": "Watched some anime for 49 minutes late at night."
   },
   {
     "id": "case_0118",
@@ -2204,7 +2363,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 170,
-        "date": "2026-01-31"
+        "date": "2026-01-31",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 170 minutes."
@@ -2220,10 +2380,11 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 50,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Fire Force for 50 minutes today."
+    "entry": "Watched Fire Force for 50 minutes today during my lunch break."
   },
   {
     "id": "case_0120",
@@ -2236,7 +2397,8 @@
         "title": null,
         "medium": "game",
         "minutes": 85,
-        "date": "2026-04-17"
+        "date": "2026-04-17",
+        "time_of_day": null
       }
     ],
     "entry": "Gamed for a bit for 85 minutes today."
@@ -2252,10 +2414,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 27,
-        "date": "2026-09-01"
+        "date": "2026-09-01",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched a bit of anime for 27 minutes."
+    "entry": "Watched a bit of anime for 27 minutes after dinner."
   },
   {
     "id": "case_0122",
@@ -2268,10 +2431,11 @@
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 190,
-        "date": "2026-06-16"
+        "date": "2026-06-16",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Gurren Lagann for 190 minutes."
+    "entry": "Watched Gurren Lagann for 190 minutes over breakfast."
   },
   {
     "id": "case_0123",
@@ -2284,7 +2448,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 38,
-        "date": "2026-05-26"
+        "date": "2026-05-26",
+        "time_of_day": null
       }
     ],
     "entry": "Played Tales of Vesperia for 38 minutes today."
@@ -2300,10 +2465,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 111,
-        "date": "2026-06-03"
+        "date": "2026-06-03",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched an anime for 111 minutes."
+    "entry": "Watched an anime for 111 minutes at 9:30am."
   },
   {
     "id": "case_0125",
@@ -2316,7 +2482,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 25,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 25 minutes today."
@@ -2332,10 +2499,11 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 152,
-        "date": "2026-03-05"
+        "date": "2026-03-05",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today read Full Metal Alchemist for 152 minutes."
+    "entry": "Today read Full Metal Alchemist for 152 minutes at 9:30am."
   },
   {
     "id": "case_0127",
@@ -2348,7 +2516,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 51,
-        "date": "2026-08-17"
+        "date": "2026-08-17",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit for 51 minutes."
@@ -2364,10 +2533,11 @@
         "title": "Yuyu Hakusho",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-08-11"
+        "date": "2026-08-11",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Yuyu Hakusho for 90 minutes."
+    "entry": "Watched Yuyu Hakusho for 90 minutes after lunch."
   },
   {
     "id": "case_0129",
@@ -2380,7 +2550,8 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 75,
-        "date": "2026-09-27"
+        "date": "2026-09-27",
+        "time_of_day": null
       }
     ],
     "entry": "Played Fire Emblem: Fortune's Weave for 75 minutes."
@@ -2396,10 +2567,11 @@
         "title": "Full Metal Alchemist",
         "medium": "anime",
         "minutes": 41,
-        "date": "2026-02-17"
+        "date": "2026-02-17",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Today watched Full Metal Alchemist for 41 minutes."
+    "entry": "Today watched Full Metal Alchemist for 41 minutes during my lunch break."
   },
   {
     "id": "case_0131",
@@ -2412,10 +2584,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 201,
-        "date": "2026-08-12"
+        "date": "2026-08-12",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched some anime for 201 minutes."
+    "entry": "Watched some anime for 201 minutes before work."
   },
   {
     "id": "case_0132",
@@ -2428,7 +2601,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 60,
-        "date": "2026-09-04"
+        "date": "2026-09-04",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit of manga for 60 minutes."
@@ -2444,10 +2618,11 @@
         "title": "Final Fantasy Tactics - The Ivalice Chronicles",
         "medium": "game",
         "minutes": 177,
-        "date": "2026-07-06"
+        "date": "2026-07-06",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Today played Final Fantasy Tactics - The Ivalice Chronicles for 177 minutes."
+    "entry": "Today played Final Fantasy Tactics - The Ivalice Chronicles for 177 minutes at 6pm."
   },
   {
     "id": "case_0134",
@@ -2460,7 +2635,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 38,
-        "date": "2026-09-11"
+        "date": "2026-09-11",
+        "time_of_day": null
       }
     ],
     "entry": "Read some manga for 38 minutes today."
@@ -2476,7 +2652,8 @@
         "title": "また同じ夢",
         "medium": "novel",
         "minutes": 107,
-        "date": "2026-06-07"
+        "date": "2026-06-07",
+        "time_of_day": null
       }
     ],
     "entry": "Today read また同じ夢 for 107 minutes."
@@ -2492,7 +2669,8 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 50,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Fire Force for 50 minutes."
@@ -2508,10 +2686,11 @@
         "title": null,
         "medium": "novel",
         "minutes": 50,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read for a while for 50 minutes today."
+    "entry": "Read for a while for 50 minutes today after dinner."
   },
   {
     "id": "case_0138",
@@ -2524,7 +2703,8 @@
         "title": "AI: The Somnium Files",
         "medium": "game",
         "minutes": 260,
-        "date": "2026-05-07"
+        "date": "2026-05-07",
+        "time_of_day": null
       }
     ],
     "entry": "Played AI: The Somnium Files for 260 minutes."
@@ -2540,10 +2720,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 40,
-        "date": "2026-05-14"
+        "date": "2026-05-14",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 40 minutes."
+    "entry": "Played Tales of Vesperia for 40 minutes at 10am."
   },
   {
     "id": "case_0140",
@@ -2556,7 +2737,8 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-07-07"
+        "date": "2026-07-07",
+        "time_of_day": null
       }
     ],
     "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes today."
@@ -2572,10 +2754,11 @@
         "title": "Full Metal Alchemist",
         "medium": "anime",
         "minutes": 70,
-        "date": "2026-06-22"
+        "date": "2026-06-22",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Today watched Full Metal Alchemist for 70 minutes."
+    "entry": "Today watched Full Metal Alchemist for 70 minutes at 9pm."
   },
   {
     "id": "case_0142",
@@ -2588,10 +2771,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 52,
-        "date": "2026-07-21"
+        "date": "2026-07-21",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched an anime for 52 minutes today."
+    "entry": "Watched an anime for 52 minutes today at 9:30am."
   },
   {
     "id": "case_0143",
@@ -2604,10 +2788,11 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 219,
-        "date": "2026-07-10"
+        "date": "2026-07-10",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Mahou Shoujo Majo Saiban for 219 minutes today."
+    "entry": "Played Mahou Shoujo Majo Saiban for 219 minutes today at 4:30pm."
   },
   {
     "id": "case_0144",
@@ -2620,10 +2805,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 111,
-        "date": "2026-06-03"
+        "date": "2026-06-03",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched a bit of anime for 111 minutes."
+    "entry": "Watched a bit of anime for 111 minutes at 11:30pm."
   },
   {
     "id": "case_0145",
@@ -2636,10 +2822,11 @@
         "title": "Yuyu Hakusho",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-08-11"
+        "date": "2026-08-11",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Yuyu Hakusho for 90 minutes."
+    "entry": "Watched Yuyu Hakusho for 90 minutes early in the morning."
   },
   {
     "id": "case_0146",
@@ -2652,7 +2839,8 @@
         "title": "Clevatess",
         "medium": "anime",
         "minutes": 43,
-        "date": "2026-03-20"
+        "date": "2026-03-20",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Clevatess for 43 minutes."
@@ -2668,10 +2856,11 @@
         "title": null,
         "medium": "manga",
         "minutes": 31,
-        "date": "2026-07-21"
+        "date": "2026-07-21",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read some manga for 31 minutes."
+    "entry": "Read some manga for 31 minutes at 9pm."
   },
   {
     "id": "case_0148",
@@ -2684,10 +2873,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 33,
-        "date": "2026-04-22"
+        "date": "2026-04-22",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched a bit of anime for 33 minutes."
+    "entry": "Watched a bit of anime for 33 minutes at 3:30pm."
   },
   {
     "id": "case_0149",
@@ -2700,7 +2890,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 170,
-        "date": "2026-01-31"
+        "date": "2026-01-31",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 170 minutes."
@@ -2718,10 +2909,11 @@
         "title": "Yakuza Kiwami 2",
         "medium": "game",
         "minutes": 151,
-        "date": "2026-05-06"
+        "date": "2026-05-06",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Yakuza Kiwami 2 for 151 minutes yesterday."
+    "entry": "Played Yakuza Kiwami 2 for 151 minutes yesterday at 3:30pm."
   },
   {
     "id": "case_0151",
@@ -2736,7 +2928,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 45,
-        "date": "2026-08-03"
+        "date": "2026-08-03",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for three quarters of an hour."
@@ -2754,43 +2947,50 @@
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       },
       {
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       },
       {
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       },
       {
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       },
       {
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       },
       {
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       },
       {
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       }
     ],
     "entry": "Watched seven episodes of 春夏秋冬代行者 today."
@@ -2808,43 +3008,50 @@
         "title": null,
         "medium": "anime",
         "minutes": 18,
-        "date": "2026-09-11"
+        "date": "2026-09-11",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "manga",
         "minutes": 38,
-        "date": "2026-09-11"
+        "date": "2026-09-11",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 57,
-        "date": "2026-09-14"
+        "date": "2026-09-14",
+        "time_of_day": null
       },
       {
         "title": "Clevatess",
         "medium": "anime",
         "minutes": 145,
-        "date": "2026-09-10"
+        "date": "2026-09-10",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 34,
-        "date": "2026-09-12"
+        "date": "2026-09-12",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "manga",
         "minutes": 208,
-        "date": "2026-09-10"
+        "date": "2026-09-10",
+        "time_of_day": null
       },
       {
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 69,
-        "date": "2026-09-13"
+        "date": "2026-09-13",
+        "time_of_day": null
       }
     ],
     "entry": "On Thursday watched Clevatess for 145 minutes. Read some manga for 208 minutes on Thursday. Watched a bit of anime for 18 minutes on Friday. Read a bit of manga for 38 minutes on Friday. Watched some anime for 34 minutes on Saturday. On Sunday read ルルの亡霊屋敷 for 69 minutes. Watched an anime for 57 minutes yesterday."
@@ -2862,10 +3069,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 45,
-        "date": "2026-08-03"
+        "date": "2026-08-03",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched a bit of anime for three quarters of an hour."
+    "entry": "Watched a bit of anime for three quarters of an hour during my lunch break."
   },
   {
     "id": "case_0155",
@@ -2880,7 +3088,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 150,
-        "date": "2026-01-08"
+        "date": "2026-01-08",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for two and a half hours today."
@@ -2898,7 +3107,8 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 69,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": null
       }
     ],
     "entry": "Read ルルの亡霊屋敷 for 69 minutes last Thursday."
@@ -2916,10 +3126,11 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-01-27"
+        "date": "2026-01-27",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Hell's Paradise: Jigokuraku for an hour and a half today."
+    "entry": "Watched Hell's Paradise: Jigokuraku for an hour and a half today at 10am."
   },
   {
     "id": "case_0158",
@@ -2934,40 +3145,46 @@
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": 113,
-        "date": "2026-07-15"
+        "date": "2026-07-15",
+        "time_of_day": "afternoon"
       },
       {
         "title": "日本人の知らない日本語",
         "medium": "novel",
         "minutes": 54,
-        "date": "2026-07-11"
+        "date": "2026-07-11",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 59,
-        "date": "2026-07-12"
+        "date": "2026-07-12",
+        "time_of_day": null
       },
       {
         "title": "Final Fantasy Tactics - The Ivalice Chronicles",
         "medium": "game",
         "minutes": 40,
-        "date": "2026-07-14"
+        "date": "2026-07-14",
+        "time_of_day": "night"
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-07-11"
+        "date": "2026-07-11",
+        "time_of_day": "morning"
       },
       {
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 219,
-        "date": "2026-07-10"
+        "date": "2026-07-10",
+        "time_of_day": null
       }
     ],
-    "entry": "Played Mahou Shoujo Majo Saiban for 219 minutes on Friday. On Saturday read 日本人の知らない日本語 for 54 minutes. Watched a bit of anime for 54 minutes on Saturday. Watched an anime for 59 minutes on Sunday. On Tuesday played Final Fantasy Tactics - The Ivalice Chronicles for 40 minutes. Watched Ascendance of a Bookworm for 113 minutes yesterday."
+    "entry": "Played Mahou Shoujo Majo Saiban for 219 minutes on Friday. On Saturday read 日本人の知らない日本語 for 54 minutes. Watched a bit of anime for 54 minutes on Saturday at 9:30am. Watched an anime for 59 minutes on Sunday. On Tuesday played Final Fantasy Tactics - The Ivalice Chronicles for 40 minutes before bed. Watched Ascendance of a Bookworm for 113 minutes yesterday at 3:30pm."
   },
   {
     "id": "case_0159",
@@ -2982,43 +3199,50 @@
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-01-06"
+        "date": "2026-01-06",
+        "time_of_day": null
       }
     ],
     "entry": "Watched seven episodes of あの日見た花の名前を僕達はまだ知らない."
@@ -3036,10 +3260,11 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 30,
-        "date": "2026-01-27"
+        "date": "2026-01-27",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Ace Attorney Investigations: Miles Edgeworth for half an hour today."
+    "entry": "Played Ace Attorney Investigations: Miles Edgeworth for half an hour today at noon."
   },
   {
     "id": "case_0161",
@@ -3054,7 +3279,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 146,
-        "date": "2026-07-30"
+        "date": "2026-07-30",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit of manga for 146 minutes today. Thinking about reading Full Metal Alchemist later."
@@ -3072,37 +3298,43 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 255,
-        "date": "2026-09-21"
+        "date": "2026-09-21",
+        "time_of_day": null
       },
       {
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 150,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": null
       },
       {
         "title": "僕のヒーローアカデミア",
         "medium": "anime",
         "minutes": 178,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "game",
         "minutes": 555,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "game",
         "minutes": 600,
-        "date": "2026-09-20"
+        "date": "2026-09-20",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": null
       }
     ],
     "entry": "On Thursday played Fire Emblem: Fortune's Weave for 150 minutes. Watched 僕のヒーローアカデミア for 178 minutes on Thursday. Played a video game for 555 minutes on Saturday. Watched a bit of anime for 49 minutes on Saturday. Gamed for a bit for 600 minutes on Sunday. Played Fire Emblem: Fortune's Weave for 255 minutes yesterday."
@@ -3120,31 +3352,36 @@
         "title": null,
         "medium": "game",
         "minutes": 121,
-        "date": "2026-05-29"
+        "date": "2026-05-29",
+        "time_of_day": null
       },
       {
         "title": "僕のヒーローアカデミア",
         "medium": "anime",
         "minutes": 175,
-        "date": "2026-06-02"
+        "date": "2026-06-02",
+        "time_of_day": null
       },
       {
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 44,
-        "date": "2026-05-28"
+        "date": "2026-05-28",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 34,
-        "date": "2026-05-28"
+        "date": "2026-05-28",
+        "time_of_day": null
       },
       {
         "title": null,
         "medium": "anime",
         "minutes": 111,
-        "date": "2026-06-03"
+        "date": "2026-06-03",
+        "time_of_day": null
       }
     ],
     "entry": "Last Thursday played Tales of Vesperia for 44 minutes. Watched a bit of anime for 34 minutes last Thursday. Played a video game for 121 minutes on Friday. On Tuesday watched 僕のヒーローアカデミア for 175 minutes. Watched an anime for 111 minutes yesterday."
@@ -3162,43 +3399,50 @@
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": null,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": null
       }
     ],
     "entry": "Binged seven episodes of あの日見た花の名前を僕達はまだ知らない today."
@@ -3214,7 +3458,8 @@
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": 164,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       }
     ],
     "entry": "Today watched 春夏秋冬代行者 for 164 minutes."
@@ -3230,10 +3475,11 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 60,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched Hell's Paradise: Jigokuraku for 60 minutes."
+    "entry": "Watched Hell's Paradise: Jigokuraku for 60 minutes at 6pm."
   },
   {
     "id": "case_0167",
@@ -3246,10 +3492,11 @@
         "title": "日本人の知らない日本語",
         "medium": "novel",
         "minutes": 56,
-        "date": "2026-09-29"
+        "date": "2026-09-29",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today read 日本人の知らない日本語 for 56 minutes."
+    "entry": "Today read 日本人の知らない日本語 for 56 minutes at 9:30am."
   },
   {
     "id": "case_0168",
@@ -3262,10 +3509,11 @@
         "title": null,
         "medium": "manga",
         "minutes": 26,
-        "date": "2026-09-18"
+        "date": "2026-09-18",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read a bit of manga for 26 minutes."
+    "entry": "Read a bit of manga for 26 minutes at 7am."
   },
   {
     "id": "case_0169",
@@ -3278,10 +3526,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 152,
-        "date": "2026-05-24"
+        "date": "2026-05-24",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Tales of Vesperia for 152 minutes."
+    "entry": "Played Tales of Vesperia for 152 minutes at night."
   },
   {
     "id": "case_0170",
@@ -3294,7 +3543,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 25,
-        "date": "2026-01-14"
+        "date": "2026-01-14",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 25 minutes."
@@ -3310,7 +3560,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 45,
-        "date": "2026-08-03"
+        "date": "2026-08-03",
+        "time_of_day": null
       }
     ],
     "entry": "Watched an anime for 45 minutes."
@@ -3326,10 +3577,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 150,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today played Fire Emblem: Fortune's Weave for 150 minutes."
+    "entry": "Today played Fire Emblem: Fortune's Weave for 150 minutes at 10am."
   },
   {
     "id": "case_0173",
@@ -3342,10 +3594,11 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 85,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 85 minutes."
+    "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 85 minutes at 9:30am."
   },
   {
     "id": "case_0174",
@@ -3358,7 +3611,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 38,
-        "date": "2026-05-26"
+        "date": "2026-05-26",
+        "time_of_day": null
       }
     ],
     "entry": "Today played Tales of Vesperia for 38 minutes."
@@ -3374,10 +3628,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 255,
-        "date": "2026-09-23"
+        "date": "2026-09-23",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for 255 minutes."
+    "entry": "Played Fire Emblem: Fortune's Weave for 255 minutes late at night."
   },
   {
     "id": "case_0176",
@@ -3390,10 +3645,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-04-16"
+        "date": "2026-04-16",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched a bit of anime for 30 minutes today."
+    "entry": "Watched a bit of anime for 30 minutes today at 1am."
   },
   {
     "id": "case_0177",
@@ -3406,10 +3662,11 @@
         "title": "夜の道標",
         "medium": "novel",
         "minutes": 196,
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read 夜の道標 for 196 minutes."
+    "entry": "Read 夜の道標 for 196 minutes at 7am."
   },
   {
     "id": "case_0178",
@@ -3422,10 +3679,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 57,
-        "date": "2026-09-14"
+        "date": "2026-09-14",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched a bit of anime for 57 minutes today."
+    "entry": "Watched a bit of anime for 57 minutes today at 6am."
   },
   {
     "id": "case_0179",
@@ -3438,7 +3696,8 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Hell's Paradise: Jigokuraku for 37 minutes."
@@ -3454,7 +3713,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 76,
-        "date": "2026-05-16"
+        "date": "2026-05-16",
+        "time_of_day": null
       }
     ],
     "entry": "Played Tales of Vesperia for 76 minutes."
@@ -3470,7 +3730,8 @@
         "title": "Sentenced to Be a Hero",
         "medium": "anime",
         "minutes": 26,
-        "date": "2026-01-22"
+        "date": "2026-01-22",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Sentenced to Be a Hero for 26 minutes."
@@ -3486,7 +3747,8 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 26,
-        "date": "2026-08-24"
+        "date": "2026-08-24",
+        "time_of_day": null
       }
     ],
     "entry": "Read Full Metal Alchemist for 26 minutes today."
@@ -3502,7 +3764,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 110,
-        "date": "2026-02-01"
+        "date": "2026-02-01",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 110 minutes."
@@ -3518,10 +3781,11 @@
         "title": "また同じ夢",
         "medium": "novel",
         "minutes": 76,
-        "date": "2026-02-10"
+        "date": "2026-02-10",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Today read また同じ夢 for 76 minutes."
+    "entry": "Today read また同じ夢 for 76 minutes after dinner."
   },
   {
     "id": "case_0185",
@@ -3534,7 +3798,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-05"
+        "date": "2026-01-05",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 30 minutes."
@@ -3550,7 +3815,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": null
       }
     ],
     "entry": "Watched an anime for 49 minutes."
@@ -3566,10 +3832,11 @@
         "title": "Fire Force",
         "medium": "anime",
         "minutes": 60,
-        "date": "2026-02-01"
+        "date": "2026-02-01",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Fire Force for 60 minutes."
+    "entry": "Watched Fire Force for 60 minutes during my lunch break."
   },
   {
     "id": "case_0188",
@@ -3582,10 +3849,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 270,
-        "date": "2026-09-24"
+        "date": "2026-09-24",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for 270 minutes."
+    "entry": "Played Fire Emblem: Fortune's Weave for 270 minutes in the afternoon."
   },
   {
     "id": "case_0189",
@@ -3598,10 +3866,11 @@
         "title": "あかね噺",
         "medium": "anime",
         "minutes": 71,
-        "date": "2026-08-18"
+        "date": "2026-08-18",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched あかね噺 for 71 minutes."
+    "entry": "Watched あかね噺 for 71 minutes after dinner."
   },
   {
     "id": "case_0190",
@@ -3614,10 +3883,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 59,
-        "date": "2026-07-12"
+        "date": "2026-07-12",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched some anime for 59 minutes today."
+    "entry": "Watched some anime for 59 minutes today before work."
   },
   {
     "id": "case_0191",
@@ -3630,10 +3900,11 @@
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": 113,
-        "date": "2026-07-15"
+        "date": "2026-07-15",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Ascendance of a Bookworm for 113 minutes today."
+    "entry": "Watched Ascendance of a Bookworm for 113 minutes today in the afternoon."
   },
   {
     "id": "case_0192",
@@ -3646,10 +3917,11 @@
         "title": null,
         "medium": "game",
         "minutes": 119,
-        "date": "2026-06-10"
+        "date": "2026-06-10",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played a video game for 119 minutes today."
+    "entry": "Played a video game for 119 minutes today at 6am."
   },
   {
     "id": "case_0193",
@@ -3662,7 +3934,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 23,
-        "date": "2026-08-31"
+        "date": "2026-08-31",
+        "time_of_day": null
       }
     ],
     "entry": "Watched an anime for 23 minutes."
@@ -3678,7 +3951,8 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 69,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": null
       }
     ],
     "entry": "Read ルルの亡霊屋敷 for 69 minutes today."
@@ -3694,10 +3968,11 @@
         "title": null,
         "medium": "novel",
         "minutes": 37,
-        "date": "2026-08-24"
+        "date": "2026-08-24",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read a bit for 37 minutes."
+    "entry": "Read a bit for 37 minutes at 11:30pm."
   },
   {
     "id": "case_0196",
@@ -3710,10 +3985,11 @@
         "title": "また同じ夢",
         "medium": "novel",
         "minutes": 76,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Read また同じ夢 for 76 minutes today."
+    "entry": "Read また同じ夢 for 76 minutes today during my lunch break."
   },
   {
     "id": "case_0197",
@@ -3726,7 +4002,8 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 83,
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "time_of_day": null
       }
     ],
     "entry": "Read ルルの亡霊屋敷 for 83 minutes today."
@@ -3742,7 +4019,8 @@
         "title": null,
         "medium": "game",
         "minutes": 85,
-        "date": "2026-04-17"
+        "date": "2026-04-17",
+        "time_of_day": null
       }
     ],
     "entry": "Gamed for a bit for 85 minutes today."
@@ -3758,7 +4036,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 78,
-        "date": "2026-08-09"
+        "date": "2026-08-09",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 78 minutes."
@@ -3774,7 +4053,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-08-27"
+        "date": "2026-08-27",
+        "time_of_day": null
       }
     ],
     "entry": "Watched a bit of anime for 49 minutes."
@@ -3790,7 +4070,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 447,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": null
       }
     ],
     "entry": "Today played Tales of Vesperia for 447 minutes."
@@ -3806,7 +4087,8 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 26,
-        "date": "2026-04-27"
+        "date": "2026-04-27",
+        "time_of_day": null
       }
     ],
     "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 26 minutes today."
@@ -3822,10 +4104,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 253,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Tales of Vesperia for 253 minutes."
+    "entry": "Played Tales of Vesperia for 253 minutes at 3:30pm."
   },
   {
     "id": "case_0204",
@@ -3838,10 +4121,11 @@
         "title": "AI: The Somnium Files",
         "medium": "game",
         "minutes": 320,
-        "date": "2026-05-06"
+        "date": "2026-05-06",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Today played AI: The Somnium Files for 320 minutes."
+    "entry": "Today played AI: The Somnium Files for 320 minutes in the afternoon."
   },
   {
     "id": "case_0205",
@@ -3854,10 +4138,11 @@
         "title": null,
         "medium": "manga",
         "minutes": 26,
-        "date": "2026-09-18"
+        "date": "2026-09-18",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Read some manga for 26 minutes."
+    "entry": "Read some manga for 26 minutes early in the morning."
   },
   {
     "id": "case_0206",
@@ -3870,7 +4155,8 @@
         "title": "あかね噺",
         "medium": "anime",
         "minutes": 165,
-        "date": "2026-05-23"
+        "date": "2026-05-23",
+        "time_of_day": null
       }
     ],
     "entry": "Watched あかね噺 for 165 minutes today."
@@ -3886,7 +4172,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 85,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 85 minutes."
@@ -3902,10 +4189,11 @@
         "title": null,
         "medium": "manga",
         "minutes": 60,
-        "date": "2026-09-04"
+        "date": "2026-09-04",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read some manga for 60 minutes."
+    "entry": "Read some manga for 60 minutes at 9pm."
   },
   {
     "id": "case_0209",
@@ -3918,7 +4206,8 @@
         "title": "Ascendance of a Bookworm",
         "medium": "anime",
         "minutes": 113,
-        "date": "2026-07-15"
+        "date": "2026-07-15",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Ascendance of a Bookworm for 113 minutes today."
@@ -3934,10 +4223,11 @@
         "title": null,
         "medium": "game",
         "minutes": 85,
-        "date": "2026-04-17"
+        "date": "2026-04-17",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played a video game for 85 minutes."
+    "entry": "Played a video game for 85 minutes late at night."
   },
   {
     "id": "case_0211",
@@ -3950,7 +4240,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 146,
-        "date": "2026-07-30"
+        "date": "2026-07-30",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit of manga for 146 minutes."
@@ -3966,10 +4257,11 @@
         "title": "僕のヒーローアカデミア",
         "medium": "manga",
         "minutes": 143,
-        "date": "2026-04-02"
+        "date": "2026-04-02",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read 僕のヒーローアカデミア for 143 minutes."
+    "entry": "Read 僕のヒーローアカデミア for 143 minutes after dinner."
   },
   {
     "id": "case_0213",
@@ -3982,10 +4274,11 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-01-27"
+        "date": "2026-01-27",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Hell's Paradise: Jigokuraku for 90 minutes."
+    "entry": "Watched Hell's Paradise: Jigokuraku for 90 minutes over breakfast."
   },
   {
     "id": "case_0214",
@@ -3998,10 +4291,11 @@
         "title": null,
         "medium": "novel",
         "minutes": 37,
-        "date": "2026-08-24"
+        "date": "2026-08-24",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Read a bit for 37 minutes today."
+    "entry": "Read a bit for 37 minutes today in the afternoon."
   },
   {
     "id": "case_0215",
@@ -4014,7 +4308,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 24,
-        "date": "2026-08-25"
+        "date": "2026-08-25",
+        "time_of_day": null
       }
     ],
     "entry": "Watched an anime for 24 minutes."
@@ -4030,7 +4325,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 29,
-        "date": "2026-08-28"
+        "date": "2026-08-28",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit for 29 minutes today."
@@ -4046,10 +4342,11 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 103,
-        "date": "2026-05-16"
+        "date": "2026-05-16",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Read Full Metal Alchemist for 103 minutes today."
+    "entry": "Read Full Metal Alchemist for 103 minutes today at 2pm."
   },
   {
     "id": "case_0218",
@@ -4062,7 +4359,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 208,
-        "date": "2026-09-10"
+        "date": "2026-09-10",
+        "time_of_day": null
       }
     ],
     "entry": "Read some manga for 208 minutes today."
@@ -4078,10 +4376,11 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-01-30"
+        "date": "2026-01-30",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today watched Hell's Paradise: Jigokuraku for 37 minutes."
+    "entry": "Today watched Hell's Paradise: Jigokuraku for 37 minutes before work."
   },
   {
     "id": "case_0220",
@@ -4094,7 +4393,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 46,
-        "date": "2026-08-22"
+        "date": "2026-08-22",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 46 minutes."
@@ -4110,10 +4410,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-09-25"
+        "date": "2026-09-25",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for 135 minutes today."
+    "entry": "Played Fire Emblem: Fortune's Weave for 135 minutes today at 9pm."
   },
   {
     "id": "case_0222",
@@ -4126,10 +4427,11 @@
         "title": "Sentenced to Be a Hero",
         "medium": "anime",
         "minutes": 25,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Today watched Sentenced to Be a Hero for 25 minutes."
+    "entry": "Today watched Sentenced to Be a Hero for 25 minutes in the afternoon."
   },
   {
     "id": "case_0223",
@@ -4142,10 +4444,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 23,
-        "date": "2026-08-16"
+        "date": "2026-08-16",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched an anime for 23 minutes today."
+    "entry": "Watched an anime for 23 minutes today at 11:30pm."
   },
   {
     "id": "case_0224",
@@ -4158,7 +4461,8 @@
         "title": "The Apothecary Diaries, Vol. 4",
         "medium": "novel",
         "minutes": 34,
-        "date": "2026-07-21"
+        "date": "2026-07-21",
+        "time_of_day": null
       }
     ],
     "entry": "Read The Apothecary Diaries, Vol. 4 for 34 minutes."
@@ -4176,16 +4480,18 @@
         "title": "Yuyu Hakusho",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-08-11"
+        "date": "2026-08-11",
+        "time_of_day": "night"
       },
       {
         "title": "Yuyu Hakusho",
         "medium": "anime",
         "minutes": 55,
-        "date": "2026-08-21"
+        "date": "2026-08-21",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Last Tuesday watched Yuyu Hakusho for 90 minutes. Yesterday watched Yuyu Hakusho for 55 minutes."
+    "entry": "Last Tuesday watched Yuyu Hakusho for 90 minutes before bed. Yesterday watched Yuyu Hakusho for 55 minutes after lunch."
   },
   {
     "id": "case_0226",
@@ -4200,10 +4506,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 75,
-        "date": "2026-09-05"
+        "date": "2026-09-05",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched some anime for an hour and fifteen minutes today."
+    "entry": "Watched some anime for an hour and fifteen minutes today at 2pm."
   },
   {
     "id": "case_0227",
@@ -4218,7 +4525,8 @@
         "title": null,
         "medium": "game",
         "minutes": 555,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": null
       }
     ],
     "entry": "Yesterday I played a video game for 555 minutes."
@@ -4236,10 +4544,11 @@
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": 164,
-        "date": "2026-07-24"
+        "date": "2026-07-24",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Yesterday watched 春夏秋冬代行者 for 164 minutes."
+    "entry": "Yesterday watched 春夏秋冬代行者 for 164 minutes at 4:30pm."
   },
   {
     "id": "case_0229",
@@ -4254,7 +4563,8 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 83,
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "time_of_day": null
       }
     ],
     "entry": "Read ルルの亡霊屋敷 for 83 minutes today."
@@ -4272,10 +4582,11 @@
         "title": "Clevatess",
         "medium": "anime",
         "minutes": 38,
-        "date": "2026-01-25"
+        "date": "2026-01-25",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched Clevatess for 38 minutes yesterday."
+    "entry": "Watched Clevatess for 38 minutes yesterday after dinner."
   },
   {
     "id": "case_0231",
@@ -4290,16 +4601,18 @@
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": 150,
-        "date": "2026-05-09"
+        "date": "2026-05-09",
+        "time_of_day": "afternoon"
       },
       {
         "title": "あの日見た花の名前を僕達はまだ知らない",
         "medium": "anime",
         "minutes": 189,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": null
       }
     ],
-    "entry": "Watched あの日見た花の名前を僕達はまだ知らない for 150 minutes last Saturday. Watched あの日見た花の名前を僕達はまだ知らない for 189 minutes yesterday."
+    "entry": "Watched あの日見た花の名前を僕達はまだ知らない for 150 minutes last Saturday during my lunch break. Watched あの日見た花の名前を僕達はまだ知らない for 189 minutes yesterday."
   },
   {
     "id": "case_0232",
@@ -4314,10 +4627,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-09-15"
+        "date": "2026-09-15",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched an anime for 49 minutes yesterday."
+    "entry": "Watched an anime for 49 minutes yesterday at 6pm."
   },
   {
     "id": "case_0233",
@@ -4332,7 +4646,8 @@
         "title": "春夏秋冬代行者",
         "medium": "anime",
         "minutes": 164,
-        "date": "2026-08-08"
+        "date": "2026-08-08",
+        "time_of_day": null
       }
     ],
     "entry": "Watched 春夏秋冬代行者 for 164 minutes."
@@ -4350,7 +4665,8 @@
         "title": "Gurren Lagann",
         "medium": "anime",
         "minutes": 190,
-        "date": "2026-06-16"
+        "date": "2026-06-16",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Gurren Lagann for 190 minutes. Wanted to watch Yomi no Tsugai as well but never got around to it."
@@ -4368,13 +4684,15 @@
         "title": "Yomi no Tsugai",
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-05-12"
+        "date": "2026-05-12",
+        "time_of_day": null
       },
       {
         "title": "Yomi no Tsugai",
         "medium": "anime",
         "minutes": 25,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": null
       }
     ],
     "entry": "On Tuesday watched Yomi no Tsugai for 30 minutes. Yesterday watched Yomi no Tsugai for 25 minutes."
@@ -4392,13 +4710,15 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 44,
-        "date": "2026-05-28"
+        "date": "2026-05-28",
+        "time_of_day": null
       },
       {
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 447,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": null
       }
     ],
     "entry": "Back on May 28 played Tales of Vesperia for 44 minutes. Played Tales of Vesperia for 447 minutes yesterday."
@@ -4416,10 +4736,11 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 150,
-        "date": "2026-09-17"
+        "date": "2026-09-17",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Fire Emblem: Fortune's Weave for two and a half hours."
+    "entry": "Played Fire Emblem: Fortune's Weave for two and a half hours at 2pm."
   },
   {
     "id": "case_0238",
@@ -4434,7 +4755,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 60,
-        "date": "2026-09-04"
+        "date": "2026-09-04",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit of manga for an hour."
@@ -4452,13 +4774,15 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 152,
-        "date": "2026-03-05"
+        "date": "2026-03-05",
+        "time_of_day": null
       },
       {
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 103,
-        "date": "2026-05-16"
+        "date": "2026-05-16",
+        "time_of_day": null
       }
     ],
     "entry": "Back on March 5 read Full Metal Alchemist for 152 minutes. Read Full Metal Alchemist for 103 minutes yesterday."
@@ -4474,10 +4798,11 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-01-27"
+        "date": "2026-01-27",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched Hell's Paradise: Jigokuraku for 90 minutes."
+    "entry": "Watched Hell's Paradise: Jigokuraku for 90 minutes at 9:30am."
   },
   {
     "id": "case_0241",
@@ -4490,10 +4815,11 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 162,
-        "date": "2026-04-09"
+        "date": "2026-04-09",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Today played Phoenix Wright: Ace Attorney Trilogy for 162 minutes."
+    "entry": "Today played Phoenix Wright: Ace Attorney Trilogy for 162 minutes at 6am."
   },
   {
     "id": "case_0242",
@@ -4506,10 +4832,11 @@
         "title": null,
         "medium": "game",
         "minutes": 450,
-        "date": "2026-09-18"
+        "date": "2026-09-18",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played some video games for 450 minutes today."
+    "entry": "Played some video games for 450 minutes today before bed."
   },
   {
     "id": "case_0243",
@@ -4522,7 +4849,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 54,
-        "date": "2026-07-11"
+        "date": "2026-07-11",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 54 minutes today."
@@ -4538,7 +4866,8 @@
         "title": null,
         "medium": "game",
         "minutes": 600,
-        "date": "2026-09-20"
+        "date": "2026-09-20",
+        "time_of_day": null
       }
     ],
     "entry": "Played a video game for 600 minutes today."
@@ -4554,10 +4883,11 @@
         "title": null,
         "medium": "game",
         "minutes": 450,
-        "date": "2026-09-18"
+        "date": "2026-09-18",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played a video game for 450 minutes."
+    "entry": "Played a video game for 450 minutes early in the morning."
   },
   {
     "id": "case_0246",
@@ -4570,10 +4900,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 140,
-        "date": "2026-06-13"
+        "date": "2026-06-13",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 140 minutes."
+    "entry": "Played Tales of Vesperia for 140 minutes before work."
   },
   {
     "id": "case_0247",
@@ -4586,7 +4917,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 68,
-        "date": "2026-05-25"
+        "date": "2026-05-25",
+        "time_of_day": null
       }
     ],
     "entry": "Played Tales of Vesperia for 68 minutes today."
@@ -4602,10 +4934,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 45,
-        "date": "2026-09-02"
+        "date": "2026-09-02",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched a bit of anime for 45 minutes today."
+    "entry": "Watched a bit of anime for 45 minutes today before work."
   },
   {
     "id": "case_0249",
@@ -4618,7 +4951,8 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 85,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": null
       }
     ],
     "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 85 minutes."
@@ -4634,7 +4968,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 150,
-        "date": "2026-02-02"
+        "date": "2026-02-02",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 150 minutes."
@@ -4650,10 +4985,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 253,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Tales of Vesperia for 253 minutes."
+    "entry": "Played Tales of Vesperia for 253 minutes at 6pm."
   },
   {
     "id": "case_0252",
@@ -4666,10 +5002,11 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-07-07"
+        "date": "2026-07-07",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes."
+    "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes at 6pm."
   },
   {
     "id": "case_0253",
@@ -4682,7 +5019,8 @@
         "title": "AI: The Somnium Files",
         "medium": "game",
         "minutes": 360,
-        "date": "2026-05-05"
+        "date": "2026-05-05",
+        "time_of_day": null
       }
     ],
     "entry": "Played AI: The Somnium Files for 360 minutes."
@@ -4698,10 +5036,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 140,
-        "date": "2026-08-29"
+        "date": "2026-08-29",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched an anime for 140 minutes."
+    "entry": "Watched an anime for 140 minutes at 10am."
   },
   {
     "id": "case_0255",
@@ -4714,10 +5053,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 296,
-        "date": "2026-06-12"
+        "date": "2026-06-12",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 296 minutes."
+    "entry": "Played Tales of Vesperia for 296 minutes at 10am."
   },
   {
     "id": "case_0256",
@@ -4730,10 +5070,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 253,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Tales of Vesperia for 253 minutes."
+    "entry": "Played Tales of Vesperia for 253 minutes before work."
   },
   {
     "id": "case_0257",
@@ -4746,7 +5087,8 @@
         "title": null,
         "medium": "manga",
         "minutes": 60,
-        "date": "2026-09-04"
+        "date": "2026-09-04",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit of manga for 60 minutes."
@@ -4762,7 +5104,8 @@
         "title": "Re:Zero − Starting Life in Another World",
         "medium": "anime",
         "minutes": 24,
-        "date": "2026-04-15"
+        "date": "2026-04-15",
+        "time_of_day": null
       }
     ],
     "entry": "Today watched Re:Zero − Starting Life in Another World for 24 minutes."
@@ -4778,10 +5121,11 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 175,
-        "date": "2026-07-05"
+        "date": "2026-07-05",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 175 minutes."
+    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 175 minutes after lunch."
   },
   {
     "id": "case_0260",
@@ -4794,10 +5138,11 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 195,
-        "date": "2026-02-05"
+        "date": "2026-02-05",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 195 minutes."
+    "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 195 minutes at 7am."
   },
   {
     "id": "case_0261",
@@ -4810,10 +5155,11 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 51,
-        "date": "2026-05-16"
+        "date": "2026-05-16",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Read ルルの亡霊屋敷 for 51 minutes."
+    "entry": "Read ルルの亡霊屋敷 for 51 minutes after dinner."
   },
   {
     "id": "case_0262",
@@ -4826,7 +5172,8 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 447,
-        "date": "2026-06-11"
+        "date": "2026-06-11",
+        "time_of_day": null
       }
     ],
     "entry": "Played Tales of Vesperia for 447 minutes."
@@ -4842,10 +5189,11 @@
         "title": null,
         "medium": "game",
         "minutes": 150,
-        "date": "2026-05-08"
+        "date": "2026-05-08",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played a video game for 150 minutes today."
+    "entry": "Played a video game for 150 minutes today early in the morning."
   },
   {
     "id": "case_0264",
@@ -4858,10 +5206,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 75,
-        "date": "2026-09-05"
+        "date": "2026-09-05",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched a bit of anime for 75 minutes today."
+    "entry": "Watched a bit of anime for 75 minutes today over breakfast."
   },
   {
     "id": "case_0265",
@@ -4874,10 +5223,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 105,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched some anime for 105 minutes today."
+    "entry": "Watched some anime for 105 minutes today at noon."
   },
   {
     "id": "case_0266",
@@ -4890,10 +5240,11 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-07-07"
+        "date": "2026-07-07",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes."
+    "entry": "Played Mahou Shoujo Majo Saiban for 135 minutes before work."
   },
   {
     "id": "case_0267",
@@ -4906,10 +5257,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 151,
-        "date": "2026-07-19"
+        "date": "2026-07-19",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched some anime for 151 minutes today."
+    "entry": "Watched some anime for 151 minutes today at 9pm."
   },
   {
     "id": "case_0268",
@@ -4922,7 +5274,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 57,
-        "date": "2026-09-14"
+        "date": "2026-09-14",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 57 minutes."
@@ -4938,7 +5291,8 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 195,
-        "date": "2026-02-05"
+        "date": "2026-02-05",
+        "time_of_day": null
       }
     ],
     "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 195 minutes."
@@ -4954,7 +5308,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 61,
-        "date": "2026-07-29"
+        "date": "2026-07-29",
+        "time_of_day": null
       }
     ],
     "entry": "Watched a bit of anime for 61 minutes today."
@@ -4970,10 +5325,11 @@
         "title": "Yakuza Kiwami 2",
         "medium": "game",
         "minutes": 151,
-        "date": "2026-05-06"
+        "date": "2026-05-06",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Played Yakuza Kiwami 2 for 151 minutes."
+    "entry": "Played Yakuza Kiwami 2 for 151 minutes at noon."
   },
   {
     "id": "case_0272",
@@ -4986,10 +5342,11 @@
         "title": "Yuyu Hakusho",
         "medium": "anime",
         "minutes": 90,
-        "date": "2026-08-11"
+        "date": "2026-08-11",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched Yuyu Hakusho for 90 minutes."
+    "entry": "Watched Yuyu Hakusho for 90 minutes at night."
   },
   {
     "id": "case_0273",
@@ -5002,7 +5359,8 @@
         "title": null,
         "medium": "game",
         "minutes": 555,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": null
       }
     ],
     "entry": "Gamed for a bit for 555 minutes today."
@@ -5018,7 +5376,8 @@
         "title": "Fire Emblem: Fortune's Weave",
         "medium": "game",
         "minutes": 135,
-        "date": "2026-09-25"
+        "date": "2026-09-25",
+        "time_of_day": null
       }
     ],
     "entry": "Played Fire Emblem: Fortune's Weave for 135 minutes."
@@ -5034,10 +5393,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 111,
-        "date": "2026-06-03"
+        "date": "2026-06-03",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched some anime for 111 minutes today."
+    "entry": "Watched some anime for 111 minutes today at 7am."
   },
   {
     "id": "case_0276",
@@ -5050,7 +5410,8 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 152,
-        "date": "2026-03-05"
+        "date": "2026-03-05",
+        "time_of_day": null
       }
     ],
     "entry": "Read Full Metal Alchemist for 152 minutes."
@@ -5066,10 +5427,11 @@
         "title": "Yomi no Tsugai",
         "medium": "anime",
         "minutes": 25,
-        "date": "2026-05-17"
+        "date": "2026-05-17",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Watched Yomi no Tsugai for 25 minutes."
+    "entry": "Watched Yomi no Tsugai for 25 minutes in the afternoon."
   },
   {
     "id": "case_0278",
@@ -5082,10 +5444,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 24,
-        "date": "2026-08-25"
+        "date": "2026-08-25",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Watched some anime for 24 minutes today."
+    "entry": "Watched some anime for 24 minutes today after dinner."
   },
   {
     "id": "case_0279",
@@ -5098,10 +5461,11 @@
         "title": null,
         "medium": "anime",
         "minutes": 49,
-        "date": "2026-09-19"
+        "date": "2026-09-19",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched a bit of anime for 49 minutes."
+    "entry": "Watched a bit of anime for 49 minutes at 7am."
   },
   {
     "id": "case_0280",
@@ -5114,10 +5478,11 @@
         "title": "Mahou Shoujo Majo Saiban",
         "medium": "game",
         "minutes": 77,
-        "date": "2026-07-02"
+        "date": "2026-07-02",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Today played Mahou Shoujo Majo Saiban for 77 minutes."
+    "entry": "Today played Mahou Shoujo Majo Saiban for 77 minutes at 1am."
   },
   {
     "id": "case_0281",
@@ -5130,7 +5495,8 @@
         "title": "灰と幻想のグリムガル, Vol. 4",
         "medium": "novel",
         "minutes": 110,
-        "date": "2026-02-01"
+        "date": "2026-02-01",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 4 for 110 minutes."
@@ -5146,7 +5512,8 @@
         "title": "Monster",
         "medium": "anime",
         "minutes": 150,
-        "date": "2026-01-02"
+        "date": "2026-01-02",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Monster for 150 minutes today."
@@ -5162,10 +5529,11 @@
         "title": "日本人の知らない日本語",
         "medium": "novel",
         "minutes": 56,
-        "date": "2026-09-29"
+        "date": "2026-09-29",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Read 日本人の知らない日本語 for 56 minutes."
+    "entry": "Read 日本人の知らない日本語 for 56 minutes at 4:30pm."
   },
   {
     "id": "case_0284",
@@ -5178,7 +5546,8 @@
         "title": "Hell's Paradise: Jigokuraku",
         "medium": "anime",
         "minutes": 60,
-        "date": "2026-01-29"
+        "date": "2026-01-29",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Hell's Paradise: Jigokuraku for 60 minutes."
@@ -5194,7 +5563,8 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 85,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": null
       }
     ],
     "entry": "Today played Ace Attorney Investigations: Miles Edgeworth for 85 minutes."
@@ -5210,7 +5580,8 @@
         "title": "Phoenix Wright: Ace Attorney Trilogy",
         "medium": "game",
         "minutes": 26,
-        "date": "2026-04-27"
+        "date": "2026-04-27",
+        "time_of_day": null
       }
     ],
     "entry": "Played Phoenix Wright: Ace Attorney Trilogy for 26 minutes."
@@ -5226,7 +5597,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-05"
+        "date": "2026-01-05",
+        "time_of_day": null
       }
     ],
     "entry": "Today read 灰と幻想のグリムガル, Vol. 2 for 30 minutes."
@@ -5242,7 +5614,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 25,
-        "date": "2026-01-26"
+        "date": "2026-01-26",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 25 minutes."
@@ -5258,7 +5631,8 @@
         "title": "Full Metal Alchemist",
         "medium": "manga",
         "minutes": 111,
-        "date": "2026-02-10"
+        "date": "2026-02-10",
+        "time_of_day": null
       }
     ],
     "entry": "Read Full Metal Alchemist for 111 minutes."
@@ -5274,7 +5648,8 @@
         "title": "日本人の知らない日本語",
         "medium": "novel",
         "minutes": 15,
-        "date": "2026-06-15"
+        "date": "2026-06-15",
+        "time_of_day": null
       }
     ],
     "entry": "Read 日本人の知らない日本語 for 15 minutes."
@@ -5290,7 +5665,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 37,
-        "date": "2026-08-19"
+        "date": "2026-08-19",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 37 minutes today."
@@ -5306,7 +5682,8 @@
         "title": null,
         "medium": "novel",
         "minutes": 199,
-        "date": "2026-07-25"
+        "date": "2026-07-25",
+        "time_of_day": null
       }
     ],
     "entry": "Read a bit for 199 minutes today."
@@ -5322,7 +5699,8 @@
         "title": "灰と幻想のグリムガル, Vol. 2",
         "medium": "novel",
         "minutes": 30,
-        "date": "2026-01-05"
+        "date": "2026-01-05",
+        "time_of_day": null
       }
     ],
     "entry": "Read 灰と幻想のグリムガル, Vol. 2 for 30 minutes today."
@@ -5338,10 +5716,11 @@
         "title": "The Ramparts of Ice",
         "medium": "anime",
         "minutes": 24,
-        "date": "2026-04-15"
+        "date": "2026-04-15",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Watched The Ramparts of Ice for 24 minutes."
+    "entry": "Watched The Ramparts of Ice for 24 minutes before work."
   },
   {
     "id": "case_0295",
@@ -5354,7 +5733,8 @@
         "title": "Yomi no Tsugai",
         "medium": "anime",
         "minutes": 30,
-        "date": "2026-05-12"
+        "date": "2026-05-12",
+        "time_of_day": null
       }
     ],
     "entry": "Watched Yomi no Tsugai for 30 minutes."
@@ -5370,7 +5750,8 @@
         "title": null,
         "medium": "anime",
         "minutes": 105,
-        "date": "2026-08-23"
+        "date": "2026-08-23",
+        "time_of_day": null
       }
     ],
     "entry": "Watched some anime for 105 minutes today."
@@ -5386,10 +5767,11 @@
         "title": "Tales of Vesperia",
         "medium": "game",
         "minutes": 296,
-        "date": "2026-06-12"
+        "date": "2026-06-12",
+        "time_of_day": "night"
       }
     ],
-    "entry": "Played Tales of Vesperia for 296 minutes."
+    "entry": "Played Tales of Vesperia for 296 minutes at 1am."
   },
   {
     "id": "case_0298",
@@ -5402,10 +5784,11 @@
         "title": "Ace Attorney Investigations: Miles Edgeworth",
         "medium": "game",
         "minutes": 98,
-        "date": "2026-01-22"
+        "date": "2026-01-22",
+        "time_of_day": "morning"
       }
     ],
-    "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 98 minutes."
+    "entry": "Played Ace Attorney Investigations: Miles Edgeworth for 98 minutes at 9:30am."
   },
   {
     "id": "case_0299",
@@ -5418,9 +5801,10 @@
         "title": "ルルの亡霊屋敷",
         "medium": "manga",
         "minutes": 69,
-        "date": "2026-09-13"
+        "date": "2026-09-13",
+        "time_of_day": "afternoon"
       }
     ],
-    "entry": "Read ルルの亡霊屋敷 for 69 minutes today."
+    "entry": "Read ルルの亡霊屋敷 for 69 minutes today at noon."
   }
 ]
