@@ -489,6 +489,14 @@ What this says:
 - **Types that need a new SQL shape do not.** `year_vs_year` (two periods in one query) is 1/30 and `avg_per_day` (average of per-day totals) fell from 21/30 on the base model to 1/30. A likely cause, not yet checked in the SQL, is that the model learned "average" means `AVG(duration)` per row from the `avg_session` training type and applies it here. That would be training over-specializing, not the base model forgetting.
 - **Unrunnable SQL is 8.7% on unseen types** (13 questions; 0% on seen types): 7 in `sessions_title`, 4 in `year_vs_year`, 2 in `avg_per_day`.
 
+Reading the SQL (from `details` in `eval/results/tuned-400-test-unseen.json`):
+
+- **`avg_per_day` runs but measures the wrong thing.** Example: `SELECT AVG(duration) ... WHERE medium = 'drama' ... month BETWEEN '10' AND '10'` for "average minutes per active day of dramas in October". It averages per session; gold sums each day first, then averages the daily totals. The filters are right, the grain is wrong. This confirms the guess that `AVG(duration)` from the `avg_session` training type is being reused.
+- **All 7 `sessions_title` unrunnable cases are one mistake:** `SELECT COUNT(Sessions) ...`, which fails with `no such column: Sessions`. The model took the word "sessions" from the question and used it as a column name. It is not caused by Japanese characters (English titles such as Ghost of Tsushima, silent and Yakuza fail the same way). The training types write `COUNT(*)`; adding a title filter pushes the model off that pattern. More `COUNT(*)` plus title-filter examples should clear most of these.
+- **The other 6 unrunnable cases are malformed SQL on new shapes:** four `year_vs_year` (the word "vs" or a second `SELECT` inside the query, and an `IN ('now', st...` with a broken date string) and two `avg_per_day` (`GROUP BY timestamp ORDER BY ... COUNT(...)` and `ORDER BY ... DISTINCT`, both invalid). With no trained pattern for these, the model reaches for a shape and gets the syntax wrong.
+
+So unseen-type failures come in two forms: valid SQL with the wrong grain or measure, and malformed SQL. Neither is a scoring bug.
+
 Conclusion against the goal: the app's main use is in-distribution phrasing of question types we planned for, and there the tuned model clears 75% (85.2%). For genuinely new question shapes it falls to 42%, so the model cannot be assumed to handle arbitrary questions. If more accuracy is needed, widen the training types rather than adding iterations. The "Ask Llama" feature should handle a non-runnable or empty answer gracefully rather than assume the SQL is right.
 
 Not run: base 8B with prompt v2 on `validation.jsonl`, which would give a clean before and after on the same set. The seed and test numbers already give that comparison.
