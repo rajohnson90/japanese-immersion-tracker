@@ -375,7 +375,10 @@ Continued run (to iteration 400), same settings, resumed from the iteration-200 
 
 | Overall iteration | 200 | 240 | 280 | 320 | 360 | 400 |
 |---|---|---|---|---|---|---|
-| Val loss | 0.019 | _fill in_ | _fill in_ | _fill in_ | _fill in_ | _fill in_ |
+| Val loss | 0.019 | 0.042 | 0.036 | 0.015 | 0.033 | **0.011** |
+| Train loss (nearest log line) | 0.015 | 0.054 | 0.035 | 0.017 | 0.022 | 0.008 |
+
+Validation loss at the start of the continued run was 0.018, matching the 0.019 at the end of the first run, so the resume loaded the adapter correctly. It rose to 0.042 at 240 (the same data seen again, with the optimizer state reset), then fell to its lowest value, 0.011, at 400. It bounces (0.015 at 320, 0.033 at 360) because it is measured on only 25 batches, so single readings are noisy. Train and validation loss stay close at every point, so there is no sign of overfitting. Command used: `ADAPTERS=finetune/adapters-400 RESUME=finetune/adapters-200/adapters.safetensors ITERS=200 finetune/train.sh`.
 
 Validation accuracy (88 questions, strict execution match, on the training databases):
 
