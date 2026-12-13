@@ -362,13 +362,74 @@ All of these are patterns more training should fix, so the next run is longer (`
 
 #### Training run record
 
-| Item | Value |
-|---|---|
-| Base model | _fill in_ |
-| Data | train 484, validation 88 |
-| Settings | batch 4, 16 layers, lr 5e-5, _iterations_ |
-| Best checkpoint (lowest val loss) | _fill in_ |
-| Train / val loss at best | _fill in_ |
+First run (2026-12-12): 200 iterations, batch 4, 16 layers, rank 8, learning rate 5e-5, base `mlx-community/Meta-Llama-3.1-8B-Instruct-4bit`, data train 484 and validation 88. Each validation pass is the 88 validation questions' token loss.
+
+| Iteration | 1 | 40 | 80 | 120 | 160 | 200 |
+|---|---|---|---|---|---|---|
+| Val loss | 1.343 | 0.093 | 0.060 | 0.026 | 0.031 | **0.019** |
+| Train loss (nearest log line) | n/a | 0.081 | 0.070 | 0.022 | 0.023 | 0.015 |
+
+Validation loss was still falling at 200, with train and validation close together (no sign of overfitting yet), so training was continued for another 200 iterations from the iteration-200 adapter (below). Adapters are kept in `finetune/adapters-200` and `finetune/adapters-400`.
+
+Continued run (to iteration 400), same settings, resumed from the iteration-200 adapter. Its step numbers restart at 1, so its iteration 40 is overall iteration 240:
+
+| Overall iteration | 200 | 240 | 280 | 320 | 360 | 400 |
+|---|---|---|---|---|---|---|
+| Val loss | 0.019 | _fill in_ | _fill in_ | _fill in_ | _fill in_ | _fill in_ |
+
+Validation accuracy (88 questions, strict execution match, on the training databases):
+
+| Model | Iterations | Validation accuracy |
+|---|---|---|
+| base 8B, prompt v2 | none | _not run_ |
+| tuned | 40 | 52/88 (59.1%) |
+| tuned | 200 | **76/88 (86.4%)** |
+| tuned | 400 | **84/88 (95.5%)** |
+
+#### Checkpoint 200 on the validation set (2026-12-12)
+
+**76/88 (86.4%)** strict accuracy on `validation.jsonl`, up from 52/88 (59.1%) at iteration 40, with 0% unrunnable and 0% unsafe SQL. Per-database accuracy is identical on all three databases (90.5% each), so the result is not tied to one dataset.
+
+| Category | Iteration 40 | Iteration 200 |
+|---|---|---|
+| Totals | 3/4 | 4/4 |
+| Title filters | 12/12 | 12/12 |
+| Rankings | 10/16 | 13/16 |
+| Counts | 10/12 | 10/12 |
+| Lists | 2/4 | 2/4 |
+| Time patterns | 3/8 | 7/8 |
+| Comparisons | 8/16 | 16/16 |
+| Averages and extremes | 4/8 | 8/8 |
+| No-data and unanswerable | 0/8 | 4/8 |
+
+Fixed by more training: comparisons, averages and extremes (longest session), explicit years for no-data questions (4/4), and time-of-day questions. Still wrong at 200 (12 questions):
+
+- **`UNANSWERABLE` 0/4:** the model always writes SQL, for example "Who made the movie..." becomes a title ranking. Only 22 of the 484 training questions (4.5%) are of this type, so it may need more or more varied examples, not just more iterations.
+- **A time window nobody asked for** (4 questions): "Which day did I spend the most time watching anime?" became `BETWEEN date('now', '-3 months') AND date('now')`; "top three media by time" added a `time_of_day IS NOT NULL` filter.
+- **Explicit year** (2 questions): "July 16, 2025 to July 27, 2025" was written with the current year.
+- **`COUNT(DISTINCT title)` for "separate sessions"**, and **"distinct things"** counted dates.
+
+The validation loss was still falling at 200, so a second 200 iterations is worth trying. If `UNANSWERABLE` stays at 0/4 after that, the fix is more training examples of that type (kept separate from the generated test sets), not more iterations.
+
+#### Checkpoint 400 on the validation set (2026-12-12)
+
+**84/88 (95.5%)** strict accuracy on `validation.jsonl` after 400 iterations (200 more, resumed from the iteration-200 adapter), against 76/88 (86.4%) at 200 and 52/88 (59.1%) at 40. Unrunnable and unsafe SQL are both 0%, and per-database accuracy is identical on all three databases (96.4% each).
+
+| Category | Iteration 40 | Iteration 200 | Iteration 400 |
+|---|---|---|---|
+| Totals | 3/4 | 4/4 | 4/4 |
+| Title filters | 12/12 | 12/12 | 12/12 |
+| Rankings | 10/16 | 13/16 | 15/16 |
+| Counts | 10/12 | 10/12 | 12/12 |
+| Lists | 2/4 | 2/4 | 4/4 |
+| Time patterns | 3/8 | 7/8 | 6/8 |
+| Comparisons | 8/16 | 16/16 | 16/16 |
+| Averages and extremes | 4/8 | 8/8 | 8/8 |
+| No-data and unanswerable | 0/8 | 4/8 | 7/8 |
+
+The further 200 iterations fixed explicit years (`July 16, 2025`), session counts, "distinct things", and `UNANSWERABLE` (now 3/4). The four remaining errors are: one "favorite novel" answered with SQL, "most time watching anime" given a time window nobody asked for, and "When am I most likely to be reading / immersing?" (time of day with a time window added). These recent-window habits are the last visible pattern.
+
+Caution when reading this number: three checkpoints (40, 200, 400) were compared on this validation set, and it was also used to decide to keep training. With only three candidates the effect is small, but the real measure is the two test sets, which have not been run on any tuned model yet.
 
 #### Results
 
@@ -376,6 +437,55 @@ All of these are patterns more training should fix, so the next run is longer (`
 |---|---|---|---|---|---|
 | prompt v2 (best prompt) | base 8B q4_K_M | v2-fewshot | 19/42 (45.2%) | 26/88 (29.5%) | 50/150 (33.3%) |
 | base, zero-shot | base 8B q4_K_M | baseline-v1 | 14/42 (33.3%) | _not run_ | _not run_ |
-| tuned | japanese-sql | baseline-v1 | _not run_ | _not run_ | _not run_ |
+| **tuned, 400 iterations** | japanese-sql-400 | baseline-v1 | **41/42 (97.6%)** | **75/88 (85.2%)** | **63/150 (42.0%)** |
 
 Goal: 75% on the in-distribution test (80-85% very good, above 90% exceptional).
+
+#### Tuned model on the test sets (`japanese-sql-400`, run 2026-12-12, once each)
+
+Both test sets and the seed set were run once on the 400-iteration model; nothing was tuned against them.
+
+- **Seed set: 41/42 (97.6%)**, 0% unrunnable, 0% unsafe. The one miss is Q39 ("average immersion per day on active days"). The seed questions were not in the training data, but prompt v2 was written after studying them, so treat this as a sanity check on hand-written phrasing, not the headline number.
+- **In-distribution test: 75/88 (85.2%).** Meets the 75% goal and sits at the top of the "very good" band (80-85%). 0% unrunnable and 0% unsafe. Per database: 88.1%, 88.1%, 86.9%.
+- **Unseen-type test: 42.0% (63/150).** Below the goal, but this set uses five query types never trained on. 8.7% unrunnable, 0% unsafe. Per database: 43.3% on each.
+
+| Category (in-distribution) | Correct |
+|---|---|
+| Totals | 3/4 |
+| Title filters | 12/12 |
+| Rankings | 14/16 |
+| Counts | 12/12 |
+| Lists | 4/4 |
+| Time patterns | 5/8 |
+| Comparisons | 11/16 |
+| Averages and extremes | 8/8 |
+| No-data and unanswerable | 6/8 |
+
+Compared with prompt v2 on the base model, in-distribution went from 29.5% to 85.2%. Comparisons went from 0/16 to 11/16, and `COUNT(*)` vs `COUNT(DISTINCT ...)` is fixed (counts 12/12). The 13 misses:
+
+- **`UNANSWERABLE` 2 misses**: "How many chapters of Midnight Diner have I read" and "Which movie should I try next?" got SQL. The model catches rating and favorite questions (the pattern in training) but not new unanswerable wording.
+- **Comparisons (5)**: two "compare podcasts and YouTube and games/video games" questions, "days of podcasts and YouTube vs days of manga", "difference in minutes between novels and drama", and "manga in May or Jan". Four of the five are the `-a` wording; the `-b` rewording of the same question passed, so these are phrasing sensitivity, not a missing skill.
+- **Time patterns (3)**: "best time of day for gaming" (both wordings) and "worst day of the week for reading manga this year".
+- **Other (3)**: `total` ("hrs of podcasts and YouTube Jun to Nov"), `top_title` ("what did I watch the most over the past 6 months"), and `busiest_day` ("biggest day for books").
+
+I have not read the SQL for these. Open `eval/results/tuned-400-test-in-dist.json` for the detail.
+
+By unseen type (30 questions each):
+
+| Type | Base, prompt v2 | Tuned, 400 |
+|---|---|---|
+| missing_title | 3/30 | 21/30 |
+| sessions_title | 5/30 | 22/30 |
+| time_of_day_total | 21/30 | 18/30 |
+| year_vs_year | 0/30 | 1/30 |
+| avg_per_day | 21/30 | 1/30 |
+
+What this says:
+
+- **Types close to ones it trained on transfer.** `missing_title` and `sessions_title` are variations of count and title-filter questions, and they jumped from 3 and 5 out of 30 to 21 and 22. Seven of the eight `sessions_title` misses are unrunnable SQL, and several are a named title plus a month ("すずめの戸締まり in Jan"), so something specific about those prompts breaks the SQL; worth reading in the JSON.
+- **Types that need a new SQL shape do not.** `year_vs_year` (two periods in one query) is 1/30 and `avg_per_day` (average of per-day totals) fell from 21/30 on the base model to 1/30. A likely cause, not yet checked in the SQL, is that the model learned "average" means `AVG(duration)` per row from the `avg_session` training type and applies it here. That would be training over-specializing, not the base model forgetting.
+- **Unrunnable SQL is 8.7% on unseen types** (13 questions; 0% on seen types): 7 in `sessions_title`, 4 in `year_vs_year`, 2 in `avg_per_day`.
+
+Conclusion against the goal: the app's main use is in-distribution phrasing of question types we planned for, and there the tuned model clears 75% (85.2%). For genuinely new question shapes it falls to 42%, so the model cannot be assumed to handle arbitrary questions. If more accuracy is needed, widen the training types rather than adding iterations. The "Ask Llama" feature should handle a non-runnable or empty answer gracefully rather than assume the SQL is right.
+
+Not run: base 8B with prompt v2 on `validation.jsonl`, which would give a clean before and after on the same set. The seed and test numbers already give that comparison.

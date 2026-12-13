@@ -4,6 +4,7 @@
 #   finetune/fuse_and_import.sh              # use the final adapters.safetensors
 #   finetune/fuse_and_import.sh 200          # use the checkpoint saved at iteration 200
 #   NAME=japanese-sql SKIP_FUSE=1 finetune/fuse_and_import.sh   # reuse finetune/fused
+#   NAME=japanese-sql-400 ADAPTERS=finetune/adapters-400 finetune/fuse_and_import.sh
 #
 # 1. mlx_lm.fuse merges the adapter into the 4-bit base and de-quantizes it to bf16.
 # 2. llama.cpp converts that to a GGUF file and quantizes it to Q4_K_M, the same
@@ -18,7 +19,7 @@ cd "$(dirname "$0")/.."
 
 MODEL="${MODEL:-mlx-community/Meta-Llama-3.1-8B-Instruct-4bit}"
 NAME="${NAME:-japanese-sql}"
-ADAPTERS=finetune/adapters
+ADAPTERS="${ADAPTERS:-finetune/adapters}"
 LLAMA=finetune/llama.cpp
 GGUF=finetune/gguf
 

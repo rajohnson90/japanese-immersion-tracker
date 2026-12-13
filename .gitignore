@@ -27,7 +27,7 @@ eval/results/
 
 # Fine-tuning outputs (large or regenerable)
 finetune/data/
-finetune/adapters/
+finetune/adapters*/
 finetune/fused/
 finetune/gguf/
 finetune/llama.cpp/
