@@ -38,7 +38,8 @@ def test_extract_journal_entries_keeps_valid_time_of_day_and_drops_invented_ones
             entries_json='[{"title": "A", "time_of_day": "Night"},'
             ' {"title": "B", "time_of_day": "evening"},'
             ' {"title": "C", "time_of_day": null},'
-            ' {"title": "D"}]'
+            ' {"title": "D"},'
+            ' {"title": "E", "time_of_day": "teatime"}]'
         )
     )
     with (
@@ -47,7 +48,14 @@ def test_extract_journal_entries_keeps_valid_time_of_day_and_drops_invented_ones
     ):
         result = extraction.extract_journal_entries("some entry", today="2026-12-05")
 
-    assert [entry["time_of_day"] for entry in result] == ["night", None, None, None]
+    # "evening" is a synonym for night; "teatime" is unknown and dropped.
+    assert [entry["time_of_day"] for entry in result] == [
+        "night",
+        "night",
+        None,
+        None,
+        None,
+    ]
 
 
 def test_extract_journal_entries_returns_empty_list_on_invalid_json():

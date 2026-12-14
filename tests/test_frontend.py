@@ -249,7 +249,7 @@ def test_time_of_day_combo_is_set_from_the_entry_and_edits_reach_to_dict(qtbot):
 
 
 def test_unknown_time_of_day_from_the_model_falls_back_to_not_specified(qtbot):
-    row = ImmersionEntryRow({**ENTRY, "time_of_day": "evening"})
+    row = ImmersionEntryRow({**ENTRY, "time_of_day": "teatime"})
     qtbot.addWidget(row)
 
     assert row.time_of_day_combo.currentData() is None

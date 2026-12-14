@@ -236,7 +236,8 @@ class ExtractJournalEntries(dspy.Signature):
     - minutes (integer, or null if not stated)
     - date (YYYY-MM-DD)
     - time_of_day (morning, afternoon, or night, or null if no time of day
-      is stated)
+      is stated). morning is 5:00am-11:59am, afternoon is 12:00pm-4:59pm,
+      night is 5:00pm-4:59am, so evening, tonight, and before bed are night
 
     Return only the JSON.
     """
