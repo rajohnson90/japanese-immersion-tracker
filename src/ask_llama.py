@@ -10,7 +10,7 @@ from datetime import datetime
 
 import dspy
 
-from src import ask_llama_tools, database
+from src import ask_llama_tools, ask_settings, database, text_to_sql
 from src.prompt_optimization import ensure_ollama_lm_configured
 
 
@@ -19,6 +19,10 @@ class AskLlamaResult:
     answer: str
     tool_name: str
     arguments: dict
+    # SQL mode only: the query the model wrote and what it returned.
+    sql: str | None = None
+    columns: list | None = None
+    rows: list | None = None
 
 
 class SelectImmersionQueryTool(dspy.Signature):
@@ -103,7 +107,23 @@ def _format_answer(tool_name, arguments, result):
     return f"Your busiest period was {label}, with {hours:.1f} hours logged."
 
 
-def ask_llama(question: str, today: str | None = None) -> AskLlamaResult:
+def _ask_with_sql(question: str) -> AskLlamaResult:
+    answer = text_to_sql.ask_sql(question)
+    return AskLlamaResult(
+        answer=answer.answer,
+        tool_name="sql",
+        arguments={},
+        sql=answer.sql,
+        columns=answer.columns,
+        rows=answer.rows,
+    )
+
+
+def ask_llama(
+    question: str, today: str | None = None, mode: str = ask_settings.MODE_TOOLS
+) -> AskLlamaResult:
+    if mode == ask_settings.MODE_SQL:
+        return _ask_with_sql(question)
     today = today or datetime.now().astimezone().date().isoformat()
     module = _get_module()
     prediction = module(today=today, question=question)

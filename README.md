@@ -30,6 +30,10 @@ Final project for the LLM class (2026 fall cohort). Course homework lives in a s
 
 `src/` and `tests/` were copied from the `reed_johnson_assignment_11` branch of `llm-class-2026-fall-cohort` (working-tree version, including uncommitted changes at the time) and keep that layout, so modules import each other as `from src.database import ...`.
 
+## Ask Llama modes
+
+The Ask Llama tab has an "Answer with" dropdown. **Fixed tools** is the original flow. **SQL model (tuned)** uses the fine-tuned `japanese-sql-400` Ollama model (build it with `finetune/fuse_and_import.sh`, see `docs/finetuning.md`). See ADR 0003.
+
 ## Run
 
 ```bash

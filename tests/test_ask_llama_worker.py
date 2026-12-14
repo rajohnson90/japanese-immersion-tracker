@@ -21,8 +21,16 @@ def test_run_emits_answered_on_success(qtbot):
     ):
         worker.run()
 
-    fake_ask.assert_called_once_with("How much anime?")
+    fake_ask.assert_called_once_with("How much anime?", mode="tools")
     assert blocker.args == [fake_result]
+
+
+def test_run_passes_the_chosen_mode_to_ask_llama(qtbot):
+    worker = AskLlamaWorker("How much anime?", mode="sql")
+    with patch("src.ask_llama_worker.ask_llama") as fake_ask:
+        worker.run()
+
+    fake_ask.assert_called_once_with("How much anime?", mode="sql")
 
 
 def test_run_emits_failed_on_exception(qtbot):

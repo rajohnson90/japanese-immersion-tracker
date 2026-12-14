@@ -5,6 +5,7 @@ adr/homework_11.md).
 
 from PySide6.QtCore import QThread, Signal
 
+from src import ask_settings
 from src.ask_llama import ask_llama
 
 
@@ -12,13 +13,14 @@ class AskLlamaWorker(QThread):
     answered = Signal(object)  # AskLlamaResult
     failed = Signal(str)
 
-    def __init__(self, question: str, parent=None):
+    def __init__(self, question: str, parent=None, mode: str = ask_settings.MODE_TOOLS):
         super().__init__(parent)
         self.question = question
+        self.mode = mode
 
     def run(self):
         try:
-            result = ask_llama(self.question)
+            result = ask_llama(self.question, mode=self.mode)
         except Exception as error:  # noqa: BLE001 - must not let an
             # unexpected exception type kill the thread silently; the UI
             # is waiting on one of these two signals either way.

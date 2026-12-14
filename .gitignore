@@ -17,6 +17,7 @@ dist/
 *.sqlite3
 .env
 *.key
+data/settings.json
 
 # Evaluation outputs
 eval/databases/

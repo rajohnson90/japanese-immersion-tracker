@@ -1331,8 +1331,9 @@ def test_ask_llama_on_ask_disables_controls_and_starts_the_worker(qtbot):
     assert view.ask_button.text() == "Asking..."
     assert view.question_input.isEnabled() is False
     fake_spinner_cls.assert_called_once_with(view)
-    fake_worker_cls.assert_called_once_with("How much anime?", view)
+    fake_worker_cls.assert_called_once_with("How much anime?", view, mode="tools")
     fake_worker.start.assert_called_once()
+    assert view.mode_combo.isEnabled() is False
 
 
 def test_ask_llama_on_answered_restores_controls_and_shows_the_answer(qtbot):
@@ -1413,6 +1414,136 @@ def test_ask_llama_diagnostic_toggle_shows_and_hides_the_tool_call(qtbot):
     view.on_diagnostic_toggle_clicked()
     assert view.diagnostic_label.isVisible() is False
     assert view.diagnostic_button.text() == "See how"
+
+
+@pytest.fixture(autouse=True)
+def isolated_ask_settings(tmp_path, monkeypatch):
+    """The Ask Llama tab reads and writes its mode; never touch the real file."""
+    from src import ask_settings
+
+    monkeypatch.setattr(ask_settings, "SETTINGS_PATH", tmp_path / "settings.json")
+
+
+def test_ask_llama_mode_defaults_to_fixed_tools(qtbot):
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+
+    assert view.mode_combo.currentData() == "tools"
+    assert view.mode_combo.currentText() == "Fixed tools"
+
+
+def test_ask_llama_changing_the_mode_is_remembered_and_used(qtbot):
+    from src import ask_settings
+
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+    view.mode_combo.setCurrentIndex(view.mode_combo.findData("sql"))
+
+    assert ask_settings.get_mode() == "sql"
+    reopened = AskLlamaView()
+    qtbot.addWidget(reopened)
+    assert reopened.mode_combo.currentData() == "sql"
+
+    reopened.question_input.setText("How much anime?")
+    with (
+        patch("src.ask_llama_view.SpinnerWidget"),
+        patch("src.ask_llama_view.AskLlamaWorker") as fake_worker_cls,
+    ):
+        reopened.on_ask()
+    fake_worker_cls.assert_called_once_with("How much anime?", reopened, mode="sql")
+
+
+def test_ask_llama_sql_answer_with_several_rows_shows_a_table_and_the_sql(qtbot):
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+    view.show()
+    qtbot.waitExposed(view)
+    view.spinner = MagicMock()
+
+    view.on_answered(
+        AskLlamaResult(
+            answer="2 rows:",
+            tool_name="sql",
+            arguments={},
+            sql="SELECT medium, SUM(duration) FROM immersion_event GROUP BY medium",
+            columns=["medium", "SUM(duration)"],
+            rows=[("novel", 90), ("anime", 75)],
+        )
+    )
+
+    assert view.result_table.isVisible() is True
+    assert view.result_table.rowCount() == 2
+    assert view.result_table.columnCount() == 2
+    assert view.result_table.horizontalHeaderItem(0).text() == "medium"
+    assert view.result_table.item(1, 1).text() == "75"
+    assert view.diagnostic_label.text().startswith("Llama wrote this SQL:\n")
+    assert "GROUP BY medium" in view.diagnostic_label.text()
+    assert view.mode_combo.isEnabled() is True
+
+
+def test_ask_llama_sql_answer_with_one_value_shows_no_table(qtbot):
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+    view.show()
+    qtbot.waitExposed(view)
+    view.spinner = MagicMock()
+
+    view.on_answered(
+        AskLlamaResult(
+            answer="Result: 165",
+            tool_name="sql",
+            arguments={},
+            sql="SELECT SUM(duration) FROM immersion_event",
+            columns=["SUM(duration)"],
+            rows=[(165,)],
+        )
+    )
+
+    assert view.result_table.isVisible() is False
+    assert view.answer_label.text() == "Result: 165"
+
+
+def test_ask_llama_unanswerable_sql_reply_says_no_sql_was_written(qtbot):
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+    view.show()
+    qtbot.waitExposed(view)
+    view.spinner = MagicMock()
+
+    view.on_answered(
+        AskLlamaResult(
+            answer="I can't answer that from your log.",
+            tool_name="sql",
+            arguments={},
+            sql=None,
+            columns=[],
+            rows=[],
+        )
+    )
+
+    assert view.result_table.isVisible() is False
+    assert "wrote no SQL" in view.diagnostic_label.text()
+
+
+def test_ask_llama_a_failure_hides_the_previous_table(qtbot):
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+    view.show()
+    qtbot.waitExposed(view)
+    view.spinner = MagicMock()
+    view.on_answered(
+        AskLlamaResult(
+            answer="2 rows:", tool_name="sql", arguments={}, sql="SELECT 1",
+            columns=["a"], rows=[(1,), (2,)],
+        )
+    )
+    assert view.result_table.isVisible() is True
+
+    view.on_failed("The query the model wrote was blocked (not a SELECT statement).")
+
+    assert view.result_table.isVisible() is False
+    assert "blocked" in view.answer_label.text()
+    assert view.mode_combo.isEnabled() is True
 
 
 # ============================== ImmersionLogView ==============================

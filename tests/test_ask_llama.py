@@ -19,6 +19,45 @@ def fake_module_returning(tool_call_json):
 # --- ask_llama ---
 
 
+def test_sql_mode_uses_the_text_to_sql_path_and_not_the_tool_selector():
+    from src.text_to_sql import SqlAnswer
+
+    answer = SqlAnswer("2 rows:", "SELECT a, b FROM immersion_event", ["a", "b"], [(1, 2), (3, 4)])
+    with (
+        patch("src.ask_llama.text_to_sql.ask_sql", return_value=answer) as fake_sql,
+        patch("src.ask_llama.AskLlamaToolSelector") as fake_selector,
+    ):
+        result = ask_llama.ask_llama("minutes by medium", mode="sql")
+
+    fake_sql.assert_called_once_with("minutes by medium")
+    fake_selector.assert_not_called()
+    assert result.answer == "2 rows:"
+    assert result.sql == "SELECT a, b FROM immersion_event"
+    assert result.columns == ["a", "b"]
+    assert result.rows == [(1, 2), (3, 4)]
+
+
+def test_tools_mode_is_the_default_and_leaves_sql_fields_empty():
+    fake_module = fake_module_returning(
+        '{"tool": "hours_by_title", "arguments": '
+        '{"start": "2026-01-01", "end": "2026-12-31", "title": "A"}}'
+    )
+    with (
+        patch("src.ask_llama.ensure_ollama_lm_configured"),
+        patch("src.ask_llama.AskLlamaToolSelector", return_value=fake_module),
+        patch(
+            "src.ask_llama.ask_llama_tools.TOOLS",
+            {"hours_by_title": MagicMock(return_value=1.5)},
+        ),
+        patch("src.ask_llama.database.get_connection"),
+        patch("src.ask_llama.text_to_sql.ask_sql") as fake_sql,
+    ):
+        result = ask_llama.ask_llama("q", today="2026-12-05")
+
+    fake_sql.assert_not_called()
+    assert result.sql is None and result.rows is None
+
+
 def test_ask_llama_dispatches_to_hours_by_title():
     fake_module = fake_module_returning(
         '{"tool": "hours_by_title", "arguments": '

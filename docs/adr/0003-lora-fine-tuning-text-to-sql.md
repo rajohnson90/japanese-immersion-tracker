@@ -45,8 +45,22 @@ Scripts and commands are in `finetune/` and summarized in `docs/finetuning.md`:
 3. `finetune/fuse_and_import.sh <checkpoint>` fuses, imports, and quantizes.
 4. `uv run python -m eval.run_baseline --model japanese-sql --prompt-version baseline-v1 --dataset ... --label ...` measures it.
 
+## Result
+
+The 400-iteration model (`japanese-sql-400`) scored 85.2% on the in-distribution test (goal 75%) and 42.0% on query types it never trained on. Details: `docs/finetuning.md`. No more training was done.
+
+## Use in the app (2026-12-14)
+
+"Ask Llama" has an "Answer with" dropdown, remembered in `data/settings.json`:
+
+- **Fixed tools** (default): the original flow, where the model picks one of six query tools.
+- **SQL model (tuned)**: `src/text_to_sql.py` sends the question to `japanese-sql-400` with the same `baseline-v1` prompt it was trained on, then runs the reply under the ADR 0002 guardrails (single SELECT, read-only connection, `immersion_event` only, 200-row limit, 5 s timeout). `'now'` is pinned to the user's local date, because SQLite's own `'now'` is UTC.
+
+The answer is one value as a sentence ("Result: 165"), several values as a table, and the SQL is under "See how". `UNANSWERABLE` shows a plain explanation. A blocked or failing query, a missing Ollama model, or an unreachable Ollama shows "Sorry, I couldn't answer that: ..." and never changes data. The model name is the `TUNED_MODEL` constant in `src/text_to_sql.py`.
+
+The unseen-type result matters here: for question shapes it was not trained on, such as year-vs-year comparisons or average per active day, it often returns a wrong number that looks plausible. The SQL under "See how" is there so the answer can be checked.
+
 ## Still open
 
 - Learning rate, rank, and number of epochs, tuned using validation loss only.
 - Whether to also train on the 42 hand-written seed questions for the final model (they would then no longer be a clean test).
-- How "Ask Llama" in the app switches to the tuned model (a setting for the Ollama model name).
