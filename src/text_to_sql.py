@@ -111,14 +111,62 @@ def ask_sql(
         raise TextToSqlError(f"The query the model wrote did not run ({result}).")
 
     rows = [tuple(_display_value(v) for v in row) for row in result]
-    return SqlAnswer(_summarize(rows), sql, columns, rows)
+    return SqlAnswer(describe_rows(columns, rows), sql, columns, rows)
 
 
-def _summarize(rows: list[tuple]) -> str:
-    if not rows:
+DISPLAY_LIMIT = 25  # lines shown for a long list
+_NAMED_UNITS = {"minutes", "hours", "days", "sessions"}
+
+
+def _unit(column: str) -> str:
+    """A unit word for a column when its name makes it unambiguous, else "".
+    Plain-English text without a unit is better than one that is wrong.
+    """
+    name = column.lower().strip()
+    if name in _NAMED_UNITS:
+        return f" {name}"
+    if "count" in name:
+        if "distinct" in name and ("timestamp" in name or "date" in name):
+            return " days"
+        return ""
+    if "duration" in name:
+        return " hours" if re.search(r"/\s*60", name) else " minutes"
+    return ""
+
+
+def _cell(value, column: str) -> str:
+    if value is None:
+        return "(none)"
+    return f"{value}{_unit(column)}"
+
+
+def describe_rows(columns: list[str], rows: list[tuple]) -> str:
+    """The result written out in words. This is formatting only: every
+    number comes straight from the query, nothing is added or computed.
+    """
+    if not rows or (len(rows) == 1 and len(rows[0]) == 1 and rows[0][0] is None):
         return "No matching entries."
-    if len(rows) == 1 and len(rows[0]) == 1:
-        value = rows[0][0]
-        return "No matching entries." if value is None else f"Result: {value}"
-    note = f" (showing the first {sql_safety.ROW_LIMIT})" if len(rows) >= sql_safety.ROW_LIMIT else ""
-    return f"{len(rows)} rows{note}:"
+
+    if len(rows) == 1:
+        row = rows[0]
+        if len(row) == 1:
+            return f"Result: {_cell(row[0], columns[0])}"
+        return ", ".join(f"{col}: {_cell(v, col)}" for col, v in zip(columns, row))
+
+    lines = []
+    for number, row in enumerate(rows[:DISPLAY_LIMIT], start=1):
+        if len(row) == 1:
+            text = _cell(row[0], columns[0])
+        elif len(row) == 2:
+            text = f"{_cell(row[0], columns[0])} - {_cell(row[1], columns[1])}"
+        else:
+            text = ", ".join(f"{col}: {_cell(v, col)}" for col, v in zip(columns, row))
+        lines.append(f"{number}. {text}")
+
+    hidden = len(rows) - DISPLAY_LIMIT
+    if hidden > 0:
+        more = f"... and {hidden} more"
+        if len(rows) >= sql_safety.ROW_LIMIT:
+            more += f" (the query was cut off at {sql_safety.ROW_LIMIT} rows)"
+        lines.append(more)
+    return "\n".join(lines)
