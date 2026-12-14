@@ -4,11 +4,14 @@ SQL itself (Decision 11 in adr/homework_11.md).
 """
 
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QComboBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -18,6 +21,8 @@ from src.ask_llama_worker import AskLlamaWorker
 from src.spinner_widget import SpinnerWidget
 from src.ui_theme import FIELD_LABEL_STYLE
 
+TABLE_MAX_HEIGHT = 220
+
 
 def _format_tool_call(tool_name, arguments):
     args_text = ", ".join(f"{key}={value}" for key, value in arguments.items())
@@ -26,6 +31,14 @@ def _format_tool_call(tool_name, arguments):
 
 def _format_sql(sql):
     return f"Llama wrote this SQL:\n{sql}"
+
+
+def _shows_table(result):
+    """A grid is only useful for more than one value; a single value is
+    already in the answer sentence.
+    """
+    rows = result.rows or []
+    return len(rows) > 1 or (len(rows) == 1 and len(rows[0]) > 1)
 
 
 class AskLlamaView(QWidget):
@@ -56,6 +69,10 @@ class AskLlamaView(QWidget):
         self.answer_label = QLabel("")
         self.answer_label.setWordWrap(True)
 
+        self.result_table = QTableWidget()
+        self.result_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.result_table.setMaximumHeight(TABLE_MAX_HEIGHT)
+        self.result_table.setVisible(False)
 
         self.diagnostic_toggle_label = QLabel("How did Llama get this information?")
         self.diagnostic_toggle_label.setStyleSheet(FIELD_LABEL_STYLE)
@@ -79,6 +96,7 @@ class AskLlamaView(QWidget):
         layout.addWidget(self.ask_button)
         layout.addSpacing(12)
         layout.addWidget(self.answer_label)
+        layout.addWidget(self.result_table)
         layout.addLayout(diagnostic_toggle_row)
         layout.addWidget(self.diagnostic_label)
         layout.addStretch()
@@ -115,6 +133,7 @@ class AskLlamaView(QWidget):
         self.question_input.setEnabled(True)
         self.mode_combo.setEnabled(True)
         self.answer_label.setText(result.answer)
+        self._show_table(result)
         if result.sql:
             self.diagnostic_label.setText(_format_sql(result.sql))
         elif result.tool_name == "sql":
@@ -129,12 +148,29 @@ class AskLlamaView(QWidget):
         self.diagnostic_toggle_label.setVisible(True)
         self.diagnostic_button.setVisible(True)
 
+    def _show_table(self, result):
+        self.result_table.clear()
+        if not _shows_table(result):
+            self.result_table.setVisible(False)
+            return
+        columns = result.columns or []
+        self.result_table.setColumnCount(len(columns))
+        self.result_table.setHorizontalHeaderLabels(columns)
+        self.result_table.setRowCount(len(result.rows))
+        for row_index, row in enumerate(result.rows):
+            for column_index, value in enumerate(row):
+                text = "" if value is None else str(value)
+                self.result_table.setItem(row_index, column_index, QTableWidgetItem(text))
+        self.result_table.resizeColumnsToContents()
+        self.result_table.setVisible(True)
+
     def on_failed(self, error_message):
         self.spinner.stop()
         self.ask_button.setText("Ask")
         self.ask_button.setEnabled(True)
         self.question_input.setEnabled(True)
         self.mode_combo.setEnabled(True)
+        self.result_table.setVisible(False)
         self.answer_label.setText(f"Sorry, I couldn't answer that: {error_message}")
         self.diagnostic_label.setText("")
         self.diagnostic_label.setVisible(False)
