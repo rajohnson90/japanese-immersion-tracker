@@ -9,7 +9,7 @@ src/prompt_optimization.py in homework 10.
 from datetime import datetime
 from pathlib import Path
 
-from src.extraction_schema import clean_time_of_day
+from src.extraction_schema import clean_time_of_day, has_time_of_day_cue
 from src.prompt_optimization import (
     JournalExtractor,
     ensure_ollama_lm_configured,
@@ -39,8 +39,12 @@ def extract_journal_entries(entry_text: str, today: str | None = None) -> list[d
     entries, valid_json = parse_predicted_json(prediction.entries_json)
     if not valid_json:
         return []
+    stated = has_time_of_day_cue(entry_text)
     for entry in entries:
         # Always present, and always a valid bucket or None, so the rest of
-        # the app never sees a made-up value.
-        entry["time_of_day"] = clean_time_of_day(entry.get("time_of_day"))
+        # the app never sees a made-up value. Without a time cue in the
+        # entry the model's answer is dropped (see extraction_schema.py).
+        entry["time_of_day"] = (
+            clean_time_of_day(entry.get("time_of_day")) if stated else None
+        )
     return entries
