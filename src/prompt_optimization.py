@@ -225,6 +225,14 @@ def score_prediction(expected, raw_text):
 # `ollama pull llama3.1:8b-instruct-q4_K_M` (Decision 1, 18), not by this code.
 OLLAMA_API_BASE = "http://localhost:11434/v1"
 OLLAMA_MODEL = "llama3.1:8b-instruct-q4_K_M"
+# ADR 0001: temperature 0 everywhere, so the app behaves as it was optimized and
+# measured (the same entry extracts the same way each time).
+OLLAMA_TEMPERATURE = 0.0
+# A reply is at most a few hundred tokens (a 9-record entry is about 600). Without
+# a cap, a model that falls into a loop at temperature 0 never stops, and the app
+# waits forever. The timeout covers a server that is stuck rather than slow.
+OLLAMA_MAX_TOKENS = 2048
+OLLAMA_TIMEOUT_SECONDS = 120
 
 
 class ExtractJournalEntries(dspy.Signature):
@@ -235,8 +243,11 @@ class ExtractJournalEntries(dspy.Signature):
     - medium (one of: novel, manga, anime, drama, film, game, other)
     - minutes (integer, or null if not stated)
     - date (YYYY-MM-DD)
-    - time_of_day (morning, afternoon, or night, or null if no time of day
-      is stated). morning is 5:00am-11:59am, afternoon is 12:00pm-4:59pm,
+    - time_of_day (morning, afternoon, or night, or null). Use null unless
+      the entry says when in the day it happened, either in words (morning,
+      noon, afternoon, evening, tonight, before bed) or as a clock time
+      (7am, 21:30). Never guess a time of day from the medium or the
+      activity. morning is 5:00am-11:59am, afternoon is 12:00pm-4:59pm,
       night is 5:00pm-4:59am, so evening, tonight, and before bed are night
 
     Return only the JSON.
@@ -287,7 +298,14 @@ def configure_ollama_lm(model=OLLAMA_MODEL, api_base=OLLAMA_API_BASE):
     thread (e.g. the main thread at app startup) - everywhere else,
     call ensure_ollama_lm_configured() instead.
     """
-    lm = dspy.LM(f"openai/{model}", api_base=api_base, api_key="ollama")
+    lm = dspy.LM(
+        f"openai/{model}",
+        api_base=api_base,
+        api_key="ollama",
+        temperature=OLLAMA_TEMPERATURE,
+        max_tokens=OLLAMA_MAX_TOKENS,
+        timeout=OLLAMA_TIMEOUT_SECONDS,
+    )
     adapter = dspy.ChatAdapter()
     dspy.configure(lm=lm, adapter=adapter)
     return lm, adapter
@@ -347,3 +365,105 @@ def evaluate_module(module, examples):
     mean_score = sum(r["score"] for r in results) / len(results)
     invalid_json_rate = sum(1 for r in results if not r["valid_json"]) / len(results)
     return {"mean_score": mean_score, "invalid_json_rate": invalid_json_rate}
+
+
+# --- Per-field report -------------------------------------------------------
+# The metric above is one number across all fields. This breaks it down, so
+# a field such as time_of_day can be judged on its own.
+
+REPORT_FIELDS = ("title", "medium", "minutes", "date", "time_of_day")
+
+
+def field_results(expected, predicted, entry_text=None):
+    """Pair predicted records with expected ones (Decision 6) and score each
+    field of each pair. Returns one dict per entry with the per-pair scores,
+    the counts of missing and extra records, and the time_of_day details.
+
+    time_of_day is also scored "as the app sees it": the app maps words like
+    "evening" to night (clean_time_of_day) and, when entry_text is given, drops
+    the value if the entry has no time-of-day cue. The metric does neither.
+    """
+    from src.extraction_schema import clean_time_of_day, has_time_of_day_cue
+
+    stated_in_text = True if entry_text is None else has_time_of_day_cue(entry_text)
+
+    pairs, missing, extra = match_records(expected, predicted)
+    scored = []
+    for ei, pi in pairs:
+        exp, pred = expected[ei], predicted[pi]
+        scores = {
+            "title": title_score(exp.get("title"), pred.get("title")),
+            "medium": medium_score(exp.get("medium"), pred.get("medium")),
+            "minutes": minutes_score(exp.get("minutes"), pred.get("minutes")),
+            "date": date_score(exp.get("date"), pred.get("date")),
+            "time_of_day": time_of_day_score(
+                exp.get("time_of_day"), pred.get("time_of_day")
+            ),
+        }
+        expected_tod = clean_time_of_day(exp.get("time_of_day"))
+        raw_tod = clean_time_of_day(pred.get("time_of_day"))
+        predicted_tod = raw_tod if stated_in_text else None
+        scored.append(
+            {
+                "scores": scores,
+                "tod_stated": expected_tod is not None,
+                "tod_app_correct": expected_tod == predicted_tod,
+                "tod_guessed_as_written": expected_tod is None and raw_tod is not None,
+                "tod_app_guessed": expected_tod is None and predicted_tod is not None,
+            }
+        )
+    return {"pairs": scored, "missing": len(missing), "extra": len(extra)}
+
+
+def summarize_field_results(results, invalid_json=0):
+    """Combine field_results() over many entries into one report."""
+    pairs = [pair for r in results for pair in r["pairs"]]
+    n = len(pairs)
+
+    def mean(values):
+        return sum(values) / len(values) if values else None
+
+    stated = [p for p in pairs if p["tod_stated"]]
+    unstated = [p for p in pairs if not p["tod_stated"]]
+    return {
+        "entries": len(results) + invalid_json,
+        "invalid_json": invalid_json,
+        "matched_records": n,
+        "missing_records": sum(r["missing"] for r in results),
+        "extra_records": sum(r["extra"] for r in results),
+        "field_accuracy": {
+            f: mean([p["scores"][f] for p in pairs]) for f in REPORT_FIELDS
+        },
+        "time_of_day": {
+            "stated": len(stated),
+            "unstated": len(unstated),
+            # Of records where the entry gives a time of day: how often the
+            # model's bucket was right as written, and right after the app's
+            # cleanup (evening -> night).
+            "recall_exact": mean([p["scores"]["time_of_day"] for p in stated]),
+            "recall_as_app_sees_it": mean([float(p["tod_app_correct"]) for p in stated]),
+            # Of records where it does not: how often the model made one up,
+            # as written and after the app's cue check.
+            "false_positive_as_written": mean(
+                [float(p["tod_guessed_as_written"]) for p in unstated]
+            ),
+            "false_positive_as_app_sees_it": mean(
+                [float(p["tod_app_guessed"]) for p in unstated]
+            ),
+        },
+    }
+
+
+def evaluate_fields(module, examples):
+    """Run module over examples and return the per-field report."""
+    results, invalid = [], 0
+    for example in examples:
+        prediction = module(**example.inputs())
+        predicted, valid_json = parse_predicted_json(prediction.entries_json)
+        if not valid_json:
+            invalid += 1
+            continue
+        results.append(
+            field_results(example.expected, predicted, entry_text=example.entry)
+        )
+    return summarize_field_results(results, invalid_json=invalid)

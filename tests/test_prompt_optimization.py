@@ -11,7 +11,9 @@ from src.prompt_optimization import (
     date_score,
     dspy_metric,
     ensure_ollama_lm_configured,
+    evaluate_fields,
     evaluate_module,
+    field_results,
     load_dataset,
     match_records,
     medium_score,
@@ -21,6 +23,7 @@ from src.prompt_optimization import (
     record_score,
     score_entry,
     score_prediction,
+    summarize_field_results,
     time_of_day_score,
     title_score,
 )
@@ -424,6 +427,19 @@ def test_configure_ollama_lm_points_at_the_given_model_and_server():
     assert lm.kwargs["api_base"] == "http://example.invalid:1234/v1"
 
 
+def test_configure_ollama_lm_uses_temperature_zero():
+    lm, _adapter = configure_ollama_lm()
+
+    assert lm.kwargs["temperature"] == 0.0
+
+
+def test_configure_ollama_lm_caps_reply_length_and_time():
+    lm, _adapter = configure_ollama_lm()
+
+    assert lm.kwargs["max_tokens"] == 2048
+    assert lm.kwargs["timeout"] == 120
+
+
 def test_configure_ollama_lm_allows_the_json_adapter_fallback():
     _lm, adapter = configure_ollama_lm()
 
@@ -457,3 +473,139 @@ def test_ensure_ollama_lm_configured_is_a_no_op_on_later_calls():
         ensure_ollama_lm_configured()
 
     fake_configure.assert_called_once()
+
+
+# --- per-field report ---
+
+
+def report_for(expected, predicted, invalid_json=0):
+    return summarize_field_results(
+        [field_results(expected, predicted)], invalid_json=invalid_json
+    )
+
+
+def test_field_report_perfect_prediction_scores_every_field_one():
+    rec = record(time_of_day="night")
+    report = report_for([rec], [dict(rec)])
+
+    assert report["matched_records"] == 1
+    assert all(value == 1.0 for value in report["field_accuracy"].values())
+    assert report["time_of_day"]["recall_exact"] == 1.0
+    assert report["time_of_day"]["false_positive_as_written"] is None  # no unstated records
+
+
+def test_field_report_evening_is_wrong_as_written_but_right_as_the_app_sees_it():
+    report = report_for([record(time_of_day="night")], [record(time_of_day="evening")])
+
+    assert report["field_accuracy"]["time_of_day"] == 0.0
+    assert report["time_of_day"]["recall_exact"] == 0.0
+    assert report["time_of_day"]["recall_as_app_sees_it"] == 1.0
+
+
+def test_field_report_counts_a_made_up_time_of_day_as_a_false_positive():
+    report = report_for([record(time_of_day=None)], [record(time_of_day="morning")])
+
+    assert report["time_of_day"]["unstated"] == 1
+    assert report["time_of_day"]["false_positive_as_written"] == 1.0
+    assert report["time_of_day"]["recall_exact"] is None  # no stated records
+
+
+def test_field_report_a_missed_time_of_day_lowers_recall():
+    report = report_for(
+        [record(title="A", time_of_day="morning"), record(title="B", time_of_day="night")],
+        [record(title="A", time_of_day="morning"), record(title="B", time_of_day=None)],
+    )
+
+    assert report["time_of_day"]["stated"] == 2
+    assert report["time_of_day"]["recall_exact"] == 0.5
+
+
+def test_field_report_scores_each_field_separately():
+    report = report_for(
+        [record(title="Fire Force", medium="anime", minutes=45, date="2026-01-01")],
+        [record(title="Fire Force", medium="novel", minutes=45, date="2026-01-02")],
+    )
+
+    accuracy = report["field_accuracy"]
+    assert accuracy["title"] == 1.0
+    assert accuracy["medium"] == 0.0
+    assert accuracy["minutes"] == 1.0
+    assert accuracy["date"] == 0.0
+
+
+def test_field_report_counts_missing_and_extra_records():
+    report = report_for([record(title="A"), record(title="B")], [record(title="A")])
+    assert report["missing_records"] == 1 and report["extra_records"] == 0
+
+    report = report_for([record(title="A")], [record(title="A"), record(title="B")])
+    assert report["missing_records"] == 0 and report["extra_records"] == 1
+
+
+def test_field_report_counts_invalid_json_entries():
+    report = summarize_field_results([], invalid_json=2)
+
+    assert report["entries"] == 2
+    assert report["invalid_json"] == 2
+    assert report["matched_records"] == 0
+    assert report["field_accuracy"]["title"] is None
+
+
+def test_evaluate_fields_runs_the_module_and_reports_each_field():
+    examples = [
+        dspy.Example(
+            today="2026-01-01",
+            entry="Watched Fire Force for 45 minutes at night.",
+            expected=[record(time_of_day="night")],
+        ).with_inputs("today", "entry"),
+        dspy.Example(
+            today="2026-01-01", entry="second", expected=[record()]
+        ).with_inputs("today", "entry"),
+    ]
+    lm = dspy.utils.DummyLM(
+        [
+            {
+                "entries_json": '[{"title": "Fire Force", "medium": "anime", "minutes": 45,'
+                ' "date": "2026-01-01", "time_of_day": "evening"}]'
+            },
+            {"entries_json": "not valid json"},
+        ]
+    )
+
+    with dspy.context(lm=lm):
+        report = evaluate_fields(JournalExtractor(), examples)
+
+    assert report["entries"] == 2
+    assert report["invalid_json"] == 1
+    assert report["matched_records"] == 1
+    assert report["time_of_day"]["recall_exact"] == 0.0
+    assert report["time_of_day"]["recall_as_app_sees_it"] == 1.0
+
+
+def test_field_report_the_cue_check_removes_a_made_up_time_from_the_app_view():
+    report = summarize_field_results(
+        [
+            field_results(
+                [record(time_of_day=None)],
+                [record(time_of_day="morning")],
+                entry_text="Watched Fire Force for 45 minutes.",
+            )
+        ]
+    )
+
+    tod = report["time_of_day"]
+    assert tod["false_positive_as_written"] == 1.0
+    assert tod["false_positive_as_app_sees_it"] == 0.0
+
+
+def test_field_report_the_cue_check_keeps_a_time_the_entry_states():
+    report = summarize_field_results(
+        [
+            field_results(
+                [record(time_of_day="night")],
+                [record(time_of_day="evening")],
+                entry_text="Watched Fire Force for 45 minutes tonight.",
+            )
+        ]
+    )
+
+    assert report["time_of_day"]["recall_as_app_sees_it"] == 1.0

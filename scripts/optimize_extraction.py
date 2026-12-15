@@ -54,7 +54,7 @@ def main() -> None:
         f"openai/{args.model}",
         api_base=args.api_base,
         api_key="ollama",
-        temperature=0.0,
+        temperature=po.OLLAMA_TEMPERATURE,
     )
     dspy.configure(lm=lm, adapter=dspy.ChatAdapter(use_json_adapter_fallback=False))
 
