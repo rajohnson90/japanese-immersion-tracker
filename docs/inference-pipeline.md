@@ -1,6 +1,6 @@
 # Inference pipeline
 
-How the app turns user input into model calls and back into something safe to show. There are three online pipelines (what runs while you use the app) and three offline ones (what produced the models and measured them). Everything runs locally through Ollama; nothing leaves the machine.
+How the app turns user input into model calls and back into something safe to show. There are three online pipelines (what runs while you use the app) and three offline ones (what produced the models and measured them). Everything runs locally through Ollama; nothing leaves the machine. Setup, building the tuned model, and the HTTP interfaces are in [`deployment.md`](deployment.md).
 
 | Pipeline | Trigger | Model | Output the app trusts |
 |---|---|---|---|
@@ -23,6 +23,17 @@ The app starts Ollama itself if it is not running (`src/ollama_manager.py`) and 
 | Output format | JSON list, plain text | JSON object `{"tool", "arguments"}`, plain text | one SQL statement, or the word `UNANSWERABLE` |
 | Request timeout | 120 s | 120 s | 120 s |
 | Response cache | DSPy cache on (harmless at temperature 0: same request, same answer) | same | none |
+
+## Sampling method and why
+
+All three pipelines use **greedy decoding**: temperature 0, so each step takes the single most likely next token.
+
+- **Why greedy.** Every task here has one right answer: SQL that returns the right rows, a tool call with the right arguments, a JSON record that matches the entry. Variety is a cost, not a benefit. A higher temperature occasionally picks a less likely token, which in SQL or JSON is a syntax error or a wrong column. Greedy output is also repeatable, so an evaluation number means something (the same input gives the same output on every run), and the same journal entry extracts the same way each time.
+- **What it costs.** Retrying cannot help, because the same input gives the same output, so the app never retries a bad reply. It reports the failure (or, for extraction, shows the empty-result message) and the user corrects it in the validation window. Greedy decoding can also fall into a repeating loop, which is why every call has a token cap and a timeout.
+- **Alternatives not used.** Sampling at temperature above 0 with several tries and a vote ("self-consistency") would likely fix a few errors, but costs several model calls per question on a local 8B model and gives up repeatability. Constrained decoding (forcing valid JSON or SQL grammar) was ruled out for the extraction work in ADR 0001; the checks happen after generation instead (JSON parse, the tool-name whitelist, the SQL guard).
+- **Seed.** The SQL path also sends `seed: 0`. At temperature 0 it should change nothing; it is there so a run stays repeatable if the temperature is ever raised.
+- **`top_k`, `top_p`, repeat penalty.** Not set; Ollama's defaults apply. At temperature 0 only the single most likely token is considered, so `top_k` and `top_p` cannot change the choice. The repeat penalty is the one default that can still matter. The evaluation ran with the same defaults as the app, so the measured scores include its effect, but it was not tuned or compared.
+- **Reply caps.** `num_predict` 512 for SQL (a query is a few hundred tokens at most) and `max_tokens` 2048 for extraction and tools (a nine-record entry is about 600 tokens). They stop runaway output, not normal replies.
 
 No constrained decoding is used for the model's output. DSPy's `ChatAdapter` has its JSON fallback on in the app (it only retries a reply that failed to parse); it was off during optimization (ADR 0001).
 
@@ -122,6 +133,24 @@ flowchart LR
 
 Re-running MIPROv2 with a "null unless stated" rule removed the model's made-up times (0.0% as written) but lowered title accuracy from 95.0% to 55.0%, because the optimizer kept demos in which the model's own outputs had a null title. The previous prompt was kept, and the app's cue check handles the made-up times instead (2.4% after the check). Details are in ADR 0001.
 
+## Latency
+
+Measured with `scripts/measure_latency.py` on the development Mac (Apple silicon, 32 GB), Ollama running locally, DSPy's response cache off, 10 different inputs per pipeline run one after another (2026-12-15).
+
+| Pipeline | First call | Median | Mean | Fastest | Slowest |
+|---|---|---|---|---|---|
+| 1. Extraction (entry to cleaned records) | 10.6 s | 2.8 s | 3.0 s | 2.4 s | 4.7 s |
+| 2. Fixed tools (model call only) | 3.5 s | 2.2 s | 2.2 s | 2.0 s | 2.5 s |
+| 3. SQL model (question to rows, with guardrails) | 7.5 s | 1.8 s | 1.7 s | 0.8 s | 2.3 s |
+
+The median, mean, fastest and slowest are over the nine calls after the first.
+
+- **A normal call takes two to three seconds**, short enough that the app shows a spinner and stays responsive (each call runs on a background thread).
+- **The first call is slower** because Ollama has to load the model into memory (10.6 s for the base model; 7.5 s for the tuned model). Ollama then keeps it loaded for a while. The two modes use two different models, so the first question after switching modes pays that load once. The 3.5 s first call for tools is smaller because the base model was already loaded by the extraction run before it.
+- **SQL mode is the fastest** even though its prompt is the longest (schema and rules), because its reply is short, a single statement (the safety checks and the query were not timed separately, but they are plain SQLite calls on a small table). Extraction takes longer because it writes a JSON record for every item in the entry, so its time probably grows with the number of records; that was not broken out.
+- **What makes it fast enough on a laptop:** the models are 4-bit (the tuned model is a 4.6 GB file instead of about 15 GB in bf16), temperature 0 needs no extra tries, replies are capped, and Ollama serves both models from memory without a network hop. The Q4_K_M level was chosen to match the base model so the comparison is fair; the effect of other quantization levels on speed or accuracy was not measured.
+- **Caveats:** one machine, ten calls per pipeline, and nothing else controlled for, so treat these as typical values, not benchmarks. Throughput under several simultaneous requests was not measured; this is a single-user desktop app.
+
 ## Measuring each pipeline
 
 | Pipeline | Command | What it reports |
@@ -129,6 +158,7 @@ Re-running MIPROv2 with a "null unless stated" rule removed the model's made-up 
 | 1. Extraction | `uv run python -m scripts.evaluate_extraction --split test` | Per-field accuracy, records missing or extra, invalid JSON, and `time_of_day` recall and false-positive rate |
 | 2. Fixed tools | `uv run python -m eval.run_tools --label tools-base` | Accuracy, tool-choice accuracy, per-tool counts, and each question's tool call |
 | 3. SQL model | `uv run python -m eval.run_baseline --model japanese-sql-400 --prompt-version baseline-v1 --dataset eval/datasets/test_in_distribution.jsonl --label tuned-400-test-in-dist` | Strict execution accuracy (see `docs/finetuning.md`) |
+| Latency, all three | `uv run python -m scripts.measure_latency --runs 10` | First call, median, mean, fastest and slowest seconds per pipeline |
 
 All three need Ollama running. Run the test split / test sets once per prompt or model; do not tune against them.
 

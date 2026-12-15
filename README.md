@@ -24,6 +24,7 @@ Final project for the LLM class (2026 fall cohort). Course homework lives in a s
 | `data/` | Runtime assets: the optimized extractor, the journal dataset, and session JSON files for import. The app's `journal.db` is created here and is gitignored |
 | `finetune/` | LoRA fine-tuning scripts (data prep, training, fuse and import into Ollama); see ADR 0003 |
 | `docs/finetuning.md` | Baseline and post-fine-tuning text-to-SQL results |
+| `docs/deployment.md` | Set up the app and models on a Mac, build the tuned model, verify it over HTTP, troubleshoot |
 | `docs/inference-pipeline.md` | How each model call works: prompts, sampling settings, validation, and failure handling, with diagrams |
 | `docs/adr/` | Architecture decision records, with an index and a list of open decisions |
 | `docs/schema.sql` | Schema for `immersion_event`, including the `time_of_day` column |
