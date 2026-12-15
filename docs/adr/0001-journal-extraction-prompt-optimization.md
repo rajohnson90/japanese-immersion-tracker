@@ -13,7 +13,7 @@ Turn a free-text journal entry plus today's date into a list of immersion record
 | Optimization library | DSPy (over TextGrad) |
 | Optimizer | MIPROv2: `light` for debugging, `medium` for the final run |
 | Model | Llama 3.1 8B Instruct, 4-bit quantization (over Llama 3.2 3B) |
-| Sampling | Temperature 0, one run per comparison |
+| Sampling | Temperature 0, one run per comparison. The app uses it too (`OLLAMA_TEMPERATURE`), so what runs is what was measured |
 | Training data | Generate the records first, then have Claude write the journal entries |
 | Dataset size and split | 300 entries: 150 train, 75 validation, 75 test |
 | Hard-entry share | About 20% in every split (realistic mix) |
@@ -47,6 +47,11 @@ The schema decision above was not in the original 300-case dataset or the saved 
   | `--auto medium` (saved) | **0.868** | **0.900** | 0.0% |
 
   The saved `data/optimized_journal_extractor.json` is the medium run. Its instructions name the time of day and give a worked example (`at 9:30am` becomes `morning`); it kept no few-shot demos. The light run's test score is not a clean second test, since the test split was scored once per run, so treat 0.900 as the figure of record and the light run as a debugging step. Scores use the new weights, so they are not comparable to the homework scores. The score is one number across all fields, so it does not show how well `time_of_day` alone is extracted; that would need a per-field breakdown.
+- **First per-field result (2026-12-15, test split, `scripts/evaluate_extraction.py`):** title 95.0%, medium 88.8%, minutes 100.0%, date 96.2%. For `time_of_day`: when the entry states a time, the model is right 66.7% of the time as written and 97.4% after the app maps "evening" to night. When the entry states no time, the model invented one for 58.5% of records. That would pre-fill a time of day on over half of all saved entries.
+- **Fix, two layers:** the signature now says to use null unless the entry gives a time in words or as a clock time and never to guess from the activity (needs an optimizer re-run to take effect), and the app drops the model's time of day when the entry has no time cue (`has_time_of_day_cue` in `src/extraction_schema.py`: time-of-day words, clock times, and a few Japanese words). The cue check only lets a model value through; it never adds one. On the dataset, all 141 labeled entries have a cue (by construction, since the phrases were written for the dataset) and 2 of 159 unlabeled ones do (a title containing 夜 and a "planning to watch X tonight" non-event), so real phrasing the list misses is the remaining risk.
+- **Result of the cue check alone (2026-12-15, old prompt, test split):** the model still invents a time of day for 58.5% of records that state none, as written, but as the app sees it that is **2.4%** (1 of 41). Recall when a time is stated is unchanged at 97.4%, so the check removed the false positives without dropping any real times on this split.
+- **Re-optimization with the new wording was rejected (2026-12-15, `--auto medium`):** validation 0.820 and test 0.828, against 0.868 and 0.900 for the saved prompt. Per field on the test split, `time_of_day` was better (made up for 0.0% of records that state none, even as written; right when stated 97.4% after cleanup) but title fell from 95.0% to 55.0% and date from 96.2% to 92.5%. The cause is in the saved file: MIPROv2 kept four bootstrapped few-shot demos whose outputs have `"title": null` for entries that state a title (the model's own wrong outputs, accepted because title is only 0.30 of the score), and its rewritten instruction dropped the rule about `time_of_day`. The old prompt was restored; the rejected file is in `eval/results/optimized_extractor_rejected_new_wording.json` (gitignored). The signature text in `src/prompt_optimization.py` keeps the new wording as the starting point for a future run, but DSPy loads the saved instructions, so the running prompt does not contain it.
+- **If this is tried again:** run MIPROv2 with `max_bootstrapped_demos=0` so demos cannot carry the model's own mistakes, and keep labeled demos (from the gold data) so the null rule is shown by correct examples.
 - **Application:** `extract_journal_entries` keeps only morning, afternoon, night or null (anything else, such as "evening", becomes null). The validation window has a "Time of day" dropdown (Not specified, Morning, Afternoon, Night), and saving writes it to `immersion_event.time_of_day`.
 
 ## Implementation notes
@@ -66,6 +71,8 @@ These were open when the ADR was first written and have since been decided:
 - **Diacritics in title matching:** removed before comparing (Unicode NFKD), along with case, spacing, and punctuation. Kana and kanji are unaffected.
 - **Hard entry:** feature-based, tagged when the data was generated (`features` on each case: many records, awkward durations, relative dates, repeated titles, non-events, tricky titles, vague amounts). 60 of the 300 cases are hard.
 
+- **Clarification (decided 2026-12-15):** the model does not ask the user questions about vague input. It extracts what the entry states, uses null for what it does not (such as `minutes` or `time_of_day`), and the validation window is where the user fixes anything wrong before saving. This keeps the project simple.
+
 ## Still open
 
-- Whether the model asks for clarification instead of guessing (see the open decisions index).
+Nothing.

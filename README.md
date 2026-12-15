@@ -24,6 +24,7 @@ Final project for the LLM class (2026 fall cohort). Course homework lives in a s
 | `data/` | Runtime assets: the optimized extractor, the journal dataset, and session JSON files for import. The app's `journal.db` is created here and is gitignored |
 | `finetune/` | LoRA fine-tuning scripts (data prep, training, fuse and import into Ollama); see ADR 0003 |
 | `docs/finetuning.md` | Baseline and post-fine-tuning text-to-SQL results |
+| `docs/inference-pipeline.md` | How each model call works: prompts, sampling settings, validation, and failure handling, with diagrams |
 | `docs/adr/` | Architecture decision records, with an index and a list of open decisions |
 | `docs/schema.sql` | Schema for `immersion_event`, including the `time_of_day` column |
 | `eval/` | Text-to-SQL evaluation: seed questions, gold SQL, the seeded test-database generator and its checks, the generated datasets, and the scoring harness |
@@ -50,6 +51,8 @@ uv run python -m eval.build_databases
 uv run python -m eval.validate_gold --show   # run all 42 gold queries and print the answers
 uv run python -m eval.run_baseline --label baseline   # needs Ollama; record results in docs/finetuning.md
 uv run python -m eval.build_dataset   # regenerate eval/datasets (train, validation, two test sets)
+uv run python -m eval.run_tools --label tools-base   # needs Ollama; scores Ask Llama's Fixed tools mode on 36 questions
+uv run python -m scripts.evaluate_extraction   # needs Ollama; per-field extraction scores, including time_of_day
 ```
 
 The app starts Ollama itself if it is not already running. Python 3.12 or newer is required (`.python-version` pins the version used in the homework repo).
