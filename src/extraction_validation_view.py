@@ -1,6 +1,6 @@
 """Correction/validation window shown after extraction, where the user
 confirms or fixes each detected entry before it's stored (Decisions 5, 9,
-10, and 13 in adr/homework_11.md). Save persists the (possibly corrected)
+10, and 13 in the homework 11 ADR). Save persists the (possibly corrected)
 entries to SQLite; Cancel discards them. Both return to the journal page.
 """
 

@@ -1,6 +1,6 @@
 """Spinning progress indicator shown over a window while a slow background
 call (e.g. LLM extraction) runs, so the user can tell the app hasn't frozen
-(Decision 12 in adr/homework_11.md).
+(Decision 12 in the homework 11 ADR).
 """
 
 from PySide6.QtCore import QRectF, Qt, QTimer

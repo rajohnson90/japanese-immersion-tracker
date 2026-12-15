@@ -1,13 +1,13 @@
 """DSPy program and scoring metric for the Japanese-immersion journal
-extraction prompt (adr/homework_10.md). The metric functions (Decisions 4,
+extraction prompt (the homework 10 ADR). The metric functions (Decisions 4,
 6, 7, 8, 9, 10, 11) are pure stdlib and need no model to test. The DSPy
 Signature, Module, and dspy_metric wrapper need `dspy`, but never load a
 model themselves (that's the caller's job via configure_ollama_lm), so they
 stay testable against dspy.utils.DummyLM instead of a live Ollama server
-(matching the Unit test approach in adr/homework_10.md).
+(matching the Unit test approach in the homework 10 ADR).
 
 Schema (title, medium, minutes, date, time_of_day): see the "Beginning Prompt" in
-adr/homework_10.md. `count` was dropped from that prompt after Decision 5C
+the homework 10 ADR. `count` was dropped from that prompt after Decision 5C
 settled on one record per episode instead of a count field.
 """
 
@@ -274,8 +274,8 @@ def dspy_metric(example, prediction, trace=None):
 
 
 def configure_ollama_lm(model=OLLAMA_MODEL, api_base=OLLAMA_API_BASE):
-    """Point DSPy at the local Ollama server (adr/homework_11.md Decision
-    15) through its OpenAI-compatible endpoint. ChatAdapter's
+    """Point DSPy at the local Ollama server (Decision 15 in the homework 11
+    ADR) through its OpenAI-compatible endpoint. ChatAdapter's
     use_json_adapter_fallback retries a failed parse with constrained
     JSON-mode generation instead of surfacing a raw parse error -
     homework 10's Decision 2 disabled this for its no-constrained-

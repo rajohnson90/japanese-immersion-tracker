@@ -1,7 +1,7 @@
 """Ensures a local Ollama server is available before the app uses it for
 extraction, and stops it on exit, but only if this app was the one that
 started it - if Ollama was already running, it's left alone (Decision 15
-in adr/homework_11.md).
+in the homework 11 ADR).
 """
 
 import subprocess

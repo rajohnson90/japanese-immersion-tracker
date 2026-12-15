@@ -1,5 +1,5 @@
 """Journal entry tab, the desktop UI's front page (Decisions 1, 2, and 4
-in adr/homework_11.md). Embedded as a tab in MainWindow's left-aligned
+in the homework 11 ADR). Embedded as a tab in MainWindow's left-aligned
 Journal/Statistics/Ask Llama tab bar (src/main_window.py).
 """
 

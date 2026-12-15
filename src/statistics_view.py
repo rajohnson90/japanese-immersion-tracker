@@ -1,5 +1,5 @@
 """Statistics tab: lets you switch between the data visualization types
-from Decision 7 in adr/homework_11.md via a dropdown in the upper right.
+from Decision 7 in the homework 11 ADR via a dropdown in the upper right.
 Most are stacked bars (the full bar still shows the period's total,
 with segments showing the medium split); Year Breakdown is a pie, since
 it's a single period's medium composition rather than a trend.

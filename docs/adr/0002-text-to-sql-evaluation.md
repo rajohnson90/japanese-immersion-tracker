@@ -13,11 +13,11 @@ The model writes SQL; the app runs it only after validation. Guardrails:
 - The SQL is shown beside the answer so mistakes can be spotted.
 - Reads and writes stay separate. Logging entries goes through validated application code, never through model-written SQL.
 
-This is not yet a formal decision. See the open decisions index.
+This is now the approach. The evaluation measures model-written SQL, and the app offers it as one of two Ask Llama modes (the other is the original fixed query tools). See ADR 0003.
 
 ## Schema
 
-See `docs/schema.sql` (the target schema). The copied app's `src/database.py` does not have `time_of_day` yet, so it needs a migration, and the extraction output needs the matching field. Summary:
+See `docs/schema.sql` (the target schema). The app's `src/database.py` creates this schema and migrates older databases (it adds `time_of_day` on startup), and extraction outputs the matching field. Summary:
 
 - `timestamp` holds the date only. `time_of_day` is a separate nullable bucket (morning, afternoon, night).
 - `duration` is in minutes. `title` can be NULL. `medium` uses the fixed list.
@@ -124,4 +124,4 @@ Choices made while writing the gold SQL, to review:
 
 ## Still open
 
-- Fine-tuning method and tooling, decided only after the baseline.
+Nothing. The fine-tuning method and tooling were decided after the baseline (ADR 0003).

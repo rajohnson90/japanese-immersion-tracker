@@ -1,8 +1,9 @@
 """Fixed query tools for the Ask Llama tab (Decision 11 in
-adr/homework_11.md): the model picks one of these and fills in its
+the homework 11 ADR): the model picks one of these and fills in its
 arguments. The actual SQL lives in database.py alongside every other
-query in the app - the model never writes SQL itself, and this module
-just adapts that data (minutes) into what these tools promise (hours).
+query in the app - in this (Fixed tools) mode the model never writes SQL
+itself, and this module just adapts that data (minutes) into what these
+tools promise (hours).
 """
 
 import sqlite3

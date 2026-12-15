@@ -4,11 +4,11 @@ An LLM-powered journal for logging Japanese immersion (reading, watching, playin
 
 Final project for the LLM class (2026 fall cohort). Course homework lives in a separate repo (`llm-class-2026-fall-cohort`).
 
-## What it does (planned)
+## What it does
 
 - **Journal to records:** free-text entries become one record per episode or session (title, medium, minutes, date, time of day).
-- **Ask Llama:** natural-language questions ("What series did I read the most from July to October?") are turned into SQL, run against a read-only connection, and answered.
-- **Visualizations:** charts of immersion hours over time (to be designed).
+- **Ask Llama:** natural-language questions ("What series did I read the most from July to October?") are answered one of two ways: the model picks a fixed query tool, or the fine-tuned model writes read-only SQL that is run against a read-only connection.
+- **Statistics and Immersion Log:** charts of immersion over time and a table of every logged event.
 
 ## Model setup
 
@@ -25,10 +25,11 @@ Final project for the LLM class (2026 fall cohort). Course homework lives in a s
 | `finetune/` | LoRA fine-tuning scripts (data prep, training, fuse and import into Ollama); see ADR 0003 |
 | `docs/finetuning.md` | Baseline and post-fine-tuning text-to-SQL results |
 | `docs/adr/` | Architecture decision records, with an index and a list of open decisions |
-| `docs/schema.sql` | Target schema for `immersion_event`, including the planned `time_of_day` column |
-| `eval/` | Text-to-SQL evaluation: seed questions, the seeded test-database generator and its checks, and (later) gold SQL and the scoring harness |
+| `docs/schema.sql` | Schema for `immersion_event`, including the `time_of_day` column |
+| `eval/` | Text-to-SQL evaluation: seed questions, gold SQL, the seeded test-database generator and its checks, the generated datasets, and the scoring harness |
+| `scripts/` | One-off and maintenance scripts: re-optimize the extraction prompt, relabel the extraction dataset, try the extractor on a sentence |
 
-`src/` and `tests/` were copied from the `reed_johnson_assignment_11` branch of `llm-class-2026-fall-cohort` (working-tree version, including uncommitted changes at the time) and keep that layout, so modules import each other as `from src.database import ...`.
+`src/` and `tests/` were copied from the `reed_johnson_assignment_11` branch of `llm-class-2026-fall-cohort` (working-tree version, including uncommitted changes at the time) and keep that layout, so modules import each other as `from src.database import ...`. Docstrings that cite "Decision N in the homework 10/11 ADR" refer to the ADRs in that homework repo, which are not copied here; ADR 0001 summarizes the ones that still matter.
 
 ## Ask Llama modes
 
@@ -55,4 +56,4 @@ The app starts Ollama itself if it is not already running. Python 3.12 or newer 
 
 ## Status
 
-The database now has the `time_of_day` column (existing databases are migrated on startup; the validation window has a Time of day field and saves it). Extraction only fills it in after the prompt is re-optimized with `scripts/optimize_extraction.py` (see ADR 0001); until then new rows are NULL unless you pick a value. The seeded evaluation databases, gold SQL for the 42 seed questions, and the baseline runner are in place. Next step: run the baseline against the 8B model and record it in `docs/finetuning.md`. Decisions so far are in `docs/adr/`.
+All parts work end to end: journal extraction (with time of day), the validation window, Statistics, the Immersion Log, and both Ask Llama modes. The fine-tuned SQL model scored 85.2% on the in-distribution test and 42.0% on question types it never trained on (`docs/finetuning.md`). Extraction scored 0.900 on the test split after re-optimizing with `time_of_day` (ADR 0001). Decisions are in `docs/adr/`.

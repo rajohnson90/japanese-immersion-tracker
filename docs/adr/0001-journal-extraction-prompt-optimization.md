@@ -29,7 +29,7 @@ Turn a free-text journal entry plus today's date into a list of immersion record
 - `minutes` is null when not stated (extract only; no guessing).
 - `medium` is a fixed list validated in code: novel, manga, anime, drama, film, game, other.
 - One record per episode or session (no `count` field).
-- `time_of_day` is a nullable bucket: morning (5:00am-11:59am), afternoon (12:00pm-4:59pm), night (5:00pm-4:59am). This replaces the earlier "evening" value.
+- `time_of_day` is a nullable bucket: morning (5:00am-11:59am), afternoon (12:00pm-4:59pm), night (5:00pm-4:59am). This replaces the earlier "evening" value. The model still often writes "evening" for "tonight" or "before bed", so the app maps evening (and a few similar words) to night (`TIME_OF_DAY_SYNONYMS` in `src/extraction_schema.py`).
 
 ## Adding `time_of_day` to extraction (2026-12-13)
 
@@ -51,15 +51,21 @@ The schema decision above was not in the original 300-case dataset or the saved 
 
 ## Implementation notes
 
-- Turn off DSPy's JSON fallback: `dspy.ChatAdapter(use_json_adapter_fallback=False)`. The fallback can request JSON mode or structured outputs, which would violate the no-constrained-sampling rule and could mask the invalid-JSON failures being measured.
-- Set the Ollama context size explicitly so long few-shot prompts are not truncated.
+- **Optimization and evaluation:** DSPy's JSON fallback is off (`dspy.ChatAdapter(use_json_adapter_fallback=False)`, set in `scripts/optimize_extraction.py`). The fallback can request JSON mode or structured outputs, which would violate the no-constrained-sampling rule and could mask the invalid-JSON failures being measured.
+- **In the running app** (`configure_ollama_lm` in `src/prompt_optimization.py`) the fallback is left on. The no-constrained-sampling rule was a grading rule for the homework, not a rule for the app, and the fallback only retries a reply that failed to parse.
+- The Ollama context size is not set for the extraction model; it uses Ollama's default. The optimized prompt has no few-shot demos and is short, so truncation is not a concern today. If demos are added, set `num_ctx` (the tuned SQL model's Modelfile already sets 4096).
 - Keep a final test set that influences neither training nor validation.
 - Report the hard-case score separately, with its count, because there are only about 15 hard entries in the test split.
 
+## Settled in the code and dataset
+
+These were open when the ADR was first written and have since been decided:
+
+- **Vague amounts** such as "two episodes": one record per episode, with `minutes` null (see `data/journal_dataset.json`).
+- **Minutes tolerance:** a fixed window of 5 minutes (`MINUTES_TOLERANCE`). **Field weights:** see "Adding `time_of_day` to extraction" above.
+- **Diacritics in title matching:** removed before comparing (Unicode NFKD), along with case, spacing, and punctuation. Kana and kanji are unaffected.
+- **Hard entry:** feature-based, tagged when the data was generated (`features` on each case: many records, awkward durations, relative dates, repeated titles, non-events, tricky titles, vague amounts). 60 of the 300 cases are hard.
+
 ## Still open
 
-- Rule for vague amounts such as "a few episodes".
-- Window size for the minutes tolerance, and the actual field weight values.
-- Whether diacritics count in title matching (suggested: yes).
-- Definition of a hard entry. Suggested: feature-based, tagged when the data is generated (many records, awkward durations, relative dates, repeated titles, corrections, non-events, tricky titles, vague amounts).
 - Whether the model asks for clarification instead of guessing (see the open decisions index).

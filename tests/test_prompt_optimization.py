@@ -302,7 +302,7 @@ def test_score_prediction_valid_json_scores_content():
 
 # --- JournalExtractor / dspy_metric / load_dataset ---
 # These mock the LM (dspy.utils.DummyLM) per the Unit test approach in
-# adr/homework_10.md, so no local model or Ollama server is needed.
+# the homework 10 ADR, so no local model or Ollama server is needed.
 
 
 def test_journal_extractor_wires_inputs_to_the_lm_and_returns_its_output():

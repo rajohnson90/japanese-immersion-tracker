@@ -1,6 +1,6 @@
 """Imports a flat list of {title, medium, minutes, date} records (the
 shape of one extracted entry) into the database, for seeding more test
-data to exercise the Statistics tab (adr/homework_11.md Decision 7).
+data to exercise the Statistics tab (Decision 7 in the homework 11 ADR).
 Each record gets its own placeholder journal_entry row, since imported
 records have no journal text of their own.
 """

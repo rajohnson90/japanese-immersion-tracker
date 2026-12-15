@@ -1,5 +1,5 @@
 """E2E test for the Ask Llama tab per the Test Plan in
-adr/homework_11.md: pytest-qt (Decision 14) drives the real running UI
+the homework 11 ADR: pytest-qt (Decision 14) drives the real running UI
 with keyboard/mouse events against the real Ollama model.
 """
 

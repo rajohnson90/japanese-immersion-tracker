@@ -1,5 +1,5 @@
 """Runs journal extraction on a background QThread so the Ollama call
-doesn't freeze the UI (Decision 12 in adr/homework_11.md).
+doesn't freeze the UI (Decision 12 in the homework 11 ADR).
 """
 
 from PySide6.QtCore import QThread, Signal

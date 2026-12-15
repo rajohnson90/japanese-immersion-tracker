@@ -1,5 +1,5 @@
 """SQLite persistence layer for the journal app (Decisions 3 and 10 in
-adr/homework_11.md): a journal_entry table holding the raw journal text,
+the homework 11 ADR): a journal_entry table holding the raw journal text,
 and an immersion_event table holding each extracted/corrected entry.
 """
 

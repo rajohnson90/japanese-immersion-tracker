@@ -1,5 +1,5 @@
 """Pulls and shapes the data behind each visualization type in the
-Statistics tab's dropdown (Decision 7 in adr/homework_11.md). Kept free
+Statistics tab's dropdown (Decision 7 in the homework 11 ADR). Kept free
 of PySide6 so the period-selection and label-formatting logic is
 testable without a chart.
 

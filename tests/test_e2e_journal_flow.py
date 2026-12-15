@@ -1,4 +1,4 @@
-"""E2E tests per the Test Plan in adr/homework_11.md: pytest-qt (Decision
+"""E2E tests per the Test Plan in the homework 11 ADR: pytest-qt (Decision
 14) drives the real running UI with keyboard/mouse events, instead of
 calling methods directly as the unit tests do.
 

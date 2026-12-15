@@ -1,7 +1,7 @@
 """Runs the Ask Llama tool-selection flow against the local Ollama model:
 the model picks one of the fixed query tools in src/ask_llama_tools.py
 and fills in its arguments, then this code runs the actual query
-(Decision 11 in adr/homework_11.md).
+(Decision 11 in the homework 11 ADR).
 """
 
 import json

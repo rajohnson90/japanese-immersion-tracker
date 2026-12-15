@@ -1,5 +1,5 @@
 """Field definitions for the homework 10 optimized extraction prompt,
-reused as-is for homework 11 (Decision 8 in adr/homework_11.md), plus the
+reused as-is for homework 11 (Decision 8 in the homework 11 ADR), plus the
 time_of_day bucket added for the immersion tracker (ADR 0001).
 """
 

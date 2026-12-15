@@ -1,6 +1,6 @@
 # ADR 0003: LoRA fine-tuning for text-to-SQL
 
-Status: accepted 2026-12-12 (author's go-ahead on the approach); first training run pending.
+Status: accepted 2026-12-12 (author's go-ahead on the approach); trained to 400 iterations and evaluated 2026-12-12; used in the app from 2026-12-14.
 
 ## Context
 

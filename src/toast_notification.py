@@ -1,6 +1,6 @@
 """Ephemeral toast shown over a window to confirm an action succeeded, e.g.
-'Immersion Saved' after the correction/validation flow in
-adr/homework_11.md finishes a Save.
+'Immersion Saved' after the correction/validation flow finishes a Save
+(see the homework 11 ADR).
 """
 
 from PySide6.QtCore import QPropertyAnimation, Qt, QTimer

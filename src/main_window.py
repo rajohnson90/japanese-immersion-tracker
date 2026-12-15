@@ -1,6 +1,6 @@
 """Main application window: a left-aligned Journal / Statistics /
 Ask Llama / Immersion Log tab bar hosting each tab's content widget
-(Decisions 1, 2, 4, 7, and 11 in adr/homework_11.md).
+(Decisions 1, 2, 4, 7, and 11 in the homework 11 ADR).
 """
 
 import sys
