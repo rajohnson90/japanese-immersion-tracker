@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from src import database
+from src.table_frame import TableFrame
 
 COLUMNS = ["Date", "Title", "Medium", "Duration (min)"]
 UNTITLED_PLACEHOLDER = "(untitled)"
@@ -39,7 +40,7 @@ class ImmersionLogView(QWidget):
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
 
         layout.addWidget(self.header_label)
-        layout.addWidget(self.table)
+        layout.addWidget(TableFrame(self.table))
 
         self.refresh()
 

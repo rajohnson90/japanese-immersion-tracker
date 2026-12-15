@@ -1416,14 +1416,6 @@ def test_ask_llama_diagnostic_toggle_shows_and_hides_the_tool_call(qtbot):
     assert view.diagnostic_button.text() == "See how"
 
 
-@pytest.fixture(autouse=True)
-def isolated_ask_settings(tmp_path, monkeypatch):
-    """The Ask Llama tab reads and writes its mode; never touch the real file."""
-    from src import ask_settings
-
-    monkeypatch.setattr(ask_settings, "SETTINGS_PATH", tmp_path / "settings.json")
-
-
 def test_ask_llama_mode_defaults_to_fixed_tools(qtbot):
     view = AskLlamaView()
     qtbot.addWidget(view)
@@ -1474,7 +1466,7 @@ def test_ask_llama_sql_answer_with_several_rows_shows_a_table_and_the_sql(qtbot)
     assert view.result_table.isVisible() is True
     assert view.result_table.rowCount() == 2
     assert view.result_table.columnCount() == 2
-    assert view.result_table.horizontalHeaderItem(0).text() == "medium"
+    assert view.result_table.horizontalHeaderItem(0).text() == "Medium"
     assert view.result_table.item(1, 1).text() == "75"
     assert view.diagnostic_label.text().startswith("Llama wrote this SQL:\n")
     assert "GROUP BY medium" in view.diagnostic_label.text()
@@ -1523,6 +1515,41 @@ def test_ask_llama_unanswerable_sql_reply_says_no_sql_was_written(qtbot):
 
     assert view.result_table.isVisible() is False
     assert "wrote no SQL" in view.diagnostic_label.text()
+
+
+def test_ask_llama_table_column_titles_are_capitalized(qtbot):
+    from src.ask_llama_view import _header_label
+
+    assert _header_label("medium") == "Medium"
+    assert _header_label("time_of_day") == "Time of day"
+    assert _header_label("title") == "Title"
+    assert _header_label("SUM(duration)") == "SUM(duration)"
+    assert _header_label("count(*)") == "Count(*)"
+
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+    view.spinner = MagicMock()
+    view.on_answered(
+        AskLlamaResult(
+            answer="2 rows:", tool_name="sql", arguments={}, sql="SELECT 1",
+            columns=["time_of_day", "SUM(duration)"], rows=[("night", 90), ("morning", 30)],
+        )
+    )
+    assert view.result_table.horizontalHeaderItem(0).text() == "Time of day"
+    assert view.result_table.horizontalHeaderItem(1).text() == "SUM(duration)"
+
+
+def test_tables_sit_inside_a_styled_frame_so_rounded_corners_are_not_cut_off(qtbot):
+    from src.table_frame import TableFrame
+
+    view = AskLlamaView()
+    qtbot.addWidget(view)
+
+    assert isinstance(view.table_frame, TableFrame)
+    assert view.table_frame.objectName() == "tableFrame"
+    assert view.result_table.parent() is view.table_frame
+    assert view.result_table.verticalHeader().isVisible() is False
+    assert view.table_frame.isVisible() is False  # hidden until there is a table
 
 
 def test_ask_llama_a_failure_hides_the_previous_table(qtbot):

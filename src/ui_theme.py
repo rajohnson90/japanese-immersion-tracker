@@ -1,5 +1,5 @@
 """Shared PySide6 color palette and base stylesheet for the desktop app
-(Decision 2 in adr/homework_11.md). Used by every window so the app looks
+(Decision 2 in the homework 11 ADR). Used by every window so the app looks
 like one consistent tool.
 """
 
@@ -181,12 +181,16 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
 QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{
     background: none;
 }}
+QFrame#tableFrame {{
+    background-color: {PANEL_BLUE};
+    border: 1px solid {PURPLE};
+    border-radius: 6px;
+}}
 QTableWidget {{
     background-color: {PANEL_BLUE};
     color: {WHITE};
     gridline-color: {DARK_BLUE};
-    border: 1px solid {PURPLE};
-    border-radius: 6px;
+    border: none;
 }}
 QTableWidget::item:selected {{
     background-color: {PURPLE};

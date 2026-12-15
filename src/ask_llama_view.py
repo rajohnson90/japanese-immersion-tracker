@@ -1,6 +1,9 @@
-"""Ask Llama tab: lets the model pick one of the fixed query tools in
-src/ask_llama_tools.py and fill in its arguments, so it never writes
-SQL itself (Decision 11 in adr/homework_11.md).
+"""Ask Llama tab. The "Answer with" dropdown chooses how a question is
+answered. Fixed tools: the model picks one of the query tools in
+src/ask_llama_tools.py and fills in its arguments, so it never writes SQL
+itself (Decision 11 in the homework 11 ADR). SQL model (tuned): the
+fine-tuned model writes one read-only SELECT (src/text_to_sql.py, ADR 0003),
+and the result is shown as a table with the SQL under "See how".
 """
 
 from PySide6.QtWidgets import (
@@ -19,6 +22,7 @@ from PySide6.QtWidgets import (
 from src import ask_settings
 from src.ask_llama_worker import AskLlamaWorker
 from src.spinner_widget import SpinnerWidget
+from src.table_frame import TableFrame
 from src.ui_theme import FIELD_LABEL_STYLE
 
 TABLE_MAX_HEIGHT = 220
@@ -27,6 +31,16 @@ TABLE_MAX_HEIGHT = 220
 def _format_tool_call(tool_name, arguments):
     args_text = ", ".join(f"{key}={value}" for key, value in arguments.items())
     return f"Llama called this tool with these values: {tool_name}({args_text})"
+
+
+def _header_label(column):
+    """A column title for the table: plain names like "time_of_day" become
+    "Time of day". Expressions such as SUM(duration) are left as written.
+    """
+    if column.replace("_", "").isalnum():
+        text = column.replace("_", " ")
+        return text[:1].upper() + text[1:]
+    return column[:1].upper() + column[1:]
 
 
 def _format_sql(sql):
@@ -71,8 +85,10 @@ class AskLlamaView(QWidget):
 
         self.result_table = QTableWidget()
         self.result_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.result_table.verticalHeader().setVisible(False)
         self.result_table.setMaximumHeight(TABLE_MAX_HEIGHT)
-        self.result_table.setVisible(False)
+        self.table_frame = TableFrame(self.result_table)
+        self.table_frame.setVisible(False)
 
         self.diagnostic_toggle_label = QLabel("How did Llama get this information?")
         self.diagnostic_toggle_label.setStyleSheet(FIELD_LABEL_STYLE)
@@ -96,7 +112,7 @@ class AskLlamaView(QWidget):
         layout.addWidget(self.ask_button)
         layout.addSpacing(12)
         layout.addWidget(self.answer_label)
-        layout.addWidget(self.result_table)
+        layout.addWidget(self.table_frame)
         layout.addLayout(diagnostic_toggle_row)
         layout.addWidget(self.diagnostic_label)
         layout.addStretch()
@@ -151,18 +167,18 @@ class AskLlamaView(QWidget):
     def _show_table(self, result):
         self.result_table.clear()
         if not _shows_table(result):
-            self.result_table.setVisible(False)
+            self.table_frame.setVisible(False)
             return
         columns = result.columns or []
         self.result_table.setColumnCount(len(columns))
-        self.result_table.setHorizontalHeaderLabels(columns)
+        self.result_table.setHorizontalHeaderLabels([_header_label(c) for c in columns])
         self.result_table.setRowCount(len(result.rows))
         for row_index, row in enumerate(result.rows):
             for column_index, value in enumerate(row):
                 text = "" if value is None else str(value)
                 self.result_table.setItem(row_index, column_index, QTableWidgetItem(text))
         self.result_table.resizeColumnsToContents()
-        self.result_table.setVisible(True)
+        self.table_frame.setVisible(True)
 
     def on_failed(self, error_message):
         self.spinner.stop()
@@ -170,7 +186,7 @@ class AskLlamaView(QWidget):
         self.ask_button.setEnabled(True)
         self.question_input.setEnabled(True)
         self.mode_combo.setEnabled(True)
-        self.result_table.setVisible(False)
+        self.table_frame.setVisible(False)
         self.answer_label.setText(f"Sorry, I couldn't answer that: {error_message}")
         self.diagnostic_label.setText("")
         self.diagnostic_label.setVisible(False)
