@@ -33,6 +33,7 @@ flowchart LR
 
 - A Mac. Apple silicon is required to train the adapter (MLX); running the app and Ollama only needs enough memory for an 8B 4-bit model. Training was done on a 32 GB Mac.
 - [uv](https://docs.astral.sh/uv/) (installs Python 3.12 or newer on demand) and [Ollama](https://ollama.com).
+- To train the tuned model: approved access to Llama 3.1 (Meta's license, requested through Hugging Face) and a logged-in Hugging Face CLI, because `mlx_lm.lora` downloads the gated base weights on its first run. Request access on the model page (huggingface.co/meta-llama/Llama-3.1-8B-Instruct), create a read token, then run `hf auth login` or set `HF_TOKEN`. Running the app does not need this, since Ollama supplies its own copy.
 - To build the tuned model: `git`, and either `cmake` or llama.cpp (`brew install cmake` or `brew install llama.cpp`), plus about 40 GB of free disk while it builds (a 15 GB bf16 copy, an f16 GGUF of about 15 GB that is deleted at the end, and the final 4.6 GB Q4 GGUF).
 
 ## 2. Set up the app and base model

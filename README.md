@@ -37,6 +37,38 @@ Final project for the LLM class (2026 fall cohort). Course homework lives in a s
 
 The Ask Llama tab has an "Answer with" dropdown. **Fixed tools** is the original flow. **SQL model (tuned)** uses the fine-tuned `japanese-sql-400` Ollama model (build it with `finetune/fuse_and_import.sh`, see `docs/finetuning.md`). See ADR 0003.
 
+## How to setup and train model
+
+Needs a Mac with Apple silicon (the training runs on MLX), [Ollama](https://ollama.com), `uv`, and about 40 GB of free disk while the tuned model builds. Full steps, prerequisites and troubleshooting are in [`docs/deployment.md`](docs/deployment.md).
+
+**Before training, get access to Llama 3.1.** The model is gated under Meta's Llama 3.1 license, so the training download fails until you have been approved:
+
+1. Create a [Hugging Face](https://huggingface.co) account and request access to Llama 3.1 8B Instruct (accept the license on the model page at huggingface.co/meta-llama/Llama-3.1-8B-Instruct). Approval is granted by Meta and can take some time.
+2. Create an access token with read permission at huggingface.co/settings/tokens.
+3. Log in on the training Mac with `hf auth login` (install the CLI with `brew install hf` or `pip install -U huggingface_hub`), or export the token as `HF_TOKEN`. Check with `hf auth whoami`.
+
+Approval is only needed for training. Running the app with the base model and the tuned model uses Ollama's copy (`ollama pull`) and does not need a Hugging Face login.
+
+```bash
+# 1. App and base model (enough for extraction and the "Fixed tools" mode)
+git clone https://github.com/rajohnson90/japanese-immersion-tracker.git
+cd japanese-immersion-tracker
+uv sync
+ollama pull llama3.1:8b-instruct-q4_K_M
+
+# 2. Train the LoRA adapter: 200 iterations, then 200 more resumed from the first run
+ITERS=200 finetune/train.sh
+cp -R finetune/adapters finetune/adapters-200
+ADAPTERS=finetune/adapters-400 RESUME=finetune/adapters-200/adapters.safetensors ITERS=200 finetune/train.sh
+
+# 3. Check the chat template matches training (must print OK), then fuse, convert to GGUF,
+#    quantize to Q4_K_M and load into Ollama as japanese-sql-400
+uv run --python 3.12 --no-project --with transformers --with jinja2 python finetune/check_template.py
+NAME=japanese-sql-400 ADAPTERS=finetune/adapters-400 finetune/fuse_and_import.sh
+```
+
+The first training run downloads the base weights (`mlx-community/Meta-Llama-3.1-8B-Instruct-4bit`) from Hugging Face automatically and caches them, so it needs an internet connection, a logged-in account (see above) and several GB of space. The adapters are not in git, so a fresh checkout trains its own. Expected losses and the evaluation results are in [`docs/finetuning.md`](docs/finetuning.md); to score the tuned model, run `uv run python -m eval.run_baseline --model japanese-sql-400 --prompt-version baseline-v1 --label tuned-seed`.
+
 ## Run
 
 ```bash
