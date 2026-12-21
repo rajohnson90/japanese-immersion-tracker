@@ -1,9 +1,9 @@
 """Runs the homework 10 MIPROv2-optimized extraction prompt against the
 local Ollama model to turn a journal entry into structured immersion
 entries (Decisions 8 and 15 in the homework 11 ADR). The optimized
-instructions and few-shot demos are loaded from
-data/optimized_journal_extractor.json, produced by
-src/prompt_optimization.py in homework 10.
+instructions are loaded from data/optimized_journal_extractor.json,
+produced by src/prompt_optimization.py in homework 10 (its demos list
+is empty - see "(no few-shot demos)" in docs/inference-pipeline.md).
 """
 
 from datetime import datetime

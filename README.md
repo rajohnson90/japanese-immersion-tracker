@@ -56,7 +56,7 @@ uv run python -m eval.run_tools --label tools-base   # needs Ollama; scores Ask 
 uv run python -m scripts.evaluate_extraction   # needs Ollama; per-field extraction scores, including time_of_day
 ```
 
-The app starts Ollama itself if it is not already running. Python 3.12 or newer is required (`.python-version` pins the version used in the homework repo).
+The app starts Ollama itself if it is not already running. Python 3.12 or newer is required (`.python-version` pins the exact version this was developed with, 3.14).
 
 ## Status
 

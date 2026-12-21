@@ -294,7 +294,7 @@ Dataset note: after this run I changed the "hours" wording in the `top_media` te
 
 ### After fine-tuning
 
-Plan and decisions: `docs/adr/0003-lora-fine-tuning-text-to-sql.md`. Everything runs on your Mac; scripts are in `finetune/`.
+Plan and decisions: `docs/adr/0003-lora-fine-tuning-text-to-sql.md`. Everything runs on your Mac; scripts are in `finetune/`. This needs a Mac with Apple silicon (MLX requires it) and a 32 GB Mac is assumed below; it won't run on an Intel Mac.
 
 **1. Train** (about 360 iterations; expect tens of minutes to a couple of hours on a 32 GB Mac):
 
@@ -320,6 +320,12 @@ finetune/fuse_and_import.sh 200          # creates the Ollama model "japanese-sq
 # Needs ~40 GB free disk and cmake (brew install cmake) or llama.cpp (brew install llama.cpp).
 # It clones llama.cpp into finetune/llama.cpp. Ollama's own --quantize cannot make q4_K_M.
 ollama run japanese-sql                  # optional quick look
+```
+
+The model the app actually calls is `japanese-sql-400` (`src/text_to_sql.py`'s `TUNED_MODEL`), built from the final iteration-400 adapter rather than a checkpoint number:
+
+```bash
+NAME=japanese-sql-400 ADAPTERS=finetune/adapters-400 finetune/fuse_and_import.sh
 ```
 
 **4. Measure** with the same prompt as the baseline, so the only thing that changed is the model:
