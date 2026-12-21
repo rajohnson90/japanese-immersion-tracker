@@ -269,7 +269,6 @@ class ExtractionValidationView(QMainWindow):
         entries = [row.to_dict() for row in self.entry_rows]
         timestamp = datetime.now().astimezone().isoformat()
         connection = database.get_connection()
-        database.init_db(connection)
         database.save_journal_entry(connection, self.journal_text, timestamp, entries)
         connection.close()
         self.saved.emit()

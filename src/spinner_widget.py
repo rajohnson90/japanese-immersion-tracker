@@ -7,7 +7,7 @@ from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import QWidget
 
-from src.ui_theme import PURPLE
+from src.ui_theme import PURPLE, center_on_parent
 
 SPINNER_SIZE = 48
 LINE_WIDTH = 5
@@ -26,19 +26,13 @@ class SpinnerWidget(QWidget):
         self._timer.timeout.connect(self._advance)
         self._timer.start(TIMER_INTERVAL_MS)
 
-        self._center_on_parent()
+        center_on_parent(self)
         self.show()
         self.raise_()
 
     def _advance(self):
         self._angle = (self._angle + ROTATION_STEP_DEGREES) % 360
         self.update()
-
-    def _center_on_parent(self):
-        parent_rect = self.parentWidget().rect()
-        x = (parent_rect.width() - self.width()) // 2
-        y = (parent_rect.height() - self.height()) // 2
-        self.move(x, y)
 
     def paintEvent(self, event):
         painter = QPainter(self)

@@ -1,18 +1,8 @@
 import json
-import sqlite3
 
 import pytest
 
-from src import database
 from src.import_sessions import PLACEHOLDER_JOURNAL_TEXT, import_sessions
-
-
-@pytest.fixture
-def connection():
-    conn = sqlite3.connect(":memory:")
-    database.init_db(conn)
-    yield conn
-    conn.close()
 
 
 def write_sessions_file(tmp_path, records):

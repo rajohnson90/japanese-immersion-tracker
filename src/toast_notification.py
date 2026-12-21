@@ -6,7 +6,7 @@
 from PySide6.QtCore import QPropertyAnimation, Qt, QTimer
 from PySide6.QtWidgets import QGraphicsOpacityEffect, QLabel, QWidget
 
-from src.ui_theme import PANEL_BLUE, PURPLE
+from src.ui_theme import PANEL_BLUE, PURPLE, center_on_parent
 
 DISPLAY_DURATION_MS = 2000
 FADE_DURATION_MS = 500
@@ -33,17 +33,11 @@ class ToastNotification(QLabel):
         self.setGraphicsEffect(self._opacity_effect)
 
         self.adjustSize()
-        self._center_on_parent()
+        center_on_parent(self)
         self.show()
         self.raise_()
 
         QTimer.singleShot(DISPLAY_DURATION_MS, self._fade_out)
-
-    def _center_on_parent(self):
-        parent_rect = self.parentWidget().rect()
-        x = (parent_rect.width() - self.width()) // 2
-        y = (parent_rect.height() - self.height()) // 2
-        self.move(x, y)
 
     def _fade_out(self):
         self._animation = QPropertyAnimation(self._opacity_effect, b"opacity")

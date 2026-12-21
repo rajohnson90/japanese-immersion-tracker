@@ -14,7 +14,6 @@ against the gold SQL. Results go to eval/results/<label>.json and .md
 
 import argparse
 import json
-import re
 import sqlite3
 import sys
 import tempfile
@@ -25,9 +24,9 @@ from pathlib import Path
 from eval import config, generator, scoring, sql_safety
 from eval.gold_queries import GOLD, UNANSWERABLE
 from eval.prompt import DEFAULT_VERSION, PROMPTS, build_prompt
+from src.ollama_manager import OLLAMA_URL as DEFAULT_URL
 
 DEFAULT_MODEL = "llama3.1:8b-instruct-q4_K_M"
-DEFAULT_URL = "http://localhost:11434"
 RESULTS_DIR = config.REPO_ROOT / "eval" / "results"
 
 CATEGORIES = (
@@ -84,10 +83,7 @@ def ollama_generate(model: str, base_url: str):
     return generate
 
 
-def extract_sql(response: str) -> str:
-    """Pull the SQL out of a reply, ignoring markdown fences."""
-    fenced = re.search(r"```(?:sql)?\s*(.*?)```", response, re.DOTALL | re.IGNORECASE)
-    return (fenced.group(1) if fenced else response).strip()
+extract_sql = sql_safety.extract_sql
 
 
 def load_dataset(path: Path):
@@ -119,7 +115,7 @@ def evaluate(entry, response: str, connections) -> dict:
     result = {"number": number, "category": category, "question": question,
               "response": response, "sql": sql}
 
-    model_unanswerable = scoring.is_unanswerable_reply(sql)
+    model_unanswerable = sql_safety.is_unanswerable(sql)
     if gold_sql == UNANSWERABLE or model_unanswerable:
         agree = gold_sql == UNANSWERABLE and model_unanswerable
         result["outcome"] = scoring.CORRECT if agree else scoring.WRONG_UNANSWERABLE

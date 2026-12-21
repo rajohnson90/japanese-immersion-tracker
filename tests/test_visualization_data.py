@@ -1,18 +1,6 @@
-import sqlite3
 from datetime import date
 
-import pytest
-
 from src import database, visualization_data
-
-
-@pytest.fixture
-def connection():
-    conn = sqlite3.connect(":memory:")
-    database.init_db(conn)
-    yield conn
-    conn.close()
-
 
 # --- label formatters ---
 

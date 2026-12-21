@@ -19,6 +19,8 @@ from datetime import date
 
 import dspy
 
+from src.ollama_manager import OLLAMA_URL
+
 # Decision 8: title, minutes, and medium matter most to the user personally;
 # date is the odd one out. These exact numbers are an implementation default,
 # not something the ADR pinned down, so they're easy to retune later.
@@ -221,9 +223,9 @@ def score_prediction(expected, raw_text):
     return {"score": score_entry(expected, predicted), "valid_json": True}
 
 
-# Ollama's default local HTTP address; the 8B model is pulled separately via
-# `ollama pull llama3.1:8b-instruct-q4_K_M` (Decision 1, 18), not by this code.
-OLLAMA_API_BASE = "http://localhost:11434/v1"
+# The 8B model is pulled separately via `ollama pull llama3.1:8b-instruct-q4_K_M`
+# (Decision 1, 18), not by this code.
+OLLAMA_API_BASE = f"{OLLAMA_URL}/v1"
 OLLAMA_MODEL = "llama3.1:8b-instruct-q4_K_M"
 # ADR 0001: temperature 0 everywhere, so the app behaves as it was optimized and
 # measured (the same entry extracts the same way each time).
@@ -383,9 +385,7 @@ def field_results(expected, predicted, entry_text=None):
     "evening" to night (clean_time_of_day) and, when entry_text is given, drops
     the value if the entry has no time-of-day cue. The metric does neither.
     """
-    from src.extraction_schema import clean_time_of_day, has_time_of_day_cue
-
-    stated_in_text = True if entry_text is None else has_time_of_day_cue(entry_text)
+    from src.extraction_schema import app_time_of_day, clean_time_of_day
 
     pairs, missing, extra = match_records(expected, predicted)
     scored = []
@@ -402,7 +402,7 @@ def field_results(expected, predicted, entry_text=None):
         }
         expected_tod = clean_time_of_day(exp.get("time_of_day"))
         raw_tod = clean_time_of_day(pred.get("time_of_day"))
-        predicted_tod = raw_tod if stated_in_text else None
+        predicted_tod = app_time_of_day(pred.get("time_of_day"), entry_text)
         scored.append(
             {
                 "scores": scores,

@@ -24,6 +24,9 @@ from src.ollama_manager import is_ollama_running
 @pytest.fixture
 def isolated_db(tmp_path, monkeypatch):
     monkeypatch.setattr(database, "DB_PATH", tmp_path / "journal_test.db")
+    connection = database.get_connection()
+    database.init_db(connection)
+    connection.close()
 
 
 def saved_immersion_events():

@@ -1,17 +1,6 @@
 import sqlite3
 
-import pytest
-
 from src import database
-
-
-@pytest.fixture
-def connection():
-    conn = sqlite3.connect(":memory:")
-    database.init_db(conn)
-    yield conn
-    conn.close()
-
 
 # --- init_db ---
 

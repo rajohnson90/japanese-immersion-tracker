@@ -66,3 +66,15 @@ def has_time_of_day_cue(entry_text: str) -> bool:
     something happened.
     """
     return bool(_TIME_CUE.search(entry_text or ""))
+
+
+def app_time_of_day(raw_time_of_day, entry_text: str | None) -> str | None:
+    """The time_of_day value as the app presents it: a cleaned bucket, or
+    None if the entry has no time-of-day cue - a model-invented time isn't
+    shown even when it cleans up to a valid bucket (ADR 0001). `entry_text`
+    of None means "the cue is already known to be present", for callers
+    that have checked that independently of any particular entry's text.
+    """
+    cleaned = clean_time_of_day(raw_time_of_day)
+    stated = entry_text is None or has_time_of_day_cue(entry_text)
+    return cleaned if stated else None

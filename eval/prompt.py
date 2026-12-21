@@ -19,7 +19,6 @@ from eval import config
 BASELINE = "baseline-v1"
 FEWSHOT = "v2-fewshot"
 DEFAULT_VERSION = FEWSHOT
-PROMPT_VERSION = DEFAULT_VERSION  # kept for callers that record the default
 
 _BASELINE_TEMPLATE = """You write SQLite queries for a personal Japanese-immersion log.
 

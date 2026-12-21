@@ -6,7 +6,6 @@ The prompt must be the one the model was trained on (`baseline-v1`, see
 ADR 0003), so it is built with eval.prompt rather than rewritten here.
 """
 
-import re
 from dataclasses import dataclass
 from datetime import date, datetime
 
@@ -15,8 +14,8 @@ import httpx
 from eval import sql_safety
 from eval.prompt import BASELINE, build_prompt
 from src import database
+from src.ollama_manager import OLLAMA_URL
 
-OLLAMA_URL = "http://localhost:11434"
 TUNED_MODEL = "japanese-sql-400"
 UNANSWERABLE_MESSAGE = (
     "I can't answer that from your log. It only records title, date, "
@@ -63,16 +62,6 @@ def generate_sql(prompt: str, model: str = TUNED_MODEL, base_url: str = OLLAMA_U
         raise TextToSqlError(f"Ollama returned an unexpected reply: {error}") from error
 
 
-def extract_sql(reply: str) -> str:
-    """Pull the SQL out of a reply, ignoring markdown fences."""
-    fenced = re.search(r"```(?:sql)?\s*(.*?)```", reply, re.DOTALL | re.IGNORECASE)
-    return (fenced.group(1) if fenced else reply).strip()
-
-
-def is_unanswerable(sql: str) -> bool:
-    return sql.strip().upper().startswith("UNANSWERABLE")
-
-
 def _display_value(value):
     if isinstance(value, float):
         return round(value, 2)
@@ -93,8 +82,8 @@ def ask_sql(
     generate = generate or (lambda prompt: generate_sql(prompt, model))
 
     reply = generate(build_prompt(question, today, BASELINE))
-    sql = extract_sql(reply)
-    if is_unanswerable(sql):
+    sql = sql_safety.extract_sql(reply)
+    if sql_safety.is_unanswerable(sql):
         return SqlAnswer(UNANSWERABLE_MESSAGE, None, [], [])
 
     connection = sql_safety.open_read_only(db_path or database.DB_PATH)

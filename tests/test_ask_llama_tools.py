@@ -1,5 +1,3 @@
-import sqlite3
-
 import pytest
 
 from src import database
@@ -15,11 +13,9 @@ from src.ask_llama_tools import (
 
 
 @pytest.fixture
-def connection():
-    conn = sqlite3.connect(":memory:")
-    database.init_db(conn)
+def connection(connection):
     database.save_journal_entry(
-        conn,
+        connection,
         "test",
         "2026-01-01",
         [
@@ -29,8 +25,7 @@ def connection():
             {"title": None, "medium": "game", "minutes": 90, "date": "2026-01-20"},
         ],
     )
-    yield conn
-    conn.close()
+    return connection
 
 
 # --- hours_by_title ---

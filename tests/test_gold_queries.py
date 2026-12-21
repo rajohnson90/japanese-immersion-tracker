@@ -1,11 +1,10 @@
 """The gold SQL must run on every seeded database and give usable answers."""
 
-import sqlite3
-
 import pytest
 
-from eval import config, generator
+from eval import config
 from eval.gold_queries import GOLD, UNANSWERABLE
+from eval.run_tools import build_connections
 from eval.sql_safety import pin_now
 from eval.validate_gold import validate
 
@@ -13,11 +12,7 @@ from eval.validate_gold import validate
 @pytest.fixture(scope="module")
 def connections(tmp_path_factory):
     directory = tmp_path_factory.mktemp("gold")
-    result = {}
-    for seed in config.SEEDS:
-        path = directory / f"seed_{seed}.db"
-        generator.build_database(seed, path)
-        result[seed] = sqlite3.connect(path)
+    result = build_connections(directory)
     yield result
     for connection in result.values():
         connection.close()

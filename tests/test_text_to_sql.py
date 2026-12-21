@@ -87,6 +87,18 @@ def test_unanswerable_reply_runs_no_sql_and_explains(db_path):
     assert "can't answer" in answer.answer
 
 
+def test_a_quoted_unanswerable_reply_is_still_recognized(db_path):
+    """`is_unanswerable` strips surrounding quotes/backticks/punctuation
+    (shared with eval.scoring's stricter check), not just a bare match.
+    """
+    answer = ask_sql("what was my favorite book?", TODAY, generate=reply('"UNANSWERABLE."'),
+                     db_path=db_path)
+
+    assert answer.sql is None
+    assert answer.rows == []
+    assert "can't answer" in answer.answer
+
+
 def test_no_rows_says_no_matching_entries(db_path):
     answer = ask_sql(
         "q",

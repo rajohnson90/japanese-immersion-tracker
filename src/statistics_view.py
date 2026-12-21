@@ -184,31 +184,33 @@ class StatisticsView(QWidget):
         self.week_selector.setVisible(selector_kind == "week")
 
         connection = database.get_connection()
-        latest = database.get_latest_entry_date(connection)
-        if selector_kind == "month_and_year":
-            self._populate_year_selector(connection, latest)
-            if latest:
-                index = self.month_selector.findData(latest[5:7])
-                if index >= 0:
-                    self.month_selector.blockSignals(True)
-                    self.month_selector.setCurrentIndex(index)
-                    self.month_selector.blockSignals(False)
-        elif selector_kind == "year":
-            self._populate_year_selector(connection, latest)
-        elif selector_kind == "day" and latest:
-            self.day_selector.blockSignals(True)
-            self.day_selector.setDate(QDate.fromString(latest, "yyyy-MM-dd"))
-            self.day_selector.blockSignals(False)
-        elif selector_kind == "week" and latest:
-            week_start, _week_end = visualization_data.week_range(
-                date.fromisoformat(latest)
-            )
-            self.week_selector.blockSignals(True)
-            self.week_selector.setDate(_date_to_qdate(week_start))
-            self.week_selector.blockSignals(False)
-        connection.close()
+        try:
+            latest = database.get_latest_entry_date(connection)
+            if selector_kind == "month_and_year":
+                self._populate_year_selector(connection, latest)
+                if latest:
+                    index = self.month_selector.findData(latest[5:7])
+                    if index >= 0:
+                        self.month_selector.blockSignals(True)
+                        self.month_selector.setCurrentIndex(index)
+                        self.month_selector.blockSignals(False)
+            elif selector_kind == "year":
+                self._populate_year_selector(connection, latest)
+            elif selector_kind == "day" and latest:
+                self.day_selector.blockSignals(True)
+                self.day_selector.setDate(QDate.fromString(latest, "yyyy-MM-dd"))
+                self.day_selector.blockSignals(False)
+            elif selector_kind == "week" and latest:
+                week_start, _week_end = visualization_data.week_range(
+                    date.fromisoformat(latest)
+                )
+                self.week_selector.blockSignals(True)
+                self.week_selector.setDate(_date_to_qdate(week_start))
+                self.week_selector.blockSignals(False)
 
-        self.refresh()
+            self._render(connection)
+        finally:
+            connection.close()
 
     def on_week_selector_changed(self):
         selected = _qdate_to_date(self.week_selector.date())
@@ -231,6 +233,13 @@ class StatisticsView(QWidget):
         self.year_selector.blockSignals(False)
 
     def refresh(self):
+        connection = database.get_connection()
+        try:
+            self._render(connection)
+        finally:
+            connection.close()
+
+    def _render(self, connection):
         visualization = self.visualization_dropdown.currentText()
         self.header_label.setText(
             visualization_data.VISUALIZATION_TITLES[visualization]
@@ -240,7 +249,6 @@ class StatisticsView(QWidget):
         unit = visualization_data.VISUALIZATION_UNITS[visualization]
         selector_kind = visualization_data.PERIOD_SELECTOR_KINDS.get(visualization)
 
-        connection = database.get_connection()
         if selector_kind == "month_and_year":
             month = self.month_selector.currentData()
             year = self.year_selector.currentText()
@@ -257,7 +265,6 @@ class StatisticsView(QWidget):
             data = loader(connection, reference)
         else:
             data = loader(connection)
-        connection.close()
 
         if chart_kind == "pie":
             self._render_pie_chart(data, unit)

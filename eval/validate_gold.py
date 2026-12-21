@@ -13,8 +13,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from eval import config, generator, sql_safety
+from eval import config, sql_safety
 from eval.gold_queries import GOLD, UNANSWERABLE
+from eval.run_tools import build_connections
 
 
 def run_gold(connection, sql):
@@ -58,11 +59,7 @@ def main(argv=None) -> int:
     parser.add_argument("--show", action="store_true", help="print every result")
     args = parser.parse_args(argv)
     with tempfile.TemporaryDirectory() as directory:
-        connections = {}
-        for seed in config.SEEDS:
-            path = Path(directory) / f"seed_{seed}.db"
-            generator.build_database(seed, path)
-            connections[seed] = sqlite3.connect(path)
+        connections = build_connections(Path(directory))
         problems = validate(connections, show=args.show)
         for connection in connections.values():
             connection.close()

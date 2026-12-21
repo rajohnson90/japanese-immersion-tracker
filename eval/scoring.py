@@ -5,8 +5,6 @@ every database. Numbers match within 0.5 (minutes) or 0.05 (hours); strings
 match exactly; row order counts only when the gold query is ordered.
 """
 
-UNANSWERABLE = "UNANSWERABLE"
-
 CORRECT = "correct"
 WRONG_ROWS = "wrong_rows"
 WRONG_COLUMNS = "wrong_columns"
@@ -91,7 +89,3 @@ def normalize(gold_rows, got_rows, got_columns, label_only_ok: bool):
         if set(names) == set(labels) and len(names) == len(labels):
             got_rows = [(labels[name], value) for name, value in zip(names, got_rows[0])]
     return gold_rows, got_rows
-
-
-def is_unanswerable_reply(text: str) -> bool:
-    return text.strip().strip(".`\"' ").upper() == UNANSWERABLE

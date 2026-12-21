@@ -104,3 +104,19 @@ def execute(connection: sqlite3.Connection, sql: str, today: date | None = None)
     """Return (status, rows_or_message)."""
     status, result, _columns = execute_with_columns(connection, sql, today)
     return status, result
+
+
+UNANSWERABLE = "UNANSWERABLE"
+
+
+def extract_sql(reply: str) -> str:
+    """Pull the SQL out of a model reply, ignoring markdown fences."""
+    fenced = re.search(r"```(?:sql)?\s*(.*?)```", reply, re.DOTALL | re.IGNORECASE)
+    return (fenced.group(1) if fenced else reply).strip()
+
+
+def is_unanswerable(text: str) -> bool:
+    """True if a reply (already fence-stripped) is the UNANSWERABLE sentinel,
+    allowing for surrounding quotes, backticks, or a trailing period.
+    """
+    return text.strip().strip(".`\"' ").upper() == UNANSWERABLE

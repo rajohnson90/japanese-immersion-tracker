@@ -54,6 +54,7 @@ def save_journal_entry(
     journal_text: str,
     timestamp: str,
     entries: list[dict],
+    commit: bool = True,
 ) -> int:
     cursor = connection.execute(
         "INSERT INTO journal_entry (journal_text, timestamp) VALUES (?, ?)",
@@ -78,7 +79,8 @@ def save_journal_entry(
             for entry in entries
         ],
     )
-    connection.commit()
+    if commit:
+        connection.commit()
     return journal_entry_id
 
 

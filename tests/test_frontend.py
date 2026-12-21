@@ -425,7 +425,6 @@ def test_on_save_persists_live_edited_values_and_emits_saved(qtbot):
             "src.extraction_validation_view.database.get_connection",
             return_value=fake_connection,
         ),
-        patch("src.extraction_validation_view.database.init_db"),
         patch(
             "src.extraction_validation_view.database.save_journal_entry"
         ) as fake_save,

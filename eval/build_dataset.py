@@ -72,17 +72,21 @@ def verify(instance: templates.Instance, connections, require_differ: bool) -> b
             return False
         if any(value is None for row in rows for value in row):
             return False
-        if instance.expect_rows is not None:
+
+        full = None
+        if instance.expect_rows is not None or instance.tie_check:
             status, full = sql_safety.execute(connection, instance.base_sql, today)
-            if status != sql_safety.OK or len(full) != instance.expect_rows:
+            if status != sql_safety.OK:
                 return False
+
+        if instance.expect_rows is not None and len(full) != instance.expect_rows:
+            return False
         if instance.positive and not rows[0][0] > 0:
             return False
         if instance.tie_check:
-            status, full = sql_safety.execute(connection, instance.base_sql, today)
             values = [row[-1] for row in full]
             top = values[: instance.tie_check + 1]
-            if status != sql_safety.OK or len(values) < instance.tie_check or len(set(top)) != len(top):
+            if len(values) < instance.tie_check or len(set(top)) != len(top):
                 return False
         results.append(repr(rows))
     if require_differ and not instance.no_data and len(set(results)) == 1:

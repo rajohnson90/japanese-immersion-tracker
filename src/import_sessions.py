@@ -19,6 +19,7 @@ def import_sessions(path: str, connection: sqlite3.Connection) -> int:
 
     for record in records:
         database.save_journal_entry(
-            connection, PLACEHOLDER_JOURNAL_TEXT, record["date"], [record]
+            connection, PLACEHOLDER_JOURNAL_TEXT, record["date"], [record], commit=False
         )
+    connection.commit()
     return len(records)

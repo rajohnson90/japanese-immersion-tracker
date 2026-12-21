@@ -3,6 +3,8 @@
 like one consistent tool.
 """
 
+from PySide6.QtWidgets import QWidget
+
 WHITE = "#FFFFFF"
 DARK_BLUE = "#10163A"
 PANEL_BLUE = "#1C2352"
@@ -203,3 +205,13 @@ QHeaderView::section {{
     font-weight: 600;
 }}
 """
+
+
+def center_on_parent(widget: QWidget) -> None:
+    """Move `widget` to the center of its parent, for overlays like
+    SpinnerWidget and ToastNotification.
+    """
+    parent_rect = widget.parentWidget().rect()
+    x = (parent_rect.width() - widget.width()) // 2
+    y = (parent_rect.height() - widget.height()) // 2
+    widget.move(x, y)
